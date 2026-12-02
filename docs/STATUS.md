@@ -1,7 +1,5 @@
 # Current project status
 
-Phase 0, 2026-12-02 UTC. WC-001 and WC-002 are READY_FOR_REVIEW. No ticket has been merged or released. Next development ticket WC-003 covers the commerce plugin, checkout mode and HPOS decision. Verify branch and local claims before editing. No remote is configured; claims are only visible on this machine.
+WC-001, WC-002 and WC-003 are READY_FOR_REVIEW on stacked branches. Private remote https://github.com/rudramohammadtomal/StockifyBD tracks main and all three ticket branches. Main remains the preserved baseline. WC-003 targets feat/WC-002-offline-baseline at eb618b4; implementation 8fa54b6, review https://github.com/rudramohammadtomal/StockifyBD/pull/1. No merges or deployment.
 
-Local branch feat/WC-002-offline-baseline is stacked on feat/WC-001-local-discovery (04d118b); main contains the initial preserved snapshot (2efe59f). Use git log -1 for the current ticket commit. See [handover](handover/20261202-WC-002-local.md) and TEST-20261202-003 in TEST_LOG.md. Local demo still renders three products. Both isolated test DBs are separate from that catalog.
-
-The local environment is verified on SQLite. Representative MariaDB/MySQL, hosting limits, merchant contract, policies, fees and consent remain unverified. Production actions, payment gateways and real courier or Meta traffic remain deferred.
+The demo uses the project-owned classic theme and commerce plugin with native guest COD. A separate MariaDB fixture verified authoritative HPOS and Woo CRUD. No demo order-store migration. Read [latest handover](handover/20261202-WC-003-commerce.md) and TEST-20261202-004 before continuing. Next roadmap ticket WC-004. Full Bangladesh shipping/checkout validation and concurrent stock tests are WC-006/007. No online payments, courier calls or Meta activation.
