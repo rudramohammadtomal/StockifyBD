@@ -39,3 +39,8 @@ Status: initial direction only. Complete during WC-001 through WC-003. Master gu
 | Media/inode audit | TBD | WP attachment metadata + filesystem counts | TBD |
 
 Document table names (dynamic prefix), schema version, unique constraints/indexes, migration safety, status mapping and failure/recovery paths here or link code/ADR. No fabricated schema claims. Proposed schema in master guide, not implemented.
+
+## WC-001 local discovery (supersedes initial TBD entries for local only)
+
+Windows 11 AMD64 build 26200, portable PHP 8.3.37 NTS, SQLite 3.54.1 via WordPress SQLite Database Integration 3.1.3, WP-CLI 2.12.0. Demo stack WordPress 7.1.5 and WooCommerce 11.3.1. Local listener PHP built-in server on 127.0.0.1:8895, project root C:\StockifyBD, web root wordpress/. PHP includes GD, intl, mbstring, curl, OpenSSL, fileinfo, zip, sqlite3 and pdo_sqlite. No MySQL/MariaDB client or Docker on PATH. Windows C: free 68,634,136,576 bytes at inspection. Webroot 9,316 files, 168,154,546 logical bytes, before guard. These are local measurements. Hosting inode quotas, worker capacity, mail, backup and MySQL/MariaDB compatibility await staging. Preserve theme for presentation; retain Woo CRUD. SQLite is for local smoke testing only. No deployment or schema migration.
+

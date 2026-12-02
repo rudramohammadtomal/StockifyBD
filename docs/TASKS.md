@@ -1,10 +1,10 @@
 # Shared task board
 
-Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Priority P0 launch critical, P1 enhancement, P2 later. Dependencies are ticket IDs; an optional/deferred ticket must not block core COD. All implementation tasks below are initially TODO unless explicitly deferred. No ticket has been claimed or completed. Update one row per ticket with owner/branch; detailed evidence in linked logs or handover. Add new ticket IDs without renumbering existing work.
+Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Priority P0 launch critical, P1 enhancement, P2 later. Dependencies are ticket IDs; an optional/deferred ticket must not block core COD. All implementation tasks below are initially TODO unless explicitly deferred. Current ownership is recorded below. Update one row per ticket with owner/branch; detailed evidence in linked logs or handover. Add new ticket IDs without renumbering existing work.
 
 | ID | Phase / priority | Task | Depends on | Status | Owner / branch |
 | --- | --- | --- | --- | --- | --- |
-| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | TODO | — |
+| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | READY_FOR_REVIEW | Codex / feat/WC-001-local-discovery |
 | WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | TODO | — |
 | WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | TODO | — |
 | WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | TODO | — |
@@ -74,3 +74,5 @@ Append or update a compact record here or link a handover (never include PII/sec
 - Acceptance evidence / TEST_LOG run:
 - Commit/PR or not committed:
 - Blocker / next step / transfer approval:
+
+WC-001 local claim. Codex, 2026-12-02T09:39:46.4590120Z, base 2efe59f. Discovery, README, architecture and logs. No shared remote.
