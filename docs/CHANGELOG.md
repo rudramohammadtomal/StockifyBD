@@ -19,3 +19,7 @@ Record user-visible changes by release or milestone. This is not a substitute fo
 - Migration / compatibility / rollback:
 - Deferred / known issues:
 - Ticket IDs, commit/PR, test evidence and release date:
+
+### WC-001 / WC-002 local development
+
+Preserved the original three-product theme, added a version-checked offline fixture installer and a local-only transport guard. No customer-facing release.

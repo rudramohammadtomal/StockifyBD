@@ -25,3 +25,5 @@
 Append rather than rewriting previous entries. If concurrent edits conflict, preserve both entries and reconcile status with ticket owner.
 
 WC-001 / Codex / 2026-12-02. Inspected standalone directory and supplied seed. Initialized local main from kit and theme only (2efe59f), then claimed feat/WC-001-local-discovery. Local environment selected. No shared remote or host access.
+
+2026-12-02 UTC / Codex / WC-002. Built independent checksum-pinned fixture installs and transport denial checks on stacked local branch. Replaced password-echoing lab setup, rotated disposable credential, verified corrected fresh/repeat runs, lint and demo storefront. Updated README, architecture, integrations, cost, deployment, changelog, board and handover. Independent review pending. Next WC-003.

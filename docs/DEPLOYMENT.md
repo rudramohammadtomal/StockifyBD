@@ -44,3 +44,5 @@ Use Woo bundled Action Scheduler. Verify system cron or approved shared-host sch
 - Smoke/TEST_LOG evidence:
 - External actions explicitly approved or none:
 - Rollback availability / known issues / signoff:
+
+WC-002 development only: local loopback demo on 8895, test installations are CLI-only. Never copy .local/, wordpress/wp-config.php or stockifybd-local.php to hosting. Use a representative isolated MySQL/MariaDB environment for later release evidence. No staging or production host, rollback exercise, external cron or deployment was accessed.

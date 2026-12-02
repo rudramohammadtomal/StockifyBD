@@ -35,3 +35,5 @@ Owner requirement: no required recurring software fees or metered paid service b
 Block mandatory paid service until approved. Distinguish operational delivery, domain, ad and payment costs from software fees. Do not write "free forever" without an enforceable verified commitment. Record rejected dependencies as well as accepted ones.
 
 WC-001 local stack uses existing free WordPress/Woo core (GPL), WordPress SQLite Database Integration 3.1.3 (GPL), PHP 8.3.37 (PHP License), SQLite (public domain), WP-CLI 2.12.0 (MIT) and Git. No purchases, license activation, hosted service or mandatory subscription. Demo photos are local fixtures; commercial redistribution rights have not been verified.
+
+WC-002 reuses the same five offline tool/package inputs recorded in WC-001. No new paid service or build-time API. The second independent fixture consumes local disk only.
