@@ -1,0 +1,33 @@
+<?php
+/**
+ * Plugin Name: StockifyBD Commerce
+ * Description: Classic WooCommerce cart and checkout defaults for the StockifyBD COD store.
+ * Version: 0.1.0
+ * Requires PHP: 8.3
+ * Requires Plugins: woocommerce
+ * Text Domain: stockifybd-commerce
+ * License: GPL-2.0-or-later
+ */
+namespace StockifyBD\Commerce;
+
+defined('ABSPATH') || exit;
+
+add_action('before_woocommerce_init', static function () {
+    if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
+    }
+});
+
+// Woo creates missing pages; existing page IDs and merchant edits stay under Woo's control.
+add_filter('woocommerce_create_pages', static function (array $pages): array {
+    foreach (['cart', 'checkout'] as $page) {
+        if (isset($pages[$page])) {
+            $pages[$page]['content'] = '[woocommerce_' . $page . ']';
+        }
+    }
+    return $pages;
+});
+
+add_filter('woocommerce_available_payment_gateways', static function (array $gateways): array {
+    return array_intersect_key($gateways, ['cod' => true]);
+}, PHP_INT_MAX);
