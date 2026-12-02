@@ -27,3 +27,7 @@ Preserved the original three-product theme, added a version-checked offline fixt
 ### WC-003
 
 Added the StockifyBD Commerce plugin and local classic cart/checkout provisioning, enabled native guest COD in the demo, and added a disposable MariaDB order-storage test.
+
+### WC-004
+
+The homepage now has editable WordPress content and featured media. Shoppers can navigate by department and brand, see stock with prices, and use Woo’s product gallery. No new paid dependencies.
