@@ -1,0 +1,76 @@
+# Shared task board
+
+Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Priority P0 launch critical, P1 enhancement, P2 later. Dependencies are ticket IDs; an optional/deferred ticket must not block core COD. All implementation tasks below are initially TODO unless explicitly deferred. No ticket has been claimed or completed. Update one row per ticket with owner/branch; detailed evidence in linked logs or handover. Add new ticket IDs without renumbering existing work.
+
+| ID | Phase / priority | Task | Depends on | Status | Owner / branch |
+| --- | --- | --- | --- | --- | --- |
+| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | TODO | — |
+| WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | TODO | — |
+| WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | TODO | — |
+| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | TODO | — |
+| WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | TODO | — |
+| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | TODO | — |
+| WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | TODO | — |
+| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | TODO | — |
+| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | TODO | — |
+| WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | TODO | — |
+| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | TODO | — |
+| WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | TODO | — |
+| WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
+| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | TODO | — |
+| WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | TODO | — |
+| WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | TODO | — |
+| WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |
+| WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | TODO | — |
+| WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | TODO | — |
+| WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | TODO | — |
+| WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | TODO | — |
+| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | TODO | — |
+| WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | TODO | — |
+| WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | TODO | — |
+| WC-025 | 5/P0 | Staging acceptance, owner approvals and launch plan | WC-014, WC-015, WC-018, WC-023 | TODO | — |
+| WC-026 | 6/P2 | Future online gateway (no current build) | Owner approval | DEFERRED | — |
+| WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
+| WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
+
+## Acceptance details
+
+- **WC-001:** Actual paths, Git status, branch/base commit, PHP/DB/WP/Woo capabilities, version decision, host/disk/inode evidence or clearly missing access; no live changes. Populate README commands/environment, architecture and cost register.
+- **WC-002:** Reproducible local setup (synthetic data, mock mode, no external side effects); baseline smoke and lint commands; ignore rules validated; no secrets. Record test evidence.
+- **WC-003:** Original theme and project-owned plugin boundaries; selected checkout mode; HPOS-safe CRUD; no vendor/core edits; basic template/plugin activation tested.
+- **WC-004:** Accessible responsive header/footer, homepage blocks, products/category/brand archive and detail page; genuine price/stock; no layout break on mobile.
+- **WC-005:** Exact SKU/model search, language normalization, paginated results, safe filters, canonical URL strategy and authorized synthetic catalog fixture.
+- **WC-006:** Guest COD works without online gateway, optional email, valid Bangla/English number/address input, configurable delivery zones, server totals and no unsupported rate claims.
+- **WC-007:** Parallel last-stock, repeated checkout, cancel/restock, variation and COD lifecycle tests; no duplicate stock change or paid/settled confusion.
+- **WC-008:** Staff-specific capabilities, order confirmation/packing, manual order, filtered lists and notes; test unauthorized access and audit.
+- **WC-009:** Capability interface, mock fixtures (full and status-only), verified/nonverified contract ledger, versioned tables/unique intent, scheduler setup and fail-closed mode.
+- **WC-010:** Durable invoice, repeated/concurrent single and bulk booking, timeout/crash recovery, ambiguous outcome does not rebook; no live actions.
+- **WC-011:** `/track-order/` native UI on merchant domain; ownership/guest verification; no PII or public cache; accessible timeline, masked data and official fallback.
+- **WC-012:** Source-tagged events, no invented locations, stale display, unknown state, terminal monotonicity, dedup, bounded refresh and rate/backoff tests.
+- **WC-013:** Merchant contract supplied and read-only verification authorized; actual capability/shape validated, webhook auth if available, no unsupported event assumptions, production booking still separately approved. If missing docs, mark BLOCKED and retain mocks.
+- **WC-014:** Partial delivery and return reconciled; expected vs collected vs settled amounts, payout matching, audited corrections; no automatic duplicate restock or completion.
+- **WC-015:** Idempotent page setup, preservation of owner edits, real 404/403/429/500/503, policy drafts clearly unapproved, no indexing of private/staging pages.
+- **WC-016:** One canonical/schema provider, valid markup matching content, sitemap and redirects, original GEO content guidance, no fake citations or paid dependency.
+- **WC-017:** Measured inode baseline and projected counts, attachment reuse, bounded sizes/cache, safe dry-run audit, no destructive cleanup; product media regression test.
+- **WC-018:** Privacy-safe returns/warranty and finance views with approved rules and per-role access.
+- **WC-019:** Consent handling, privacy safe attribution, durable outbox, no private-page marketing scripts or secrets, mock tests.
+- **WC-020:** Correct event IDs, purchase milestone, no repeats, catalog ID parity, retry/dedup and privacy tests; live sending disabled until owner approval.
+- **WC-021:** Feed validates, one bounded output, campaigns editable, analytics feature off by default, no required cost.
+- **WC-022:** Test threats, private data caching, dependency compatibility and measured performance; no critical unresolved security regressions.
+- **WC-023:** Real isolated restore drill, documented rollback and cron health; no replay of live side effects.
+- **WC-024:** If applicable, authorized dry run on isolated copy, SKU/URL/media mapping and before/after counts; if not applicable, owner records not needed.
+- **WC-025:** All launch-critical acceptance evidence, approved policies/config/costs, known issues, release signoff; separate authorization before any production deployment or live transactions.
+
+## Claim / transfer template
+
+Append or update a compact record here or link a handover (never include PII/secrets):
+
+- Ticket: WC-___
+- Claimed by / UTC time:
+- Branch / base commit:
+- Scope / files owned:
+- Dependencies / collaborators:
+- Status:
+- Acceptance evidence / TEST_LOG run:
+- Commit/PR or not committed:
+- Blocker / next step / transfer approval:

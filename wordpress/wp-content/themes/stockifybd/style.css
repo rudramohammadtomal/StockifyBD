@@ -1,0 +1,67 @@
+/*
+Theme Name: StockifyBD
+Version: 0.1.0
+Author: StockifyBD
+*/
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #202a27; font: 1rem/1.6 "Segoe UI", sans-serif; }
+.mast { border-bottom: 1px solid #dce5df; }
+.bar, .content { width: min(72rem, 92%); margin: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.2rem 0; }
+.brand { font-weight: 800; font-size: 1.7rem; letter-spacing: -.06em; }
+.brand span, a { color: #126249; }
+.mast a { color: #162d24; text-decoration: none; }
+nav { display: flex; gap: 1.2rem; }
+nav a:hover, nav a:focus { text-decoration: underline; }
+.content { padding: clamp(2rem, 6vw, 5rem) 0; min-height: 70vh; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; letter-spacing: -.045em; }
+.foot { border-top: 1px solid #dce5df; color: #52635a; }
+.skip { position: absolute; transform: translateY(-130%); background: #fff; padding: .6rem; }
+.skip:focus { transform: none; }
+:focus-visible { outline: 3px solid #167f5b; outline-offset: 3px; }
+/* Storefront */
+body { font-family: "Segoe UI", Arial, sans-serif; color: #24212c; }
+.bar,.content {width:min(76rem,92%);}
+.content:has(.catalog) {padding:1.55rem 0 3.5rem;}
+.brand {display:inline-flex;align-items:center;gap:.55rem;letter-spacing:-.055em;}
+.brand span {color:#6a47b2;margin-left:-.55rem;}
+.brand::before {content:"";width:1.45rem;height:1.45rem;border-radius:.36rem;background:repeating-linear-gradient(135deg,#5a438d 0 5px,#d4c7ee 5px 8px);}
+.mast nav a {font-weight:600;font-size:.95rem;}
+.spotlight {isolation:isolate;position:relative;overflow:hidden;background:#e9e1f5;border-radius:1.35rem;display:grid;grid-template-columns:1fr 1fr;min-height:21rem;align-items:center;}
+.spot-copy {padding:2.2rem clamp(1.6rem,4vw,4.3rem);z-index:1;}
+.kicker {display:flex;align-items:center;gap:.55rem;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;color:#4f396e;margin:0;}
+.kicker i {width:1.55rem;height:2px;background:currentColor;}
+.spot-copy h1 {margin:.85rem 0 .65rem;font-size:clamp(2.65rem,4.8vw,4.5rem);line-height:.99;max-width:9ch;font-weight:700;}
+.spot-price {font-size:1.2rem;margin:.95rem 0 1.35rem;}
+.spot-link {display:inline-block;background:#2c203f;color:white;border-radius:3rem;padding:.7rem 1.3rem;font-weight:600;text-decoration:none;}
+.spot-link:hover {background:#50376a;}
+.spot-art {position:relative;align-self:stretch;display:grid;place-items:center;background:repeating-radial-gradient(circle at 52% 51%,transparent 0 3.7rem,#baabd146 3.76rem 3.84rem,transparent 3.9rem 5rem),radial-gradient(circle at 52% 55%,#c9b9e2,transparent 73%);}
+.spot-art img {display:block;width:100%;height:clamp(20rem,29vw,24rem);object-fit:contain;}
+.catalog {margin-top:2.6rem;}
+.catalog-head {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;}
+.catalog-head h2 {font-size:clamp(1.55rem,2.7vw,2.35rem);letter-spacing:-.045em;line-height:1.15;margin:0;}
+.catalog-head span,.finish {color:#655e6b;font-size:.94rem;}
+.tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.65rem);}
+.tile-art {border-radius:.85rem;background:#f4f2f6;display:grid;place-items:center;overflow:hidden;}
+.tile:nth-child(3n + 2) .tile-art {background:#eef2f3;}
+.tile:nth-child(3n) .tile-art {background:#f6eef2;}
+.tile-art img {width:100%;height:clamp(10rem,18vw,15rem);object-fit:contain;transition:transform .2s;}
+.tile-link {color:inherit;text-decoration:none;display:block;}
+.tile-link:hover h3 {text-decoration:underline;}
+.tile-link:hover img {transform:scale(1.035);}
+.tile h3 {margin:.8rem 0 .12rem;font-size:1.17rem;line-height:1.25;letter-spacing:-.025em;}
+.finish,.tile-price {margin:0;}
+.tile-price {font-weight:700;margin-top:.32rem;}
+@media(max-width:640px){
+ .bar {padding:.85rem 0;gap:.6rem;} .mast nav {gap:.8rem;} .mast nav a {font-size:.88rem;}
+ .brand {font-size:1.4rem;} .brand::before {width:1.1rem;height:1.1rem;}
+ .content:has(.catalog) {padding-top:.85rem;}
+ .spotlight {grid-template-columns:1fr;min-height:0;}
+ .spot-copy {padding:1.45rem 1.45rem 0;}
+ .spot-copy h1 {max-width:none;font-size:2.5rem;margin:.6rem 0;}
+ .spot-price {margin:.45rem 0 .8rem;}
+ .spot-art img {height:12rem;}
+ .catalog {margin-top:1.9rem;} .tiles {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.35rem;}
+ .tile-art img {height:9rem;} .tile h3 {font-size:1rem;} .catalog-head span {font-size:.85rem;}
+}
+@media(prefers-reduced-motion:reduce){.tile-art img {transition:none;}}

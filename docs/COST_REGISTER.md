@@ -1,0 +1,35 @@
+# Cost and license register — zero mandatory subscription policy
+
+Owner requirement: no required recurring software fees or metered paid service beyond existing hosting. Prefer project-owned code and free/open-source components. If a paid software component is unavoidable, request explicit approval and prefer a verified one-time perpetual license; do not promise lifetime updates. No purchase or activation authorized by this document. Costs can change; verify actual license and terms when selecting versions.
+
+| Component | Proposed choice | Cost status / limitations | Approval |
+| --- | --- | --- | --- |
+| Hosting | Existing PHP/MySQL-capable host/VPS | Existing recurring hosting accepted; exact plan not inspected | Hosting only |
+| WordPress + WooCommerce core | Open source/free core | No required core license fee; hosting and maintenance still needed | Direction approved |
+| Theme / core / courier / marketing modules | Original project-owned code | No mandatory plugin subscription; development/maintenance work required | Direction approved |
+| SEO | WP/Woo + custom or verified free plugin | No paid plan required; evaluate actual features | Pending selection |
+| Action Scheduler | Woo bundled capability | No separate paid queue required | Proposed |
+| Image processing | GD/Imagick on host | Included if installed; server resource use | Verify host |
+| Cache/CDN | Host local cache; optional free CDN | Free tier may change; no critical dependency | Optional only |
+| Object storage | Local media initially | No required R2/S3 or paid quota; storage expansion costs possible | Local default |
+| Git / CI | Existing private repo, local tests or free quota | No mandatory paid collaboration/CI service | Verify access |
+| Mail | Included host mail if adequate | Deliverability/quotas may limit; no paid SMTP required at launch | Verify |
+| SMS/OTP | Not required | Paid delivery would require approval | Disabled |
+| Steadfast | Merchant API | Confirm API/account terms; shipment/return/COD charges separate | Contract pending |
+| Meta Pixel/CAPI | Custom direct integration | No paid CAPI gateway required; ad spend separate, terms apply | Live off |
+| GA4/Search Console | Optional free capabilities | Terms/quotas may change; opt-in | Live off |
+| Payment gateway | Deferred | Future provider/transaction fees need approval | Disabled |
+| Backup | Included host + existing owner-controlled off-server disk/NAS if available | Additional storage may cost; test restore | Verify |
+| Domain/SSL | Existing domain; free supported TLS if available | Domain renewal may be separate; not eliminated by coding | Verify |
+
+## New dependency or purchase request
+
+- Date / ticket / requester:
+- Component and exact version, official source/license:
+- Why required; alternative project-owned/free solution:
+- One-time price, recurring fee, usage cap/overage, renewal/updates, currency/tax:
+- What happens when free tier ends or license expires:
+- Security/maintenance and data-sharing implications:
+- Owner decision (approved/rejected/deferred), date and evidence:
+
+Block mandatory paid service until approved. Distinguish operational delivery, domain, ad and payment costs from software fees. Do not write "free forever" without an enforceable verified commitment. Record rejected dependencies as well as accepted ones.

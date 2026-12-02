@@ -1,0 +1,1 @@
+</main><footer class="foot"><div class="bar">StockifyBD</div></footer><?php wp_footer(); ?></body></html>

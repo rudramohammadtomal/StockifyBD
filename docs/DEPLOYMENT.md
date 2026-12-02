@@ -1,0 +1,46 @@
+# Deployment, recovery and operational runbook
+
+Initial template. Actual host/path, runtime, commands, cron and backup location must be inspected and filled in by WC-001/WC-023. No deployment performed. Do not execute commands against production from this document without explicit owner approval.
+
+## Environment matrix
+
+| Environment | Access / data | External mode | Verified URL/path |
+| --- | --- | --- | --- |
+| Local | developer, synthetic DB | mock only | TBD |
+| Staging | protected/authenticated, synthetic/redacted authorized clone, noindex | mock; read-only/sandbox only with permission | TBD |
+| Production | authorized staff, real DB | explicit feature flags and owner approval | TBD |
+
+## Preflight
+
+- Record repo commit, PHP/WP/Woo/DB versions, HPOS mode, active plugins/theme, current migrations and any pending jobs. Check host quotas, `df -h` and `df -i` if available (read-only), PHP worker limits, cron and backup availability. Inspect actual plan via provider if shared hosting.
+- Verify TLS/DNS, private cache bypass for cart/checkout/account/track/REST, upload permissions, secret config and debug settings. Do not expose Git/docs/backups in docroot. No credentials in deployment log.
+- Create approved encrypted backups of DB, uploads, custom code and version/config manifest. Off-server destination with access control, capacity and retention. Restore test in isolated environment with external calls disabled. Record measured RPO/RTO and limits rather than promises.
+- Confirm owner approval for real fees, contact/branding, legal/policy pages, merchant contracts, consent and launch scope. Payment gateway off. Approve any one-time purchase separately.
+
+## Deployment steps (replace TBD with actual tested commands)
+
+1. Identify exact environment and authorized release commit; no dirty unrelated work. Confirm backup and rollback point.
+2. Build/package project-owned plugins and theme; include only deployable required assets, no development cache/vendors beyond necessary runtime, dumps or test data. Record artifact hashes/version if applicable.
+3. Stage upgrade, run migrations in controlled order, test representative pages and critical flows. Validate HPOS and extension compatibility. Avoid maintenance window assumptions; agree window if needed.
+4. Apply authorized release to production only after review; keep live integration flags off until individually approved. Activate/update only intended components. Never overwrite live uploads/stock/orders or import dev DB.
+5. Validate HTTP responses, TLS, admin roles, public browse, cart, no-store tracking/checkout, sitemap/404, cron/queue health, disk/inodes and error logs. Synthetic checkout in staging; production side effect tests separately approved. Record actual results and signoff.
+
+## Cron / queue
+
+Use Woo bundled Action Scheduler. Verify system cron or approved shared-host scheduler, actual command/interval, user and log location. Disable visit-triggered WP-Cron only once alternative works. Document last-run health and action group backlog, locking and retry behavior. Disable live jobs when cloning/restoring staging; ensure stale jobs cannot create duplicate bookings or conversions.
+
+## Rollback and restore
+
+- Trigger conditions: checkout failure, stock inconsistency, critical security leak, duplicate parcel risk, severe availability/performance issue. Pause affected integration/job first if safe and authorized, preserve evidence and avoid replay.
+- Roll back compatible code artifact/commit; schema changes may require restore or forward-fix. Never assume code rollback restores order data. Do not blindly restore old DB over newer live orders. Owner-approved reconciliation plan for orders after backup, media and external side effects.
+- Restore rehearsal: provision isolated site, disable all external jobs/credentials, restore DB/uploads/custom code, verify counts and representative orders/HPOS/custom tables, run smoke tests and document elapsed time and missing data. Record test run.
+
+## Deployment record template
+
+- Date/UTC, operator, owner authorization, environment, commit/artifact:
+- Backup reference and verified restore evidence (no access secrets):
+- Commands actually run and outcomes:
+- Migration/version/flag changes:
+- Smoke/TEST_LOG evidence:
+- External actions explicitly approved or none:
+- Rollback availability / known issues / signoff:

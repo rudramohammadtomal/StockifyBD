@@ -1,0 +1,21 @@
+# Changelog
+
+Record user-visible changes by release or milestone. This is not a substitute for DEV_LOG, Git history or TEST_LOG. Do not assign a release version until the team establishes its versioning policy.
+
+## Unreleased
+
+### Documentation
+- 2026-12-02: Prepared WordPress/WooCommerce master requirements and repository collaboration kit. Revised previous framework-neutral proposal to native COD, custom theme/plugins, optional deferred payment, native Steadfast tracking and zero mandatory recurring software dependency policy.
+
+### Application
+- None implemented or verified by this kit.
+
+## Entry template
+
+- Added:
+- Changed:
+- Fixed:
+- Security:
+- Migration / compatibility / rollback:
+- Deferred / known issues:
+- Ticket IDs, commit/PR, test evidence and release date:

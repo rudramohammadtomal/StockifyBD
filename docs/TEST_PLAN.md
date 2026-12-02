@@ -1,0 +1,32 @@
+# Test plan and release gates
+
+Status: planned tests, none executed by documentation kit. Implement automated tests where practical and record real evidence in TEST_LOG. Tests use synthetic fixtures, isolated DB and mock-only outbound network. Exact commands/version matrix go in README after WC-001. Never hit live carrier, payment, mail or Meta endpoints by accident.
+
+| ID | Area | Required scenarios / expected result |
+| --- | --- | --- |
+| T-01 | Setup | Clean install/repeat setup, theme/plugin activation, Woo compatibility, no secrets in repo |
+| T-02 | Catalog | Variant price/stock, SKU search, Bangla input, filters/pagination, empty states, responsive product images |
+| T-03 | COD checkout | Guest checkout without online gateway, delivery zones, phone/area validation, server totals, coupon, error recovery |
+| T-04 | Concurrency | Last item with parallel shoppers, repeat submissions, expired reservation, cancellation/restock once, Woo stock lifecycle |
+| T-05 | HPOS | Order CRUD/admin/meta/query on supported HPOS; tested checkout mode and declared compatibility only |
+| T-06 | Admin | Capabilities, nonce checks, unauthorized action, bulk partial failure, audit, no private fields in exports |
+| T-07 | Courier booking | Stable invoice, duplicate clicks/jobs, concurrent booking, partial bulk response, crash/timeout after success, ambiguous recovery no duplicate |
+| T-08 | Tracking history | Full event history from fixtures, provided hub/next destination, correct chronology/time source, store vs carrier events, missing location honest |
+| T-09 | Tracking fallback | Status-only observation, no events, unbooked, stale, provider timeout/429, official tracking link fallback, unknown state |
+| T-10 | Tracking access | Cross-account IDOR, guessed ID/phone, expired/revoked token, generic failure, rate limit, no PII in response/log/referer/analytics, private cache bypass |
+| T-11 | Webhooks | Missing/wrong/empty auth, duplicate, replay, out-of-order, malformed JSON/oversize, cross-account mismatch, unknown event, no terminal regression |
+| T-12 | COD finances | Expected vs collected vs settled, partial delivery, return, duplicate payout, fee discrepancy and audited correction, no premature restock |
+| T-13 | SEO/GEO | Canonical, sitemap, schema vs visible price/availability, redirects, crawlable HTML, noindex/private access, no duplicate metadata |
+| T-14 | Error pages | Real HTTP 404, 403/429/500/503 server fallback, no stack traces, out-of-stock remains valid product page |
+| T-15 | Media/inodes | Reused attachment, concurrent import dedup, allowed sizes, actual file counts incl scaled source, srcset/zoom, dry-run cleanup and quota guard |
+| T-16 | Meta | Same event ID on retry/dedup, stable purchase milestone, COD unpaid vs confirmed, consent denied, provider failure, catalog ID/value/currency correct, no PII leak |
+| T-17 | Cache/performance | Cart/account/checkout/tracking never shared, public cache purge on stock/price change, mobile lab profile, bounded cron/queue/cache |
+| T-18 | Security | XSS, CSRF, SQL injection, SSRF, IDOR, upload validation, secret handling, role restrictions, staging no public indexing |
+| T-19 | Restore | Isolated DB/uploads/code restore, HPOS/custom tables, no live job replay, recovery time/evidence, rollback limitations |
+| T-20 | Migration | Authorized fixture/dry run only; SKU/variation/URL/attachment mapping, counts, no duplicate stock/media, redirect checks |
+| T-21 | Cost | Core path works with all optional services off; no premium license, paid API or quota dependency; ledger reviewed |
+| T-22 | Accessibility | Keyboard navigation, focus, labels, contrast, mobile tap targets, Bangla font, screen-reader basics, reduced motion |
+
+## Release gate
+
+All P0 requirements and relevant critical tests pass on representative staging. No unresolved critical security, stock, duplicate-booking or private-data cache defect. Owner approves brand, real rates, policies, legal registration, carrier contract, consent and enabled features. Online payment remains disabled. Verify disk/inode headroom, cron/worker capacity, backups and restore rehearsal; document live feature toggles and rollback. Live booking or live CAPI test requires separate explicit owner approval; do not mark it tested if only mocked. Label results local/staging/production accurately. A skipped or blocked test is not a pass. No production deployment by documentation kit.
