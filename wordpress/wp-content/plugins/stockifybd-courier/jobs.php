@@ -41,17 +41,25 @@ function queue_mock(int $order_id, string $profile): int {
         (order_id,parcel_seq,invoice,profile,state,cod_amount,currency,created_utc)
         VALUES (%d,1,%s,%s,'queued',%s,'BDT',%s) ON DUPLICATE KEY UPDATE id=id",
         $order_id, $invoice, $profile, $amount, gmdate('Y-m-d H:i:s'))));
-    $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE order_id=%d AND parcel_seq=1 AND invoice=%s", $order_id, $invoice));
-    if (!$row || $row->profile !== $profile || $amount !== $row->cod_amount) {
-        throw new \RuntimeException('Existing mock intent conflicts with this request.');
-    }
-    $args = [(int)$row->id];
-    if ($row->state === 'queued' && !as_has_scheduled_action(JOB, $args, GROUP)) {
-        if (!as_enqueue_async_action(JOB, $args, GROUP, true) && !as_has_scheduled_action(JOB, $args, GROUP)) {
-            throw new \RuntimeException('Intent saved. Repeat the queue command to repair scheduling.');
+    // The intent is already durable. Serialize scheduler lookup and insertion even on Woo's hybrid store.
+    write_query($wpdb->query('START TRANSACTION'));
+    try {
+        $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE order_id=%d AND parcel_seq=1 AND invoice=%s FOR UPDATE", $order_id, $invoice));
+        if (!$row || $row->profile !== $profile || $amount !== $row->cod_amount) {
+            throw new \RuntimeException('Existing mock intent conflicts with this request.');
         }
+        $args = [(int)$row->id];
+        if ($row->state === 'queued' && !as_has_scheduled_action(JOB, $args, GROUP)) {
+            if (!as_enqueue_async_action(JOB, $args, GROUP, true) && !as_has_scheduled_action(JOB, $args, GROUP)) {
+                throw new \RuntimeException('Intent saved. Repeat the queue command to repair scheduling.');
+            }
+        }
+        write_query($wpdb->query('COMMIT'));
+        return (int)$row->id;
+    } catch (\Throwable $error) {
+        $wpdb->query('ROLLBACK');
+        throw $error;
     }
-    return (int)$row->id;
 }
 
 function process_mock(int $id): void {

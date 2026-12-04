@@ -94,6 +94,7 @@ if ($phase === 'pending') {
         expect_courier($action->get_group() === Courier\GROUP, 'Wrong courier action group.');
         $scheduled[] = $action->get_args()[0];
     }
+    expect_courier(count($scheduled) === 5 && count(array_unique($scheduled)) === 5, 'Expected exactly one pending job per eligible parcel.');
     foreach (['history','status','race','repair','rollback'] as $name) {
         expect_courier(in_array((int)$row_for($name)->id, $scheduled, true), 'Missing queued shipment: '.$name);
     }
