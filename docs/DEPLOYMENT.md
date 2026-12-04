@@ -48,3 +48,9 @@ Use Woo bundled Action Scheduler. Verify system cron or approved shared-host sch
 WC-002 development only: local loopback demo on 8895, test installations are CLI-only. Never copy .local/, wordpress/wp-config.php or stockifybd-local.php to hosting. Use a representative isolated MySQL/MariaDB environment for later release evidence. No staging or production host, rollback exercise, external cron or deployment was accessed.
 
 WC-010 has an explicit mock-only v1-to-v2 schema upgrade. Stop the isolated queue and back up Woo, options, Action Scheduler and both courier ledgers before migration on a retained copy. Restore into a separate offline copy for rollback; inspect all sending and ambiguous invoices before any worker runs. The disposable migration check and commands are in the [WC-010 handover](handover/20261204-WC-010-staff-bookings.md).
+
+### WC-015 customer pages and error handling
+
+Use `wp stockifybd pages setup` on an authorized staging installation for seven editable drafts. Publish through Pages after reviewing the terms, translations, returns, support details and refund arrangements. The `--local-preview` flag is restricted to loopback and labels local previews with noindex. Keep those flags and the demo DB on the development machine.
+
+For nginx include [the server snippet](store-errors.nginx.conf) inside the site's server block with its root pointing at WordPress. It preserves the status and can serve static errors when PHP is down. Configure upstream error interception only for appropriate storefront HTML routes. Retain API/private responses and WordPress's recoverable 404. On a different host map its native 403/429/500/503 error handling to the four corresponding static files, preserve each HTTP status and verify response headers on staging. Roll back by removing the snippet and reloading a validated configuration. No live host changes have been made.

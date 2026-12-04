@@ -71,3 +71,7 @@ Integrated WC-001 through WC-011 and WC-029 on main after local testing. New dev
 ### WC-012
 
 Private order tracking now ingests repeated full-history mock responses and records changed status-only observations. Customers see the last verified result during a failed check. Staff can inspect the mock worker and request a bounded refresh.
+
+### WC-015
+
+Added bilingual About, Terms, Returns, Cookies, Delivery and payment, Contact and Shopping FAQ pages; a searchable 404 and four hosting fallback pages. Updated the storefront to orange and white and reduced first-visit asset transfer. The return policy covers unopened change-of-mind returns and verified manufacturing defects within seven days.

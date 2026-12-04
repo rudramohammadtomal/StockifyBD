@@ -39,6 +39,9 @@ async function verify() {
     if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
     return reply.result.value;
   }
+  if (process.argv.includes('--pages') || process.argv.includes('--performance')) {
+    return require('./store-pages-preview.cjs')({send,value,pause,dest});
+  }
   if (process.argv.includes('--catalog')) return require('./catalog-preview.cjs')({send,value,dest});
   if (process.argv.includes('--confirmation')) {
     const fixture = JSON.parse(fs.readFileSync(0,'utf8'));

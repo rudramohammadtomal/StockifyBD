@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-015 is READY_FOR_REVIEW on `feat/WC-015-store-pages`, based on WC-012 at `c541018`. The current local storefront uses orange and white. Seven bilingual customer pages, true missing-page responses and local web-server error fallbacks passed verification. The measured median empty-cache mobile load fell from 1.46 s to 1.07 s on loopback. See the [store pages and performance handover](handover/20261204-WC-015-store-pages.md). Publication, refund payout timing and representative hosting checks are pending.
+
 WC-001 through WC-011 and WC-029 are merged on `main` at `5b8cfe0`. The exact integrated source passed the local store, COD, staff, courier and private tracking checks. GitHub shows the six rollback pull requests closed and zero pull requests open. Start WC-012 from `main`. Live courier bookings remain disabled, online gateways are deferred and production acceptance is pending. See the [integration audit and verification commands](handover/20261204-existing-branch-integration.md) and TEST-20261204-008.
 
 WC-012 is READY_FOR_REVIEW on `feat/WC-012-mock-tracking-sync` from the integrated main. Mock history, status-only updates, worker limits and private/staff access passed. See [WC-012 handover](handover/20261204-WC-012-mock-tracking-sync.md). WC-013 needs the verified merchant contract.
@@ -8,7 +10,7 @@ WC-012 is READY_FOR_REVIEW on `feat/WC-012-mock-tracking-sync` from the integrat
 
 WC-001 through WC-008 and the WC-029 storefront follow-up are on the local review branch `feat/WC-029-mobile-shop`. The owner assigned review to Codex. The recorded pre-merge status is READY_FOR_REVIEW. See [review evidence and run instructions](handover/20261204-WC-029-mobile-storefront.md) and [the test log](TEST_LOG.md).
 
-The local store uses the owner's orange and navy branding, a mobile filter sheet, a desktop sidebar and the original project-owned theme. The order desk supports staff permissions, phone COD, supplier verification, confirmation, packing and private notes. The local catalog comparison matched all 9,698 source rows, including 294 variations. The [WC-008 handover](handover/20261204-WC-008-staff-catalog.md) records import exceptions. The shared WC-008 base is `b6a66f5` on `feat/WC-008-staff-orders`. [Private draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6).
+The earlier WC-008 storefront used the owner's original logo palette, a mobile filter sheet, a desktop sidebar and the original project-owned theme. The order desk supports staff permissions, phone COD, supplier verification, confirmation, packing and private notes. The local catalog comparison matched all 9,698 source rows, including 294 variations. The [WC-008 handover](handover/20261204-WC-008-staff-catalog.md) records import exceptions. The shared WC-008 base is `b6a66f5` on `feat/WC-008-staff-orders`. [Private draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6).
 
 WC-009 is READY_FOR_REVIEW on `feat/WC-009-mock-courier`, based on WC-029 at `acf652d`. Codex self-reviewed and tested the mock courier implementation at `026b062`. The final offline HPOS run passed with five unique queued mock parcels, status-only and history fixtures, and unchanged unpaid COD orders. See the [WC-009 handover](handover/20261204-WC-009-mock-courier.md) and [Steadfast merchant requirements](STEADFAST_API.md).
 

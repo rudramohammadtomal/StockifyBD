@@ -64,7 +64,7 @@ function provision(bool $preview): array {
     $map=(array)get_option(PAGE_MAP,[]);
     foreach (definitions() as $slug=>$page) {
         $existing=isset($map[$slug]) ? get_post((int)$map[$slug]) : null;
-        if ($existing && $existing->post_type==='page' && $existing->post_status!=='trash') continue;
+        if ($existing && $existing->post_type==='page' && $existing->post_status!=='trash' && get_post_meta($existing->ID,'_sbd_store_page',true)===$slug) continue;
         $existing=get_page_by_path($slug,OBJECT,'page');
         if ($existing) {
             if (get_post_meta($existing->ID,'_sbd_store_page',true)===$slug) $map[$slug]=$existing->ID;

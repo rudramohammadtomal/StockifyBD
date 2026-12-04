@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -89,6 +89,7 @@ try {
             if ($LASTEXITCODE) { throw 'WC-010 staff booking checks failed' }
         }
     }
+    if ($Pages) { Run-Wp eval-file "$root/tests/store-pages-fixture.php" }
     if ($Polling) {
         python tests/mock-polling.py
         if ($LASTEXITCODE) { throw 'WC-012 mock polling checks failed' }
