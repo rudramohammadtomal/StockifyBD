@@ -14,7 +14,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-008-staff-orders |
 | WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-009-mock-courier |
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | READY_FOR_REVIEW | Codex / feat/WC-010-staff-bookings |
-| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | TODO | — |
+| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | IN_PROGRESS | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | TODO | — |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | TODO | — |
@@ -115,3 +115,5 @@ WC-009 self-review: final tested implementation 026b062 on feat/WC-009-mock-cour
 WC-010 claimed by Codex at 2026-12-04T14:05:19.5640425Z from WC-009 111470f. Staff single/bulk bookings, duplicate and ambiguous mock outcomes; live off.
 
 WC-010 evidence: TEST-20261204-006, functional and test commits d8e1d08 and 5acb11f, [handover](handover/20261204-WC-010-staff-bookings.md). Local self-review complete; branch integration and staging pending.
+
+WC-011 claimed by Codex at 2026-12-04T14:18:20.4038744Z from WC-010 3209110. Private native tracking, guest and account verification and responsive evidence.
