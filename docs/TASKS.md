@@ -101,4 +101,4 @@ WC-007 evidence: TEST-20261204-002, implementation 929d3a7, [handover](handover/
 
 WC-008 claimed by Codex 2026-12-04T11:12:02.5327815Z, base 50973e9. Staff order operations and owner-authorized local catalog import.
 
-WC-008 evidence: TEST-20261204-003 and docs/handover/20261204-WC-008-staff-catalog.md. Final verified changes are local on feat/WC-008-staff-orders. The existing private draft PR #6 is the earlier shared checkpoint.
+WC-008 evidence: TEST-20261204-003 and docs/handover/20261204-WC-008-staff-catalog.md. Verified commit `9224677` and the handover are shared on `origin/feat/WC-008-staff-orders` in [draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6). WC-009 is available for the next teammate to claim.

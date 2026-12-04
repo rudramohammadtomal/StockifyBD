@@ -1,6 +1,6 @@
 # StockifyBD project status
 
-WC-001 through WC-008 are READY_FOR_REVIEW. WC-008 is a local checkpoint on `feat/WC-008-staff-orders`, based on WC-007 `50973e9`. [Private draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6) contains the earlier shared checkpoint at `8946aef`. The subsequent verified changes and screenshots were saved locally at the owner's request. The local-only handover bundle described below contains those commits.
+WC-001 through WC-008 are READY_FOR_REVIEW. The final WC-008 implementation, screenshots and test evidence at `9224677` are on the private branch `feat/WC-008-staff-orders`, based on WC-007 `50973e9`. Start WC-009 from the head of that branch in your own clone and record your claim in [the task board](TASKS.md). [Draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6).
 
 The staff order desk was exercised through WordPress admin on HPOS, including manual phone COD, supplier verification for an uncounted item, confirmation, packing, role denials, private notes and retry behavior. Local reporting access omits customer delivery information. The storefront now uses the owner's orange and navy Stockify branding.
 

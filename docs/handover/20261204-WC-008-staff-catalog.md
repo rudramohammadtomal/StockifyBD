@@ -1,8 +1,18 @@
 # WC-008 staff operations and local catalog import
 
-## Final handover — 2026-12-04, local only
+## Start WC-009 from the shared WC-008 branch
 
-WC-008 is READY_FOR_REVIEW. The local machine holds the final work. The remote draft PR #6 ends at 8946aef. Use git log -1 on feat/WC-008-staff-orders for the latest local evidence commit. The code and docs bundle is C:\StockifyBD\.local\WC-008-handover.bundle. A teammate with the earlier remote branch can run git bundle verify PATH and git fetch PATH refs/heads/feat/WC-008-staff-orders:refs/heads/wc008-local-review in their own clone, using the actual bundle path. On this machine, open the existing StockifyBD repository and its current branch directly. The bundle contains tracked source, brand assets, evidence and instructions. Product content, imported site database, keys and catalog photos are private local data.
+WC-008 is READY_FOR_REVIEW in [private draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6). Commit `9224677` contains the verified WC-008 implementation and evidence. In your own clone, start a fresh branch from the shared handover:
+
+```sh
+git fetch origin feat/WC-008-staff-orders
+git switch -c feat/WC-009-courier-foundation FETCH_HEAD
+git rev-parse --short HEAD
+```
+
+Record the resulting base commit, your branch and UTC claim time in [TASKS.md](../TASKS.md). Start WC-009 with the [courier contract inventory](../INTEGRATIONS.md) and synthetic full-history and status-only fixtures. The README describes the local development lab. No merchant credentials or catalog download is required for those mocks.
+
+The repository contains the project code, brand assets, screenshots and test evidence. The merchant export, imported database, catalog photos and runtime keys stay on the local machine. The transfer instructions below apply if you also need to reproduce that catalog.
 
 All import and attachment jobs finished successfully. The local demo is http://127.0.0.1:8895/. Open WordPress admin → Order desk; staff roles were explicitly installed on this demo. Manual phone/Facebook order entry uses the local SKU/variation and native Bangladesh delivery rate. Fulfillment confirms supply for sourced items, then packs. Both steps retain the unpaid On hold status. The HTTP test exercised a phone order; Facebook is the alternate channel in the same form. Online gateways and courier booking remain deferred. The source's explicit Out of stock settings were preserved.
 
