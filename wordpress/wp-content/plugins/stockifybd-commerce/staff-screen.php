@@ -112,7 +112,9 @@ function detail_screen(int $id): void {
     if (current_user_can('sbd_orders_notes')) {
         echo '<div class="sbd-card"><h3>Private order notes</h3>';
         foreach (wc_get_order_notes(['order_id'=>$id,'type'=>'internal','limit'=>12]) as $note) {
-            echo '<p>'.esc_html(wp_strip_all_tags($note->content)).' · '.esc_html($note->added_by).'</p>';
+            $actor = (int)get_comment_meta($note->id,'_sbd_note_actor',true);
+            $name = $actor ? (get_the_author_meta('display_name',$actor) ?: 'Staff #'.$actor) : $note->added_by;
+            echo '<p>'.esc_html(wp_strip_all_tags($note->content)).' · '.esc_html($name).'</p>';
         }
         form_start('note',$id);
         echo '<label>New private note<input name="note" required></label>';submit_button('Save note','secondary','submit',false);

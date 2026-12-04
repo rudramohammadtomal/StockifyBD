@@ -69,7 +69,7 @@ function transition(int $id, string $action, bool $source_checked, string $note 
     $order = load_order($id);
     if ($action === 'note') {
         if ($note === '') throw new \DomainException('Enter a private note.');
-        $order->add_order_note($note,false,true);
+        $order->add_order_note($note,false,true,['_sbd_note_actor'=>get_current_user_id()]);
         return;
     }
     $steps = ['confirm'=>['received','confirmed'], 'pack'=>['confirmed','packed']];
@@ -87,7 +87,7 @@ function transition(int $id, string $action, bool $source_checked, string $note 
     $order->update_meta_data('_sbd_' . $to . '_utc',gmdate('c'));
     $order->update_meta_data('_sbd_assignee',get_current_user_id());
     $order->save();
-    $order->add_order_note('Staff marked the order ' . $to . '.',false,true);
+    $order->add_order_note('Staff marked the order ' . $to . '.',false,true,['_sbd_note_actor'=>get_current_user_id()]);
 }
 
 function lookup_args(array $metadata): array {

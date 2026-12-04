@@ -82,7 +82,8 @@ try:
     assert page(fulfillment,post,pack)[0]==200
     assert page(fulfillment,post,pack)[0]==200
     note=payload(page(support,url)[1],'note',order)
-    assert 'Supply verified by fixture staff.' in page(support,post,dict(note,note='Supply verified by fixture staff.'))[1]
+    saved_notes=page(support,post,dict(note,note='Supply verified by fixture staff.'))[1]
+    assert re.search(r'Supply verified by fixture staff\. · Support',saved_notes), 'Private note actor missing'
     packed=page(fulfillment,desk+'&stage=packed&channel=phone')[1]
     assert '#'+str(order) in packed
     capture('packed',desk+'&stage=packed&channel=phone',fc)
