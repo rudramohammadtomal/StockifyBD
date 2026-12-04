@@ -67,7 +67,7 @@ async function verify() {
         if(ready) break;
         await pause(125);
       }
-      if(!ready || !await value('document.documentElement.scrollWidth===innerWidth && getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()==="#0c2537" && !!document.querySelector(".foot .brand img")')) throw Error('Brand or layout check failed at '+width);
+      if(!ready || !await value('document.documentElement.scrollWidth===innerWidth && getComputedStyle(document.documentElement).getPropertyValue("--brand-orange").trim()==="#fb5731" && getComputedStyle(document.querySelector(".shop-button")).backgroundColor==="rgb(163, 62, 20)" && !!document.querySelector(".foot .brand img")')) throw Error('Brand or layout check failed at '+width);
       const {data}=await send('Page.captureScreenshot',{format:'png'});
       fs.writeFileSync(path.join(dest,'wc008-brand-'+device+'.png'),Buffer.from(data,'base64'));
       console.log('PASS storefront branding and width at',width);

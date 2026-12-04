@@ -9,7 +9,7 @@ add_action('after_setup_theme', static function () {
     register_nav_menus(['primary' => __('Store navigation', 'stockifybd'), 'footer' => __('Footer links', 'stockifybd')]);
 });
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('stockifybd', get_stylesheet_uri(), ['dashicons'], filemtime(get_stylesheet_directory() . '/style.css'));
+    wp_enqueue_style('stockifybd', get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . '/style.css'));
     if (function_exists('is_shop') && (is_shop() || is_product_taxonomy() || is_post_type_archive('product') || (is_search() && get_query_var('post_type') === 'product'))) {
         wp_enqueue_script('stockifybd-filters',get_theme_file_uri('/assets/catalog-filters.js'),[],filemtime(get_theme_file_path('/assets/catalog-filters.js')),true);
     }

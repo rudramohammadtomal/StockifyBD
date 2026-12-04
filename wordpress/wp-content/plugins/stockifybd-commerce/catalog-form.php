@@ -16,7 +16,7 @@ if (!$expanded) : ?>
     <?php endforeach; if ($sort !== '') : ?><input type="hidden" name="orderby" value="<?php echo esc_attr($sort); ?>"><?php endif; endif; ?>
     <label class="search-box"><span class="screen-reader-text">Search products by SKU, model or brand</span>
     <input type="search" name="s" maxlength="120" list="catalog-names" value="<?php echo esc_attr($search); ?>" placeholder="Search products, brands or SKUs"></label>
-    <button type="submit" aria-label="Search products"><span class="dashicons dashicons-search" aria-hidden="true"></span></button>
+    <button type="submit" aria-label="Search products"><span class="search-icon" aria-hidden="true"></span></button>
     <datalist id="catalog-names"><?php
     foreach (wc_get_products(['limit'=>6,'status'=>'publish','visibility'=>'visible','orderby'=>'date']) as $p) {
         if (get_post_field('post_password',$p->get_id()) !== '') continue;
@@ -30,7 +30,7 @@ if (!$expanded) : ?>
 $labels = [];
 ?>
 <details class="filter-panel">
-    <summary><span class="dashicons dashicons-filter" aria-hidden="true"></span>Filters<?php if ($selection) : ?><span class="filter-count"><?php echo count($selection); ?></span><?php endif; ?><span class="filter-chevron" aria-hidden="true"></span></summary>
+    <summary>Filters<?php if ($selection) : ?><span class="filter-count"><?php echo count($selection); ?></span><?php endif; ?><span class="filter-chevron" aria-hidden="true"></span></summary>
     <div class="filter-content">
         <div class="sheet-heading"><h2 id="filter-heading">Filters</h2><button type="button" data-close-filters aria-label="Close filters">×</button></div>
         <form class="catalog-form full-search" method="get" action="<?php echo esc_url(home_url('/')); ?>">

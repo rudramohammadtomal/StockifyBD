@@ -8,8 +8,8 @@
 <nav class="shop-nav" aria-label="Browse"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>" <?php if (is_shop()) echo 'aria-current="page"'; ?>>Shop</a><?php do_action('stockifybd_tracking_navigation'); ?></nav>
 <?php do_action('stockifybd_catalog_form', false); ?>
 <nav class="utilities" aria-label="Customer">
-<a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" aria-label="My account"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><span class="account-text">My account</span></a>
-<a class="cart-link" href="<?php echo esc_url(wc_get_cart_url()); ?>"><span class="dashicons dashicons-cart" aria-hidden="true"></span>Cart</a>
+<a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" aria-label="My account"><span class="account-icon" aria-hidden="true"></span><span class="account-text">My account</span></a>
+<a class="cart-link" href="<?php echo esc_url(wc_get_cart_url()); ?>">Cart</a>
 </nav><?php endif; ?></div>
 <?php if (has_nav_menu('primary')) : ?><nav class="collections" aria-label="Store navigation"><div class="bar"><?php wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>1]); ?></div></nav><?php endif; ?>
 </header><main id="main" class="content">
