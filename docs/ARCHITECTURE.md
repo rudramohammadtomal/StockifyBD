@@ -70,3 +70,7 @@ The custom commerce plugin registers staff capabilities and a private Order desk
 ## WC-029 responsive catalog
 
 The commerce plugin owns the GET filters and sanitized search state. The theme places the shared form in native details on the archive and progressively moves it into a modal dialog on phones. Without JavaScript it remains an inline form. Woo renders the product loop, order controls and native taxonomy archives. The stylesheet, filter script and icon font are served locally. The redesign adds no schema or third-party integration.
+
+## WC-009 mock courier
+
+The project courier plugin owns the v1 shipment/intent and event tables, mock capability interface and one Action Scheduler job. It gets order data through Woo CRUD. Each job carries only a shipment ID. The plugin never records recipient names, addresses, phones or raw provider bodies. [Storage and transaction decision](decisions/ADR-0005-courier-mock.md) · [Merchant API inventory](STEADFAST_API.md).

@@ -49,3 +49,5 @@ WC-007 uses native Woo product inventory, order metadata and database locking. P
 WC-008 uses the existing WordPress, WooCommerce and local MariaDB/SQLite runtimes. Product photos use local storage and the bundled Pillow decoder. Source files are deduplicated and converted to one bounded WebP per distinct image. No additional software purchase or subscription. Source bandwidth and disk usage depend on the actual catalog.
 
 WC-029 uses the existing original theme, commerce plugin, WordPress Dashicons, native browser controls and WooCommerce catalog data. Added software and recurring cost are zero.
+
+WC-009 uses the existing WooCommerce Action Scheduler, WordPress CLI, MariaDB and project-owned PHP code. Added license, subscription and test booking cost is zero. The public Laravel SDK was consulted as documentation. Actual merchant parcel, return and COD fees await merchant confirmation.

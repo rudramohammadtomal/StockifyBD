@@ -63,3 +63,5 @@ WC-002 actual implementation: local MU plugin intercepts WordPress HTTP before d
 WC-003 commerce plugin allows native COD in Woo checkout. Online gateways remain deferred. The isolated HPOS test uses no merchant accounts or provider APIs. GitHub origin tracks code and documentation only.
 
 WC-009 public source review and merchant verification checklist are in [Steadfast API requirements](STEADFAST_API.md). The SDK revision is pinned there. All merchant-specific capabilities remain unverified.
+
+WC-009 implementation uses WordPress constants STORE_EXTERNAL_MODE and STORE_STEADFAST_ENABLED. Only the exact mock mode and disabled live flag are accepted, in local or staging. Project classes expose fixture booking, current status and optional history. Unknown operations return unsupported. The mock contains no HTTP client or credential lookup. Actual carrier transport is deferred to WC-013.

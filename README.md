@@ -57,3 +57,7 @@ From C:\StockifyBD run ./scripts/test-hpos.ps1 -Staff using the WC-003 local pre
 ## Responsive shop preview
 
 Open [the local shop](http://127.0.0.1:8895/?page_id=5) with the demo running on this machine. On mobile, use **Filters** beside the sort menu. The imported-catalog browser check is `node tests/storefront-preview.cjs --catalog`. See [WC-029 screenshots and review](docs/handover/20261204-WC-029-mobile-storefront.md) for supported views and test steps.
+
+## WC-009 offline courier
+
+From the StockifyBD root run `./scripts/test-hpos.ps1 -Courier` with the existing offline HPOS prerequisites. The harness creates its own loopback MariaDB database and synthetic Woo orders, exercises both tracking profiles, and cleans up its temporary store. The persistent SQLite storefront is separate. For the two operator commands, migration version and resume instructions, see [the WC-009 handover](docs/handover/20261204-WC-009-mock-courier.md).

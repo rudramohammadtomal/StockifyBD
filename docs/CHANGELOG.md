@@ -51,3 +51,7 @@ The new Order desk supports manual phone/Facebook COD orders, district-based del
 ### WC-029
 
 The shop now puts products on the first phone screen. A mobile filter sheet and desktop sidebar offer category, brand, price and availability. Shoppers can remove individual choices and keep filters when sorting. Category and brand selectors include the full available lists and accept Bangla slugs. The homepage, archives and product details share the revised header and card styling.
+
+### WC-009
+
+Added an opt-in local courier simulation for packed synthetic COD orders. It records one mock parcel intent and can return either two supplied history events or a current status only. Standard checkout and staff packing do not start a courier job.

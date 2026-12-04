@@ -12,7 +12,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-006-bd-checkout |
 | WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | READY_FOR_REVIEW | Codex / feat/WC-007-checkout-retries |
 | WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-008-staff-orders |
-| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | IN_PROGRESS | Codex / feat/WC-009-mock-courier |
+| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-009-mock-courier |
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | TODO | — |
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | TODO | — |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | TODO | — |
@@ -109,3 +109,5 @@ WC-029 claimed by Codex at 2026-12-04T13:15:50.4015354Z, base b6a66f5. Self-revi
 WC-029 review evidence for WC-001 through WC-008 and the responsive shop is in TEST-20261204-004 and docs/handover/20261204-WC-029-mobile-storefront.md. The owner assigned review to Codex. Branch integration remains pending.
 
 WC-009 claimed by Codex at 2026-12-04T13:48:25.3793627Z from WC-029 acf652d. Public contract inventory, local courier fixtures, versioned shipment storage and scheduler. Live transport deferred.
+
+WC-009 self-review: final tested implementation 026b062 on feat/WC-009-mock-courier, TEST-20261204-005, [handover](handover/20261204-WC-009-mock-courier.md). WC-010 starts from this ticket branch. Integration into the release branch is pending.
