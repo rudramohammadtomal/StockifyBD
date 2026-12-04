@@ -48,7 +48,7 @@ async function verify() {
       if(await value('location.hash==="" && document.getElementById("parcel-code")!==null && document.readyState==="complete"')) break;
       await pause(125);
     }
-    if(!await value('location.href==="http://127.0.0.1:8896/track-order/" && !!document.getElementById("parcel-code")')) throw Error('Guest browser exchange failed');
+    if(!await value('location.href==="http://127.0.0.1:8896/track-order/" && !!document.getElementById("parcel-code")')) throw Error('Guest browser exchange failed: '+await value('JSON.stringify([location.pathname,!!location.hash,document.title,document.querySelector("[role=alert]")?.textContent,document.querySelector(".overview")!==null])'));
     for(const [device,width,height] of [['desktop',1440,950],['mobile',390,844]]){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
       await value('document.querySelector(".brand img").decode().then(()=>true)');

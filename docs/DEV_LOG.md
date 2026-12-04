@@ -55,3 +55,5 @@ WC-010 / 2026-12-04 / Codex. Claimed from 111470f. Added staff single/bulk appro
 WC-010 completion: final staff booking suite passed at 5acb11f. Verified partial bulk outcomes, independent overlapping submissions, v1 data preservation and hard exits both before and after mock acceptance. Final handover records test commands, remaining merchant verification and WC-011 as the next ticket.
 
 WC-011 / 2026-12-04 / Codex. Started from WC-010 at 3209110. Added a private read-only route, expiring guest access, account integration, responsive theme and local access tests. The first fixture run reached the public page and found the test checking a rendered 404 because local site indexing was disabled. Enabled the XML sitemap only in the disposable fixture and required an actual XML URL set in the assertion.
+
+WC-011 verification checkpoint. The archived WC-010 upgrade and two-worker guest exchange passed. The browser run exposed a difference between a programmatic POST and a form on a no-referrer page. The origin check now accepts an opaque Origin only when the browser marks the request same-origin. A fresh browser run is in progress.

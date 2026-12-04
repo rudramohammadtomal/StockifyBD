@@ -122,7 +122,10 @@ function handle(): void {
             $origin = get_http_origin();
             $site_origin = wp_parse_url(route_url());
             $expected = $site_origin['scheme'].'://'.$site_origin['host'].(isset($site_origin['port']) ? ':'.$site_origin['port'] : '');
-            if (($origin && $origin !== $expected) || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+            $site = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+            // A no-referrer form may send an opaque origin even on this page.
+            $same_origin = $origin === $expected || ($origin === 'null' && $site === 'same-origin');
+            if (($origin && !$same_origin) || $site === 'cross-site') {
                 status_header(403);
                 $message = $denied;
             } elseif (!allow_post()) {
