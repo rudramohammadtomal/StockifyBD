@@ -78,3 +78,5 @@ The project courier plugin owns the v1 shipment/intent and event tables, mock ca
 ## WC-010 staff courier boundary
 
 Order desk exposes local booking entry points. The courier plugin validates role, per-order approval and current eligibility. Each distinct parcel uses one asynchronous job and one durable dispatch claim. Receipt reconciliation reads the independent mock carrier ledger. See [booking states and schema v2](decisions/ADR-0006-mock-booking-recovery.md).
+
+The Courier plugin authorizes the virtual `/track-order/` route and selects allowlisted display fields from Woo order CRUD and the saved shipment ledger. The theme renders a standalone English or Bangla page using local assets. Schema v3 adds one InnoDB row per guest order with unique indexed token and session digests. One conditional update consumes each link. The tracking handler has no booking, lookup or scheduler call.

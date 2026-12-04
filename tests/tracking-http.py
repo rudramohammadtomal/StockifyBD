@@ -33,6 +33,14 @@ def exchange(op, link, endpoint=route):
 
 servers = []
 try:
+    # Use the actual WC-010 installer in the isolated store to rehearse a v2 upgrade.
+    for name in ('storage.php','provider.php'):
+        legacy = subprocess.check_output(['git','show','320911070f2902336ccc45170109bb6fcd20bc1b:wordpress/wp-content/plugins/stockifybd-courier/'+name],cwd=root)
+        (site.parent/('wc010-'+name)).write_bytes(legacy)
+    wp('--skip-plugins=stockifybd-courier','eval-file',root/'tests/tracking-migration.php','before')
+    wp('stockifybd','courier','install')
+    wp('eval-file',root/'tests/tracking-migration.php','after')
+    print('PASS WC-010 schema upgrade preserves existing parcel, events and carrier receipt',flush=True)
     ids = json.loads(fixture('seed'))
     for port in [8896,8897]:
         servers.append(subprocess.Popen([php,'-S','127.0.0.1:'+str(port),'-t',site], stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
@@ -46,7 +54,8 @@ try:
         assert 'noindex' in res.headers['X-Robots-Tag'] and res.headers['Referrer-Policy']=='no-referrer'
         assert "default-src 'none'" in res.headers['Content-Security-Policy']
     assert 'T-MOCK-' not in public and all(url.startswith(base+'/') for url in re.findall('(?:src|href)="([^"]+)"',public) if url.startswith('http'))
-    assert 'track-order' not in page(guest,base+'/?sitemap=posts&sitemap-subtype=page&paged=1')[1]
+    sitemap = page(guest,base+'/?sitemap=posts&sitemap-subtype=page&paged=1')[1]
+    assert '<urlset' in sitemap and route not in sitemap, 'Expected page sitemap XML without the tracking route'
     receipt = page(guest,ids['receipt'])[1]
     assert 'Get private tracking link' in receipt, 'Guest receipt action missing'
     form = next(f for f in re.findall(r'<form\b[^>]*>.*?</form>',receipt,re.S) if 'value="issue"' in f)
@@ -56,6 +65,12 @@ try:
         match = re.search(r'id="open-private" href="([^"]+)"',result[1])
         assert match, 'Issue from verified receipt failed'
         return unescape(match[1])
+    cross_site = urllib.request.Request(route, data=b'intent=exchange', headers={'Origin':'https://example.invalid'})
+    try:
+        guest.open(cross_site)
+        raise AssertionError('Cross-site submission accepted')
+    except urllib.error.HTTPError as response:
+        assert response.code==403
     assert denied in page(guest,route,dict(fields,proof='invalid'))[1]
     assert denied in page(guest,route,dict(fields,receipt='invalid'))[1]
     old = issue()
@@ -98,6 +113,8 @@ try:
     assert 'Status only.' in page(owner,guessed)[1]
     assert 'Awaiting courier booking' in page(owner,route+'?order='+str(ids['unbooked']))[1]
     assert 'Order cancelled' in page(owner,route+'?order='+str(ids['cancelled']))[1]
+    fixture('returned')
+    assert 'Returned' in page(owner,guessed)[1] and 'Code unavailable' in page(owner,guessed)[1]
     fixture('stale')
     assert 'over 24 hours old' in page(owner,guessed)[1]
     assert denied in page(other,guessed)[1] and denied in page(guest,guessed)[1]
@@ -113,8 +130,8 @@ try:
     for _ in range(21):
         code,_,_=exchange(guest,'invalid')
         if code==429: break
-    assert code==429 and fixture('ledger')=='3'
-    print('PASS throttled requests and exactly three original mock bookings after all tracking reads',flush=True)
+    assert code==429 and fixture('ledger')=='4'
+    print('PASS throttled requests and three test bookings plus one unchanged historical receipt after all tracking reads',flush=True)
 finally:
     for server in servers:
         server.terminate()

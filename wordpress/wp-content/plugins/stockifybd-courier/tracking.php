@@ -119,7 +119,13 @@ function handle(): void {
             status_header(503);
             $message = label('Tracking is temporarily unavailable. Please try again later.','ট্র্যাকিং সাময়িকভাবে বন্ধ। পরে আবার চেষ্টা করুন।');
         } elseif ($method === 'POST') {
-            if (!allow_post()) {
+            $origin = get_http_origin();
+            $site_origin = wp_parse_url(route_url());
+            $expected = $site_origin['scheme'].'://'.$site_origin['host'].(isset($site_origin['port']) ? ':'.$site_origin['port'] : '');
+            if (($origin && $origin !== $expected) || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+                status_header(403);
+                $message = $denied;
+            } elseif (!allow_post()) {
                 status_header(429);
                 header('Retry-After: 300');
                 $message = label('Too many attempts. Please try again in five minutes.','অনেকবার চেষ্টা হয়েছে। পাঁচ মিনিট পরে চেষ্টা করুন।');

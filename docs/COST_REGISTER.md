@@ -53,3 +53,5 @@ WC-029 uses the existing original theme, commerce plugin, WordPress Dashicons, n
 WC-009 uses the existing WooCommerce Action Scheduler, WordPress CLI, MariaDB and project-owned PHP code. Added license, subscription and test booking cost is zero. The public Laravel SDK was consulted as documentation. Actual merchant parcel, return and COD fees await merchant confirmation.
 
 WC-010 uses the project plugins, WooCommerce Action Scheduler and local fixture tools. Added software, subscription and parcel charges are zero. The carrier ledger is a mock database table.
+
+WC-011 uses project-owned PHP, CSS and JavaScript, WooCommerce core and the existing MariaDB instance. Added software, subscription and mock shipment cost are zero. Guest access uses one expiring credential row per participating order. Viewing a parcel creates no attachments or per-view files.

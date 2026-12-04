@@ -59,3 +59,7 @@ Added an opt-in local courier simulation for packed synthetic COD orders. It rec
 ### WC-010
 
 Fulfillment staff can preview and confirm single or bulk mock bookings, see each parcel outcome, and check an unclear result against its existing invoice. The mock worker protects against duplicate submissions and worker restarts.
+
+### WC-011
+
+Customers can track a saved mock shipment on StockifyBD in English or Bangla. Guest receipts issue one-time private links. Signed-in customers can track their own orders from My Account. The page distinguishes courier events, status-only updates and store milestones, and shows when the saved update was last checked.

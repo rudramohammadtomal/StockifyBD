@@ -91,7 +91,6 @@ try {
     }
     if ($Tracking) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
-        Run-Wp stockifybd courier install
         python tests/tracking-http.py
         if ($LASTEXITCODE) { throw 'WC-011 tracking checks failed' }
     }

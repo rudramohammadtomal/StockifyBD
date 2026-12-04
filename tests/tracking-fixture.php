@@ -14,6 +14,8 @@ if ($phase === 'seed') {
         if (is_wp_error($users[$name])) WP_CLI::error('Fixture user creation failed.');
     }
     \WC_Install::create_pages();
+    // Enable the sitemap only on this disposable loopback site so the XML can be verified.
+    update_option('blog_public', 1);
     $result = [];
     foreach (['guest','buyer','other','unbooked','cancelled'] as $name) {
         $order = wc_create_order(['customer_id'=>$users[$name] ?? (in_array($name,['unbooked','cancelled'],true)?$users['buyer']:0)]);
@@ -53,6 +55,7 @@ switch ($phase) {
     case 'expire-session': $wpdb->update($access,['session_until'=>time()-1],['order_id'=>$id]); break;
     case 'reassign':
         $order=wc_get_order($id); $order->set_customer_id(get_user_by('login','fixture_other')->ID); $order->save(); break;
+    case 'returned': $wpdb->update($ship,['raw_status'=>'returned','tracking_code'=>null],['order_id'=>$ids['buyer']]); break;
     case 'stale': $wpdb->update($ship,['observed_utc'=>'2026-01-01 09:00:00'],['order_id'=>$ids['buyer']]); break;
     case 'ledger':
         $table=$wpdb->prefix.'sbd_mock_carrier_receipts';
