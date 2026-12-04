@@ -40,6 +40,25 @@ async function verify() {
     return reply.result.value;
   }
   const fixture=JSON.parse(fs.readFileSync(0,'utf8'));
+  if(fixture.label==='tracking') {
+    if(!/^http:\/\/127\.0\.0\.1:8896\/track-order\/#t=[a-f0-9]{64}$/.test(fixture.url)) throw Error('Expected one-time loopback link');
+    await send('Network.enable');
+    await send('Page.navigate',{url:fixture.url});
+    for(let i=0;i<160;i++){
+      if(await value('location.hash==="" && document.getElementById("parcel-code")!==null && document.readyState==="complete"')) break;
+      await pause(125);
+    }
+    if(!await value('location.href==="http://127.0.0.1:8896/track-order/" && !!document.getElementById("parcel-code")')) throw Error('Guest browser exchange failed');
+    for(const [device,width,height] of [['desktop',1440,950],['mobile',390,844]]){
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
+      await value('document.querySelector(".brand img").decode().then(()=>true)');
+      if(!await value('document.documentElement.scrollWidth===innerWidth && document.querySelector(".events .timeline").children.length===2')) throw Error('Timeline or responsive width check failed');
+      const full=await value('document.documentElement.scrollHeight');
+      const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:full,scale:1}});
+      fs.writeFileSync(path.join(dest,'wc011-tracking-'+device+'.png'),Buffer.from(data,'base64'));
+    }
+    return;
+  }
   if(new URL(fixture.url).origin!=='http://127.0.0.1:8896'||!['manual','confirmed','packed'].includes(fixture.label))throw Error('Unexpected fixture');
   await send('Network.enable');await send('Network.setCookies',{cookies:fixture.cookies});
   await send('Emulation.setDeviceMetricsOverride',{width:1360,height:1050,deviceScaleFactor:1,mobile:false});

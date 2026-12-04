@@ -5,7 +5,7 @@
 <header class="mast"><div class="bar">
 <a class="brand" href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_theme_file_uri('/assets/stockify-logo-transparent.png')); ?>" width="700" height="512" alt="StockifyBD home"></a>
 <?php if (function_exists('wc_get_page_permalink')) : ?>
-<nav class="shop-nav" aria-label="Browse"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>" <?php if (is_shop()) echo 'aria-current="page"'; ?>>Shop</a></nav>
+<nav class="shop-nav" aria-label="Browse"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>" <?php if (is_shop()) echo 'aria-current="page"'; ?>>Shop</a><?php do_action('stockifybd_tracking_navigation'); ?></nav>
 <?php do_action('stockifybd_catalog_form', false); ?>
 <nav class="utilities" aria-label="Customer">
 <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" aria-label="My account"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><span class="account-text">My account</span></a>

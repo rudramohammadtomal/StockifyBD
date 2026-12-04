@@ -3,7 +3,7 @@ namespace StockifyBD\Courier;
 
 defined('ABSPATH') || exit;
 
-const VERSION = 2;
+const VERSION = 3;
 const VERSION_OPTION = 'stockifybd_courier_schema';
 
 function tables(): array {
@@ -14,7 +14,7 @@ function tables(): array {
 function install_schema(): void {
     global $wpdb;
     require_mock_mode();
-    if (!in_array((string)get_option(VERSION_OPTION, 0), ['0', '1', (string)VERSION], true) || defined('FQDBDIR')) {
+    if (!in_array((string)get_option(VERSION_OPTION, 0), ['0', '1', '2', (string)VERSION], true) || defined('FQDBDIR')) {
         throw new \RuntimeException('Cannot install this schema on this version or database.');
     }
     [$shipments, $events] = tables();
@@ -62,7 +62,19 @@ function install_schema(): void {
         calls int unsigned NOT NULL,
         PRIMARY KEY  (invoice)
     ) ENGINE=InnoDB $collation;");
-    foreach ([$receipts=>['PRIMARY'=>['invoice']], $shipments=>['PRIMARY'=>['id'],'order_parcel'=>['order_id','parcel_seq'],'invoice'=>['invoice']],
+    $access = $wpdb->prefix.'sbd_tracking_access';
+    dbDelta("CREATE TABLE $access (
+        order_id bigint unsigned NOT NULL,
+        token_hash char(64) DEFAULT NULL,
+        token_until bigint unsigned NOT NULL DEFAULT 0,
+        session_hash char(64) DEFAULT NULL,
+        session_until bigint unsigned NOT NULL DEFAULT 0,
+        PRIMARY KEY  (order_id),
+        UNIQUE KEY token_hash (token_hash),
+        UNIQUE KEY session_hash (session_hash)
+    ) ENGINE=InnoDB $collation;");
+    write_query($wpdb->query("SELECT order_id,token_hash,token_until,session_hash,session_until FROM $access LIMIT 0"));
+    foreach ([$access=>['PRIMARY'=>['order_id'],'token_hash'=>['token_hash'],'session_hash'=>['session_hash']], $receipts=>['PRIMARY'=>['invoice']], $shipments=>['PRIMARY'=>['id'],'order_parcel'=>['order_id','parcel_seq'],'invoice'=>['invoice']],
               $events=>['PRIMARY'=>['shipment_id','event_id']]] as $table=>$required) {
         $engine = $wpdb->get_var($wpdb->prepare('SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s', $table));
         $keys = [];

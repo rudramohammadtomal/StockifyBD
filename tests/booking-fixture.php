@@ -46,7 +46,7 @@ if ($phase === 'legacy') {
     return;
 }
 if ($phase === 'seed') {
-    booking_assert((int)get_option(C\VERSION_OPTION)===2,'Migration marker missing.');
+    booking_assert((int)get_option(C\VERSION_OPTION)===C\VERSION,'Migration marker missing.');
     foreach ($ids as $name=>$id) {
         $row=C\order_shipment($id);
         booking_assert($row->actor_id==0 && $row->payload_hash==='' && $row->scenario==='accepted','v1 intent changed.');
