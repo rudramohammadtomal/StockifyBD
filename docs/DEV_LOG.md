@@ -57,3 +57,5 @@ WC-010 completion: final staff booking suite passed at 5acb11f. Verified partial
 WC-011 / 2026-12-04 / Codex. Started from WC-010 at 3209110. Added a private read-only route, expiring guest access, account integration, responsive theme and local access tests. The first fixture run reached the public page and found the test checking a rendered 404 because local site indexing was disabled. Enabled the XML sitemap only in the disposable fixture and required an actual XML URL set in the assertion.
 
 WC-011 verification checkpoint. The archived WC-010 upgrade and two-worker guest exchange passed. The browser run exposed a difference between a programmatic POST and a form on a no-referrer page. The origin check now accepts an opaque Origin only when the browser marks the request same-origin. A fresh browser run is in progress.
+
+WC-011 final review. The standalone tracking and staff regressions exited 0. Saved browser captures at f381b1a, recorded evidence and advanced the queue to WC-012. See TEST-20261204-007.

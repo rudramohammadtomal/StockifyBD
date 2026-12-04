@@ -21,3 +21,9 @@ The timeline reads saved snapshots. Store and mock courier events have separate 
 Run `./scripts/test-hpos.ps1 -Tracking` with loopback ports 8896 and 8897 available. It creates synthetic HPOS orders and test accounts, runs access tests through WordPress and captures desktop and mobile previews. `./scripts/test-hpos.ps1 -Courier` exercises the earlier mock workflow. The disposable store is removed on exit. The test browser profile and its short-lived private cookies live inside that store.
 
 On a retained mock store, pause its worker and take a consistent pre-upgrade database backup. Deactivating Courier removes tracking and preserves shipment data. Before switching to older schema code, restore the matching backup in a separate private copy with workers paused. Verify existing invoices and receipts. Never overwrite subsequent orders. Do not transfer the guest-access table, real order keys, cookie values or full receipt URLs in a handover.
+
+## Verified handover
+
+The final tracking, courier, and combined staff/booking suites all exited 0. See [TEST-20261204-007](../TEST_LOG.md) for command details, earlier failures and coverage. The functional change is at `0e0341b` and the previews are at `f381b1a`. The implementation is ready for review on the [private WC-011 branch](https://github.com/rudramohammadtomal/StockifyBD/tree/feat/WC-011-private-tracking). Use this branch for WC-012. Staging and release are pending.
+
+[Desktop preview](wc011-tracking-desktop.png) and [mobile preview](wc011-tracking-mobile.png) show the same synthetic guest shipment at 1440px and 390px widths. Both captures include the entire page.
