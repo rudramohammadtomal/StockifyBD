@@ -61,3 +61,5 @@ WooCommerce native COD is required. Online gateway intentionally deferred, no li
 WC-002 actual implementation: local MU plugin intercepts WordPress HTTP before dispatch, suppresses wp_mail, excludes non-COD checkout methods, and disables the asynchronous Action Scheduler runner. Lab config disables WP-Cron and sets WP_HTTP_BLOCK_EXTERNAL. These application-level guards do not implement the proposed carrier adapter, REST routes, or consent/outbox. No SDK, provider credentials, online payment plugin or tracking script installed.
 
 WC-003 commerce plugin allows native COD in Woo checkout. Online gateways remain deferred. The isolated HPOS test uses no merchant accounts or provider APIs. GitHub origin tracks code and documentation only.
+
+WC-009 public source review and merchant verification checklist are in [Steadfast API requirements](STEADFAST_API.md). The SDK revision is pinned there. All merchant-specific capabilities remain unverified.
