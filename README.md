@@ -61,3 +61,7 @@ Open [the local shop](http://127.0.0.1:8895/?page_id=5) with the demo running on
 ## WC-009 offline courier
 
 From the StockifyBD root run `./scripts/test-hpos.ps1 -Courier` with the existing offline HPOS prerequisites. The harness creates its own loopback MariaDB database and synthetic Woo orders, exercises both tracking profiles, and cleans up its temporary store. The persistent SQLite storefront is separate. For the two operator commands, migration version and resume instructions, see [the WC-009 handover](docs/handover/20261204-WC-009-mock-courier.md).
+
+## WC-010 staff mock bookings
+
+In a prepared MariaDB mock fixture, open Order desk to preview and confirm one or more packed synthetic COD orders. Run `./scripts/test-hpos.ps1 -Bookings -Staff` from the repository root for the staff booking and recovery checks. See the [WC-010 operator handover](docs/handover/20261204-WC-010-staff-bookings.md).

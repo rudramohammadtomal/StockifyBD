@@ -55,3 +55,7 @@ The shop now puts products on the first phone screen. A mobile filter sheet and 
 ### WC-009
 
 Added an opt-in local courier simulation for packed synthetic COD orders. It records one mock parcel intent and can return either two supplied history events or a current status only. Standard checkout and staff packing do not start a courier job.
+
+### WC-010
+
+Fulfillment staff can preview and confirm single or bulk mock bookings, see each parcel outcome, and check an unclear result against its existing invoice. The mock worker protects against duplicate submissions and worker restarts.

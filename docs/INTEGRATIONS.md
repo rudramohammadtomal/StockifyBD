@@ -65,3 +65,5 @@ WC-003 commerce plugin allows native COD in Woo checkout. Online gateways remain
 WC-009 public source review and merchant verification checklist are in [Steadfast API requirements](STEADFAST_API.md). The SDK revision is pinned there. All merchant-specific capabilities remain unverified.
 
 WC-009 implementation uses WordPress constants STORE_EXTERNAL_MODE and STORE_STEADFAST_ENABLED. Only the exact mock mode and disabled live flag are accepted, in local or staging. Project classes expose fixture booking, current status and optional history. Unknown operations return unsupported. The mock contains no HTTP client or credential lookup. Actual carrier transport is deferred to WC-013.
+
+WC-010 exercises staff booking through independent mock responses for acceptance, definite refusal, lost reply with invoice recovery, status-only evidence and unknown outcome. Local test hooks simulate worker interruption. No new provider endpoint, token, webhook, real rate or merchant permission was verified.

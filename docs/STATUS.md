@@ -6,4 +6,6 @@ The local store uses the owner's orange and navy branding, a mobile filter sheet
 
 WC-009 is READY_FOR_REVIEW on `feat/WC-009-mock-courier`, based on WC-029 at `acf652d`. Codex self-reviewed and tested the mock courier implementation at `026b062`. The final offline HPOS run passed with five unique queued mock parcels, status-only and history fixtures, and unchanged unpaid COD orders. See the [WC-009 handover](handover/20261204-WC-009-mock-courier.md) and [Steadfast merchant requirements](STEADFAST_API.md).
 
-Next is WC-010, covering authorized single/bulk staff actions and ambiguous booking recovery against mocks. Start from the head of the private WC-009 branch. The merchant-specific contract, representative staging and production release remain pending. Online gateways are deferred.
+WC-010 is READY_FOR_REVIEW on `feat/WC-010-staff-bookings`, based on WC-009 at `111470f`. The final staff HTTP and migration run passed at `5acb11f`. Single and bulk submissions preserve each parcel invoice, and an uncertain response only triggers a receipt lookup. See the [staff booking handover](handover/20261204-WC-010-staff-bookings.md) and TEST-20261204-006.
+
+WC-011 is next for the private native customer tracking page. Start from the WC-010 branch. Live Steadfast booking stays disabled, online gateways are deferred, and representative staging and release are pending.

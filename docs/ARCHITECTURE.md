@@ -74,3 +74,7 @@ The commerce plugin owns the GET filters and sanitized search state. The theme p
 ## WC-009 mock courier
 
 The project courier plugin owns the v1 shipment/intent and event tables, mock capability interface and one Action Scheduler job. It gets order data through Woo CRUD. Each job carries only a shipment ID. The plugin never records recipient names, addresses, phones or raw provider bodies. [Storage and transaction decision](decisions/ADR-0005-courier-mock.md) · [Merchant API inventory](STEADFAST_API.md).
+
+## WC-010 staff courier boundary
+
+Order desk exposes local booking entry points. The courier plugin validates role, per-order approval and current eligibility. Each distinct parcel uses one asynchronous job and one durable dispatch claim. Receipt reconciliation reads the independent mock carrier ledger. See [booking states and schema v2](decisions/ADR-0006-mock-booking-recovery.md).
