@@ -6,6 +6,7 @@ import html
 import json
 import sqlite3
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / '.local/catalog-import'
@@ -18,9 +19,9 @@ def readonly(path):
 def amount(value):
     return decimal.Decimal(value) if value not in (None, '') else None
 
-def term_names(text):
+def term_names(text, hierarchical=True):
     # Woo exports multiple hierarchy paths separated by commas, with literal commas escaped.
-    return {html.unescape(v.split('>')[-1].strip().replace('\0',',')).casefold() for v in
+    return {html.unescape((v.split('>')[-1] if hierarchical else v).strip().replace('\0',',')).casefold() for v in
             text.replace('\\,','\0').split(',') if v.strip()}
 
 def main():
@@ -41,8 +42,12 @@ def main():
     for id,key,value in db.execute(f"select post_id,meta_key,meta_value from {prefix}postmeta where meta_key in ({','.join('?' for k in keys)})",keys):
         meta[id][key]=value
     tax=collections.defaultdict(set)
-    for id,kind,name in db.execute(f"select r.object_id,tt.taxonomy,t.name from {prefix}term_relationships r join {prefix}term_taxonomy tt on tt.term_taxonomy_id=r.term_taxonomy_id join {prefix}terms t on t.term_id=tt.term_id where tt.taxonomy in ('product_cat','product_brand','product_type')"):
+    for id,kind,name in db.execute(f"select r.object_id,tt.taxonomy,t.name from {prefix}term_relationships r join {prefix}term_taxonomy tt on tt.term_taxonomy_id=r.term_taxonomy_id join {prefix}terms t on t.term_id=tt.term_id where tt.taxonomy in ('product_cat','product_brand','product_type','product_tag')"):
         tax[id,kind].add(html.unescape(name).casefold())
+    attributes=collections.defaultdict(dict)
+    for id,key,value in db.execute(f"select m.post_id,m.meta_key,m.meta_value from {prefix}postmeta m join {prefix}posts p on p.ID=m.post_id where p.post_type='product_variation' and m.meta_key like 'attribute_%'"):
+        attributes[id][key]=value
+    option_names={(kind,slug):html.unescape(name) for kind,slug,name in db.execute(f"select tt.taxonomy,t.slug,t.name from {prefix}terms t join {prefix}term_taxonomy tt on t.term_id=tt.term_id where tt.taxonomy like 'pa_%'")}
     images=dict(readonly(WORK/'images.sqlite3').execute("select url,file from images where status='ok'"))
     source_media={str(s):json.loads(urls) for s,urls in readonly(WORK/'source.sqlite3').execute('select id,images from manifest')}
     paths={id:m['_wp_attached_file'] for id,m in meta.items() if '_wp_attached_file' in m}
@@ -70,6 +75,15 @@ def main():
         if variation:
             expected_parent=products.get(sku_source[row['Parent']],(0,))[0]
             check(parent==expected_parent,'variation parent',src)
+            for index in (1,2):
+                name=row[f'Attribute {index} name'].strip().casefold()
+                if not name: continue
+                is_global=row[f'Attribute {index} global']=='1'
+                key=('pa_' if is_global else '')+name
+                raw=attributes[id].get('attribute_'+key)
+                actual=option_names.get((key,raw),unquote(raw or '')) if is_global else raw
+                expected=html.unescape(row[f'Attribute {index} value(s)']).strip().casefold()
+                check(raw is not None and html.unescape(actual or '').strip().casefold()==expected,'variation option',src)
         else:
             check(row['Type'].split(',')[0] in tax[id,'product_type'],'product type',src)
         if row['Type']!='variable':
@@ -81,9 +95,9 @@ def main():
         check(amount(data.get('_stock'))==amount(row['Stock']),'stock quantity',src)
         if row['Type']!='variable' and not tracked:
             check(data.get('_stock_status')==('instock' if row['In stock?']=='1' else 'outofstock'),'stock status',src)
-        for col,taxonomy in [('Categories','product_cat'),('Brands','product_brand')]:
+        for col,taxonomy in [('Categories','product_cat'),('Brands','product_brand'),('Tags','product_tag')]:
             if row[col]:
-                check(term_names(row[col])==tax[id,taxonomy],col,src)
+                check(term_names(row[col],hierarchical=col!='Tags')==tax[id,taxonomy],col,src)
         urls=source_media[src]
         expected=list(dict.fromkeys('catalog/'+images[u] for u in urls if u in images))
         attached=[int(n) for n in [data.get('_thumbnail_id'),*(data.get('_product_image_gallery') or '').split(',')] if n and n!='0']

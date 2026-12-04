@@ -75,7 +75,8 @@ def fetch(url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('export', type=Path)
-    parser.add_argument('--retry', action='store_true')
+    parser.add_argument('--retry', action='store_true', help='Retry all previous failures, including missing URLs.')
+    parser.add_argument('--retry-transient', action='store_true', help='Retry transport or decode failures, keeping permanent HTTP 404/410 results.')
     args = parser.parse_args()
     csv.field_size_limit(50_000_000)
     with args.export.open(encoding='utf-8-sig', newline='') as stream:
@@ -84,7 +85,7 @@ def main():
     db = sqlite3.connect(WORK / 'images.sqlite3')
     db.execute('create table if not exists images(url text primary key, status text, file text, width integer, height integer)')
     done = {url for url, status, file in db.execute('select url,status,file from images') if
-            (status == 'ok' and (UPLOADS / file).is_file()) or (status != 'ok' and not args.retry)}
+            (status == 'ok' and (UPLOADS / file).is_file()) or (status != 'ok' and not args.retry and (not args.retry_transient or status in {'http-404','http-410','unsupported-url'}))}
     pending = [url for url in urls if url not in done]
     with ThreadPoolExecutor(6) as pool:
         for count, row in enumerate(pool.map(fetch, pending), 1):

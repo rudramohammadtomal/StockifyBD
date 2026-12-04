@@ -22,7 +22,10 @@ $query=$src->prepare('SELECT id,images FROM manifest WHERE id>? ORDER BY id');
 $query->execute([$last]);
 $rows=0;$with=0;$slots=0;
 while ($row=$query->fetch(PDO::FETCH_ASSOC)) {
-    if ($rows%50===0) $wpdb->query('START TRANSACTION');
+    if ($rows%50===0) {
+        $wpdb->query('START TRANSACTION');
+        wp_defer_term_counting(true);
+    }
     $product=wc_get_product($ids[$row['id']]->id);
     if (!$product) WP_CLI::error('Missing mapped product.');
     [$categories,$brands] = $source_terms[$row['id']];
@@ -38,7 +41,7 @@ while ($row=$query->fetch(PDO::FETCH_ASSOC)) {
         if (!isset($mapped[$file])) {
             $abs=$upload['basedir'].'/'.$file;
             if (!is_file($abs)) WP_CLI::error('Downloaded image missing from local uploads.');
-            $id=wp_insert_attachment(['post_title'=>$product->get_name(),'post_mime_type'=>'image/webp','post_status'=>'inherit','guid'=>$upload['baseurl'].'/'.$file],$abs,0,true);
+            $id=wp_insert_attachment(['post_title'=>$product->get_name(),'post_name'=>'catalog-'.basename($file,'.webp'),'post_mime_type'=>'image/webp','post_status'=>'inherit','guid'=>$upload['baseurl'].'/'.$file],$abs,0,true);
             if (is_wp_error($id)) WP_CLI::error($id->get_error_message());
             wp_update_attachment_metadata($id,['width'=>(int)$info['width'],'height'=>(int)$info['height'],'file'=>$file,'sizes'=>[],'filesize'=>filesize($abs)]);
             $mapped[$file]=$id;
@@ -56,6 +59,7 @@ while ($row=$query->fetch(PDO::FETCH_ASSOC)) {
     ++$rows;
     $last=(int)$row['id'];
     if ($rows%50===0) {
+        wp_defer_term_counting(false);
         update_option('sbd_media_cursor',$last,false);
         $wpdb->query('COMMIT');
         wp_cache_flush();
@@ -63,6 +67,7 @@ while ($row=$query->fetch(PDO::FETCH_ASSOC)) {
     }
 }
 if ($rows%50) {
+    wp_defer_term_counting(false);
     update_option('sbd_media_cursor',$last,false);
     $wpdb->query('COMMIT');
 }
