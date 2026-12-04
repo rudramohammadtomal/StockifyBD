@@ -1,6 +1,6 @@
 # StockifyBD local development
 
-Read AGENTS.md, the master specification, docs/STATUS.md and docs/TASKS.md first. The active documents live at this repository root. WooCommerce_Codex_Project_Kit/ is the original delivery copy. Git tracks this project independently at C:\StockifyBD; the private origin is listed below.
+Read AGENTS.md, the master specification, docs/STATUS.md and docs/TASKS.md first. The active documents live at this repository root. WooCommerce_Codex_Project_Kit/ is the original delivery copy. Git is local to C:\StockifyBD and has no remote.
 
 The existing storefront runs at http://127.0.0.1:8895/ with the project-owned classic theme under wordpress/wp-content/themes/stockifybd. On this machine run `& '.\Start StockifyBD.cmd'` from PowerShell if the port is free. Ctrl+C stops a foreground instance. The runtime, demo DB, media and administrator login are local-only. Do not run the legacy .local install/configure scripts over the demo store.
 
@@ -15,11 +15,3 @@ Use PowerShell 7, Windows x64 and tar.exe. From the repository root run `./scrip
 Setup extracts pinned binaries into .local/wc-lab, creates random local keys and a disposable fixture administrator, provisions a dedicated private SQLite database outside its webroot, activates the existing theme and WooCommerce and runs nine smoke assertions. Running it again preserves the fixture DB and reapplies baseline settings. The optional second fixture is `./scripts/setup-lab.ps1 -LabName wc-lab-clean`. Neither command serves a lab or connects to the demo database. For smoke only, run `.local/wc-lab/php/php.exe .local/wp-cli.phar --path=.local/wc-lab/wordpress eval-file tests/local-smoke.php`.
 
 Lint in PowerShell with `Get-ChildItem scripts,tests,wordpress/wp-content/themes/stockifybd,wordpress/wp-content/mu-plugins -Recurse -Filter *.php | ForEach-Object { & .local/php/php.exe -l $_.FullName; if ($LASTEXITCODE) { throw 'Lint failed' } }`. The local guard intercepts WordPress HTTP and mail; direct sockets or browser scripts are outside those hooks. Keep future provider adapters on WordPress HTTP and explicit mock transports. Release packaging must exclude the local MU guard, lab config, archives, DB, logs and development credentials.
-
-## WC-003 commerce baseline
-
-Private origin: https://github.com/rudramohammadtomal/StockifyBD. The ticket branches are stacked; see docs/STATUS.md for current review state. Runtime packages, DBs, credentials and uploads stay local.
-
-Windows PowerShell 7: run ./scripts/setup-lab.ps1 first. Obtain the official portable ZIP from https://archive.mariadb.org/mariadb-11.4.9/winx64-packages/mariadb-11.4.9-winx64.zip into .local/mariadb-11.4.9-winx64.zip. Check (Get-FileHash .local/mariadb-11.4.9-winx64.zip).Hash against 802F9F40A9DCA774A3BA62F39C21093942954F178D6D7D458DC51453929BCDDA before running tar.exe -xf .local/mariadb-11.4.9-winx64.zip -C .local. Run ./scripts/test-hpos.ps1 from the root. It provisions a disposable loopback-only MariaDB, synthetic order and dedicated WP installation, then stops its process and removes its own fixture. No Windows service. Use this pinned binary for reproducing the fixture only; production version selection is separate.
-
-The local demo uses stockifybd-commerce and the classic shortcodes. Local provisioning command after plugin activation: .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/configure-local-cod.php. This may create pages and enable COD/guest checkout; it is intended only for a guarded local development site. The demo's original page IDs are retained under stockifybd_before_classic_cart and stockifybd_before_classic_checkout. To revert in Woo settings, reselect the original pages and restore the prior COD/guest settings. No order schema migration is performed by the plugin.

@@ -23,7 +23,3 @@ Record user-visible changes by release or milestone. This is not a substitute fo
 ### WC-001 / WC-002 local development
 
 Preserved the original three-product theme, added a version-checked offline fixture installer and a local-only transport guard. No customer-facing release.
-
-### WC-003
-
-Added the StockifyBD Commerce plugin and local classic cart/checkout provisioning, enabled native guest COD in the demo, and added a disposable MariaDB order-storage test.
