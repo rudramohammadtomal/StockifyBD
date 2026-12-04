@@ -15,7 +15,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | DONE | Codex / feat/WC-009-mock-courier |
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | DONE | Codex / feat/WC-010-staff-bookings |
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
-| WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | TODO | — |
+| WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | IN_PROGRESS | Codex / feat/WC-012-mock-tracking-sync |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | TODO | — |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | TODO | — |
@@ -121,3 +121,5 @@ WC-011 claimed by Codex at 2026-12-04T14:18:20.4038744Z from WC-010 3209110. Pri
 WC-011 evidence is recorded in TEST-20261204-007 and the [tracking handover](handover/20261204-WC-011-private-tracking.md). Codex reviewed the access paths and both responsive previews. Integration and staging are pending.
 
 Integration checkpoint, 4 December 2026. WC-001 through WC-011 and WC-029 are DONE on main after local combined testing, merge 5b8cfe0 and the [branch audit](handover/20261204-existing-branch-integration.md). Earlier branch status notes below the table are historical. Start WC-012 from main.
+
+WC-012 claimed by Codex at 2026-12-04T15:33:30.7650572Z from main c094b75 on feat/WC-012-mock-tracking-sync. Mock ingestion, bounded polling, status observations and replay checks.
