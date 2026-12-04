@@ -39,3 +39,7 @@ Shoppers can search by SKU, model, brand or localized alias and narrow results b
 ### WC-006
 
 Guest COD now supports Bangladesh address fields and 64 bilingual district options. Local delivery starts at ৳70 for Dhaka district and ৳130 for the remaining districts. Both native WooCommerce shipping rates are editable.
+
+### WC-007
+
+Source-to-order items display “Available to order” and can accept multiple independent orders without a quantity. Counted items and variations follow Woo's stock limit. Repeated COD submissions are guarded per checkout. Accepted COD orders enter On hold, and the receipt tells the customer to pay on delivery.
