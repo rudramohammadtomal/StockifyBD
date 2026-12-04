@@ -47,3 +47,7 @@ Source-to-order items display “Available to order” and can accept multiple i
 ### WC-008
 
 The new Order desk supports manual phone/Facebook COD orders, district-based delivery, supplier verification, staff confirmation, packing and private notes. Existing WooCommerce order and payment statuses retain their financial meaning. The storefront uses the owner's Stockify logo, navy and orange colors and matching browser icon.
+
+### WC-029
+
+The shop now puts products on the first phone screen. A mobile filter sheet and desktop sidebar offer category, brand, price and availability. Shoppers can remove individual choices and keep filters when sorting. Category and brand selectors include the full available lists and accept Bangla slugs. The homepage, archives and product details share the revised header and card styling.

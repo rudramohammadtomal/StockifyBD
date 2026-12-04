@@ -2,6 +2,15 @@
 // Disposable WC-002 SQLite lab only. Never use the demo or a merchant DB.
 if (wp_get_environment_type() !== 'local' || !defined('FQDBDIR') ||
     !is_file(dirname(FQDBDIR) . '/fixture-marker') || !function_exists('StockifyBD\\Commerce\\Catalog\\normalize')) WP_CLI::error('Expected marked lab and active commerce plugin.');
+$slug = sanitize_title('পরীক্ষা');
+foreach ([$slug, 'পরীক্ষা'] as $input) {
+    $_GET = ['department'=>$input, 'maker'=>$input];
+    $filters = \StockifyBD\Commerce\Catalog\filters();
+    if ($filters['department'] !== $slug || $filters['maker'] !== $slug) {
+        WP_CLI::error('Bangla taxonomy selection did not survive form decoding.');
+    }
+}
+WP_CLI::log('PASS typed and stored Bangla category and brand slugs');
 $ids = [];
 $token = 'rank-' . strtolower(wp_generate_password(8, false, false));
 try {

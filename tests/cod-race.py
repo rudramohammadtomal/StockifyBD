@@ -37,6 +37,10 @@ def prepare(cart, checkout, rate):
     op, jar = client()
     request(op, BASE+'/?'+urllib.parse.urlencode(cart))
     page = request(op, checkout)
+    if 'name="stockifybd_cod_attempt"' not in page:
+        if 'woocommerce-coming-soon' in page or 'Great things are on the horizon' in page:
+            raise AssertionError('The loopback fixture is showing WooCommerce coming-soon mode')
+        raise AssertionError('Guest checkout attempt field did not render')
     def hidden(name):
         return re.search('name="'+name+'" value="([^"]+)"',page)[1]
     address = dict(country='BD', state='BD-13', city='Fixture area', address='Fixture street')

@@ -32,8 +32,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-026 | 6/P2 | Future online gateway (no current build) | Owner approval | DEFERRED | — |
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
-
-| WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | IN_PROGRESS | Codex / feat/WC-029-mobile-shop |
+| WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | READY_FOR_REVIEW | Codex / feat/WC-029-mobile-shop |
 
 ## Acceptance details
 
@@ -106,3 +105,5 @@ WC-008 claimed by Codex 2026-12-04T11:12:02.5327815Z, base 50973e9. Staff order 
 WC-008 evidence: TEST-20261204-003 and docs/handover/20261204-WC-008-staff-catalog.md. Verified commit `9224677` and the handover are shared on `origin/feat/WC-008-staff-orders` in [draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6). WC-009 is available for the next teammate to claim.
 
 WC-029 claimed by Codex at 2026-12-04T13:15:50.4015354Z, base b6a66f5. Self-review and mobile storefront redesign, category and catalog filters.
+
+WC-029 review evidence for WC-001 through WC-008 and the responsive shop is in TEST-20261204-004 and docs/handover/20261204-WC-029-mobile-storefront.md. The owner assigned review to Codex. Branch integration remains pending.

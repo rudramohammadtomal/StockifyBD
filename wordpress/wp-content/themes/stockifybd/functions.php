@@ -9,23 +9,11 @@ add_action('after_setup_theme', static function () {
     register_nav_menus(['primary' => __('Store navigation', 'stockifybd'), 'footer' => __('Footer links', 'stockifybd')]);
 });
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('stockifybd', get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . '/style.css'));
+    wp_enqueue_style('stockifybd', get_stylesheet_uri(), ['dashicons'], filemtime(get_stylesheet_directory() . '/style.css'));
+    if (function_exists('is_shop') && (is_shop() || is_product_taxonomy() || is_post_type_archive('product') || (is_search() && get_query_var('post_type') === 'product'))) {
+        wp_enqueue_script('stockifybd-filters',get_theme_file_uri('/assets/catalog-filters.js'),[],filemtime(get_theme_file_path('/assets/catalog-filters.js')),true);
+    }
 }, 20);
-
-function collection_links(string $taxonomy, int $limit = 8): void {
-    if (!taxonomy_exists($taxonomy)) return;
-    $args = ['taxonomy' => $taxonomy, 'hide_empty' => true, 'number' => $limit];
-    if ($taxonomy === 'product_cat') {
-        $args['exclude'] = [(int) get_option('default_product_cat')];
-    }
-    $terms = get_terms($args);
-    if (is_wp_error($terms)) return;
-    foreach ($terms as $term) {
-        $url = get_term_link($term);
-        if (is_wp_error($url)) continue;
-        printf('<a href="%s"%s>%s</a>', esc_url($url), is_tax($taxonomy, $term->term_id) ? ' aria-current="page"' : '', esc_html($term->name));
-    }
-}
 
 // Uncounted stock is sourced to order. Keep Woo's explicit unavailable/backorder states.
 add_filter('woocommerce_get_availability_text', static function ($text, $product) {
@@ -59,3 +47,12 @@ add_action('wp_head', static function () {
         printf('<link rel="icon" sizes="32x32" href="%s"><link rel="apple-touch-icon" href="%s">', esc_url(get_theme_file_uri('/assets/favicon-32x32.png')), esc_url(get_theme_file_uri('/assets/apple-touch-icon.png')));
     }
 });
+
+add_action('woocommerce_shop_loop_item_title', static function () {
+    global $product;
+    if (!$product instanceof \WC_Product) return;
+    $brands = get_the_terms($product->get_id(), 'product_brand');
+    if ($brands && !is_wp_error($brands)) {
+        printf('<span class="card-brand">%s</span>', esc_html($brands[0]->name));
+    }
+}, 5);

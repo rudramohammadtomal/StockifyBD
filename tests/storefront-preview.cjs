@@ -39,6 +39,7 @@ async function verify() {
     if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
     return reply.result.value;
   }
+  if (process.argv.includes('--catalog')) return require('./catalog-preview.cjs')({send,value,dest});
   if (process.argv.includes('--confirmation')) {
     const fixture = JSON.parse(fs.readFileSync(0,'utf8'));
     if (new URL(fixture.url).origin !== 'http://127.0.0.1:8896') throw Error('Expected fixture origin');
@@ -125,7 +126,7 @@ if (process.argv.includes('--checkout')) {
     }
 
     const pages={home:base};
-    for (const name of ['home','shop','category','brand','product']) {
+    for (const name of ['home','shop','product','category','brand']) {
       const url=pages[name];
       if(!url || new URL(url).origin!==new URL(base).origin) throw Error('Missing local '+name+' link');
       await send('Page.navigate',{url:'about:blank'}); await send('Page.navigate',{url});
@@ -146,14 +147,14 @@ if (process.argv.includes('--checkout')) {
         form:!!document.querySelector(".product-detail form.cart"),
         stock:!!document.querySelector("main .availability,main .stock"),
         shop:document.querySelector("a.shop-button")?.href,
-        category:[...document.querySelectorAll("nav a")].find(a=>a.textContent.trim()==="Audio")?.href,
-        brand:[...document.querySelectorAll("nav a")].find(a=>a.textContent.trim()==="Apple")?.href,
-        product:document.querySelector("li.product a.woocommerce-loop-product__link")?.href
+        category:[...document.querySelectorAll(".product_meta a")].find(a=>a.textContent.trim()==="Audio")?.href,
+        brand:[...document.querySelectorAll(".product_meta a")].find(a=>a.textContent.trim()==="Apple")?.href,
+        product:[...document.querySelectorAll("li.product a.woocommerce-loop-product__link")].find(a=>a.textContent.includes("AirPods Max"))?.href
       })`);
       if(state.h1!==1 || state.overflow || state.failed || !state.price || !state.stock ||
          (name==='product' ? !state.form : state.count !== (name==='category'?2:3))) throw Error(name+' '+JSON.stringify(state));
-      if(name==='home') Object.assign(pages,{shop:state.shop,category:state.category,product:state.product});
-      if(name==='shop') pages.brand=state.brand;
+      if(name==='home') Object.assign(pages,{shop:state.shop,product:state.product});
+      if(name==='product') Object.assign(pages,{category:state.category,brand:state.brand});
       const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:await value('document.documentElement.scrollHeight'),scale:1}});
       fs.writeFileSync(path.join(dest,'wc004-'+name+'-'+device+'.png'),Buffer.from(data,'base64'));
       console.log('PASS',device,name,state.count,'catalog cards');

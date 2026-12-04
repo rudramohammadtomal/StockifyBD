@@ -14,7 +14,11 @@ function normalize(string $value): string {
 
 function field(string $name): string {
     $raw = $_GET[$name] ?? '';
-    return is_string($raw) ? sanitize_text_field(wp_unslash($raw)) : '';
+    if (!is_string($raw)) return '';
+    $raw = wp_unslash($raw);
+    // WordPress stores some non-Latin term slugs as percent escapes, which text sanitization strips.
+    if (in_array($name, ['department', 'maker'], true)) $raw = rawurldecode($raw);
+    return sanitize_text_field($raw);
 }
 
 function catalog_query(\WP_Query $query): bool {

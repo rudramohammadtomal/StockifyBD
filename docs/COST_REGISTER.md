@@ -47,3 +47,5 @@ WC-006: owner-specified customer delivery charges of ৳70/৳130, configurable 
 WC-007 uses native Woo product inventory, order metadata and database locking. Python standard library, the existing browser and local MariaDB serve development tests. No added software purchase, subscription or external stock service.
 
 WC-008 uses the existing WordPress, WooCommerce and local MariaDB/SQLite runtimes. Product photos use local storage and the bundled Pillow decoder. Source files are deduplicated and converted to one bounded WebP per distinct image. No additional software purchase or subscription. Source bandwidth and disk usage depend on the actual catalog.
+
+WC-029 uses the existing original theme, commerce plugin, WordPress Dashicons, native browser controls and WooCommerce catalog data. Added software and recurring cost are zero.

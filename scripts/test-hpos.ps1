@@ -58,6 +58,8 @@ try {
     Run-Wp plugin activate woocommerce
     Run-Wp plugin activate stockifybd-commerce
     Run-Wp theme activate stockifybd
+    # A new Woo store starts behind a coming-soon page. Guests must reach the loopback fixture.
+    Run-Wp option update woocommerce_coming_soon no
     Run-Wp option update woocommerce_currency BDT
     Run-Wp option update woocommerce_custom_orders_table_data_sync_enabled no
     Run-Wp option update woocommerce_custom_orders_table_enabled yes

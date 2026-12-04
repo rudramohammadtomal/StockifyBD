@@ -53,3 +53,7 @@ Sign in to WordPress admin and select **Order desk**. Administrators and shop ma
 For a manual order, enter the SKU or local product/variation ID, quantity, recipient and Bangladesh delivery address. The desk calculates the item prices and configured district shipping and saves an On hold COD order. Fulfillment opens that order, verifies supplier availability for uncounted items, confirms, then marks it packed. Each step records who acted and when. Cash is due upon delivery. Packing has no payment or courier side effect.
 
 From C:\StockifyBD run ./scripts/test-hpos.ps1 -Staff using the WC-003 local prerequisites. The fixture creates temporary staff accounts, exercises the actual admin screens and outputs screenshots/wc008-{manual,confirmed,packed}.png. For catalog restoration/import and media checks see [the WC-008 handover](docs/handover/20261204-WC-008-staff-catalog.md). With the local demo running, node tests/storefront-preview.cjs --brand captures desktop/mobile brand checks after import. The new staff screen is available after plugin activation or an administrator's first visit on an upgraded installation.
+
+## Responsive shop preview
+
+Open [the local shop](http://127.0.0.1:8895/?page_id=5) with the demo running on this machine. On mobile, use **Filters** beside the sort menu. The imported-catalog browser check is `node tests/storefront-preview.cjs --catalog`. See [WC-029 screenshots and review](docs/handover/20261204-WC-029-mobile-storefront.md) for supported views and test steps.

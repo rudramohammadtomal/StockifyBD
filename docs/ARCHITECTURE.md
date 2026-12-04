@@ -66,3 +66,7 @@ Woo owns stock reservations, expiration, reduction and pre-dispatch cancellation
 ## WC-008 staff operations
 
 The custom commerce plugin registers staff capabilities and a private Order desk. Action handlers require POST, a scoped WordPress nonce and the operation-specific capability. Reporting omits address and staff notes. Admin-created COD orders use Woo product, shipping and order objects and native reservations. An actor-bound intent protects a repeated manual form submission. Fulfillment changes use a per-order lock and Woo CRUD metadata for the stage, actor and UTC time. Supplier verification applies to source-to-order lines. Stock reductions and collections are distinct. No separate order table or carrier call. Private staff notes use Woo notes and retain the actor ID. Existing orders without a stage appear as received. For historical orders without the per-line inventory snapshot the desk reads current product inventory settings.
+
+## WC-029 responsive catalog
+
+The commerce plugin owns the GET filters and sanitized search state. The theme places the shared form in native details on the archive and progressively moves it into a modal dialog on phones. Without JavaScript it remains an inline form. Woo renders the product loop, order controls and native taxonomy archives. The stylesheet, filter script and icon font are served locally. The redesign adds no schema or third-party integration.
