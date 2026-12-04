@@ -42,7 +42,32 @@ async function verify() {
   const base='http://127.0.0.1:8895/';
   for (const [device,width,height] of [['desktop',1440,960],['mobile',390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
-if (process.argv.includes('--search')) {
+if (process.argv.includes('--checkout')) {
+      await send('Network.enable');
+      await send('Network.clearBrowserCookies');
+      await send('Page.navigate',{url:base+'?add-to-cart=15'});
+      for(let i=0;i<100 && !await value('document.readyState==="complete" && !!document.querySelector(".cart-link")');i++) await pause(150);
+      await send('Page.navigate',{url:base+'?page_id=17'});
+      for(let i=0;i<100 && !await value('!!document.querySelector("#billing_state") && !!window.jQuery');i++) await pause(150);
+      const district=device==='desktop'?'BD-13':'BD-60';
+      const count=await value('document.querySelector("#billing_state").querySelectorAll("option[value]:not([value=\\"\\"])").length');
+      if(!await value('document.querySelector("#billing_phone_field").classList.contains("validate-required")'))throw Error('Mobile number shown as optional');
+      if(count!==64) throw Error('District count '+count);
+      await value(`document.querySelector('#billing_first_name').value=${JSON.stringify(device==='desktop'?'Demo recipient':'নমুনা গ্রাহক')}; document.querySelector('#billing_city').value=${JSON.stringify(device==='desktop'?'Demo area':'নমুনা এলাকা')}; document.querySelector('#billing_address_1').value=${JSON.stringify(device==='desktop'?'Demo road':'নমুনা সড়ক')};jQuery('#billing_state').val('${district}').trigger('change');true`);
+      let ready=false;
+      for(let i=0;i<100;i++){
+        ready=await value(`!!document.querySelector('#order_review .shipping .amount') && document.querySelector('#order_review .shipping .amount').textContent.replace(/[^0-9.]/g,'')==='${device==='desktop'?'70.00':'130.00'}' && !document.querySelector('#order_review .blockOverlay')`);
+        if(ready)break;await pause(200);
+      }
+      if(!ready) throw Error('AJAX rate missing: '+await value('document.querySelector("#order_review")?.innerText'));
+      if(!await value('innerWidth===document.documentElement.scrollWidth'))throw Error('Checkout overflow');
+      const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:await value('document.documentElement.scrollHeight'),scale:1}});
+      fs.writeFileSync(path.join(dest,'wc006-checkout-'+device+'.png'),Buffer.from(data,'base64'));
+      console.log('PASS',device,district,'64 districts and live shipping total');
+      continue;
+    }
+
+    if (process.argv.includes('--search')) {
       for (const [language,term] of [['english','Apple'],['bangla','অ্যাপল']]) {
         await send('Page.navigate',{url:base});
         for (let i=0; i<100 && !await value('!!document.querySelector(".quick-search [name=s]")'); i++) await pause(100);

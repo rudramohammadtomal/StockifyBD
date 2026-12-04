@@ -33,3 +33,4 @@ add_filter('woocommerce_available_payment_gateways', static function (array $gat
 }, PHP_INT_MAX);
 
 require_once __DIR__ . '/catalog.php';
+require_once __DIR__ . '/bd-checkout.php';
