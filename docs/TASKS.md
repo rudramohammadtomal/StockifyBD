@@ -33,6 +33,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
 
+| WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | IN_PROGRESS | Codex / feat/WC-029-mobile-shop |
+
 ## Acceptance details
 
 - **WC-001:** Actual paths, Git status, branch/base commit, PHP/DB/WP/Woo capabilities, version decision, host/disk/inode evidence or clearly missing access; no live changes. Populate README commands/environment, architecture and cost register.
@@ -102,3 +104,5 @@ WC-007 evidence: TEST-20261204-002, implementation 929d3a7, [handover](handover/
 WC-008 claimed by Codex 2026-12-04T11:12:02.5327815Z, base 50973e9. Staff order operations and owner-authorized local catalog import.
 
 WC-008 evidence: TEST-20261204-003 and docs/handover/20261204-WC-008-staff-catalog.md. Verified commit `9224677` and the handover are shared on `origin/feat/WC-008-staff-orders` in [draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6). WC-009 is available for the next teammate to claim.
+
+WC-029 claimed by Codex at 2026-12-04T13:15:50.4015354Z, base b6a66f5. Self-review and mobile storefront redesign, category and catalog filters.
