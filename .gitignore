@@ -19,3 +19,7 @@
 *.sql
 *.zip
 node_modules/
+
+!/wordpress/wp-content/plugins/
+/wordpress/wp-content/plugins/*
+!/wordpress/wp-content/plugins/stockifybd-commerce/

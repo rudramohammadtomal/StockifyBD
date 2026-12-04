@@ -59,3 +59,5 @@ Reference: https://developers.facebook.com/documentation/ads-commerce/conversion
 WooCommerce native COD is required. Online gateway intentionally deferred, no live account setup. Future gateway contract, fees, verification, refund and idempotency are new owner-approved tickets. No card-data collection.
 
 WC-002 actual implementation: local MU plugin intercepts WordPress HTTP before dispatch, suppresses wp_mail, excludes non-COD checkout methods, and disables the asynchronous Action Scheduler runner. Lab config disables WP-Cron and sets WP_HTTP_BLOCK_EXTERNAL. These application-level guards do not implement the proposed carrier adapter, REST routes, or consent/outbox. No SDK, provider credentials, online payment plugin or tracking script installed.
+
+WC-003 commerce plugin allows native COD in Woo checkout. Online gateways remain deferred. The isolated HPOS test uses no merchant accounts or provider APIs. GitHub origin tracks code and documentation only.
