@@ -1,3 +1,1 @@
-</main><footer class="foot"><div class="bar"><a class="brand" href="<?php echo esc_url(home_url('/')); ?>">StockifyBD<span>.</span></a>
-<nav aria-label="Footer"><?php if (has_nav_menu('footer')) { wp_nav_menu(['theme_location'=>'footer','depth'=>1,'container'=>false]); }
-elseif (function_exists('wc_get_page_permalink')) { ?><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Browse the shop</a><?php } ?></nav></div></footer><?php wp_footer(); ?></body></html>
+</main><footer class="foot"><div class="bar">StockifyBD</div></footer><?php wp_footer(); ?></body></html>

@@ -1,46 +1,16 @@
 <?php
-namespace StockifyBD\Theme;
-
-add_action('after_setup_theme', static function () {
-    foreach (['title-tag', 'woocommerce', 'post-thumbnails', 'wc-product-gallery-zoom', 'wc-product-gallery-lightbox', 'wc-product-gallery-slider'] as $feature) {
-        add_theme_support($feature);
-    }
-    add_post_type_support('page', 'excerpt');
-    register_nav_menus(['primary' => __('Store navigation', 'stockifybd'), 'footer' => __('Footer links', 'stockifybd')]);
+add_action('after_setup_theme', function () {
+    add_theme_support('title-tag');
+    add_theme_support('woocommerce');
+    add_theme_support('post-thumbnails');
 });
-add_action('wp_enqueue_scripts', static function () {
+add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('stockifybd', get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . '/style.css'));
 }, 20);
 
-function collection_links(string $taxonomy, int $limit = 8): void {
-    if (!taxonomy_exists($taxonomy)) return;
-    $args = ['taxonomy' => $taxonomy, 'hide_empty' => true, 'number' => $limit];
-    if ($taxonomy === 'product_cat') {
-        $args['exclude'] = [(int) get_option('default_product_cat')];
+add_filter('template_include', function ($template) {
+    if (function_exists('is_shop') && is_shop() && !is_search() && !is_paged() && empty($_GET['orderby']) && !is_filtered()) {
+        return get_theme_file_path('storefront.php');
     }
-    $terms = get_terms($args);
-    if (is_wp_error($terms)) return;
-    foreach ($terms as $term) {
-        $url = get_term_link($term);
-        if (is_wp_error($url)) continue;
-        printf('<a href="%s"%s>%s</a>', esc_url($url), is_tax($taxonomy, $term->term_id) ? ' aria-current="page"' : '', esc_html($term->name));
-    }
-}
-
-add_action('woocommerce_after_shop_loop_item_title', static function () {
-    global $product;
-    if (!$product instanceof \WC_Product || !$product->is_in_stock()) return;
-    // Positive availability is shown only when Woo reports the item can be purchased.
-    if ($product->is_purchasable() && !$product->is_on_backorder()) {
-        echo '<span class="availability">' . esc_html__('In stock', 'stockifybd') . '</span>';
-    }
-}, 12);
-add_action('woocommerce_single_product_summary', static function () {
-    global $product;
-    if ($product instanceof \WC_Product && $product->is_type('simple') && $product->is_in_stock() && !$product->is_on_backorder() && wc_get_stock_html($product) === '') {
-        echo '<p class="availability">' . esc_html__('In stock', 'stockifybd') . '</p>';
-    }
-}, 11);
-
-// Use system glyphs for Woo gallery controls, including offline previews.
-remove_action('wp_head', 'print_emoji_detection_script', 7);
+    return $template;
+}, 100);
