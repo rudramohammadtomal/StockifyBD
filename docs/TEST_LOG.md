@@ -69,3 +69,7 @@ Each accepted order had a blank paid date, zero guest customer ID, the COD metho
 `./tests/catalog-search.ps1` passed 18 HTTP cases; `node tests/storefront-preview.cjs` passed 10 desktop/mobile page checks. The marked SQLite lab command `.local/wc-lab/php/php.exe .local/wp-cli.phar --path=.local/wc-lab/wordpress eval-file tests/district-rates.php` exited 0 for all 64 mappings and phone validation. Seven changed PHP files passed `.local/php/php.exe -l`. `node --check tests/storefront-preview.cjs` and Python syntax parsing passed. Checkout, mail and provider activity were confined to the fixtures with external Woo HTTP/mail blocked. GitHub review operations were separately authorized.
 
 Final WC-006 regression: after copying the current commerce plugin into the marked SQLite lab, `./tests/checkout-delivery.ps1` exited 0. English Dhaka and Bangla Sylhet guest COD orders saved the normalized mobile, address and correct totals of ৳1,070 and ৳1,130 respectively.
+
+## TEST-20261204-003 / WC-008 local checkpoint
+
+Baseline tests/local-smoke.php passed nine isolated SQLite checks. The staff HPOS run passed the 18 commerce assertions before the browser scenarios. Dry run for the local CSV found 9,698 unique IDs, 9,067 distinct nonblank SKUs, and valid variation parents. A private pre-import SQLite backup passed integrity_check. Results of the long-running catalog/media reconciliation belong in the WC-008 handover.
