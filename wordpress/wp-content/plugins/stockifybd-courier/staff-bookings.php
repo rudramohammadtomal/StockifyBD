@@ -28,7 +28,12 @@ function enforce_staff_access(): void {
 add_action('admin_menu', static function () {
     if (!staff_access()) return;
     $page = add_submenu_page('sbd-orders', 'Mock courier bookings', 'Mock courier bookings', 'sbd_orders_book', 'sbd-courier', __NAMESPACE__.'\\booking_screen');
-    add_action('load-'.$page, __NAMESPACE__.'\\enforce_staff_access');
+    add_action('load-'.$page, static function () {
+        enforce_staff_access();
+        // Validate selections before wp-admin sends the page header and commits an HTTP 200.
+        if (isset($_GET['order'])) selected_orders([$_GET['order']]);
+        elseif (isset($_POST['orders'])) selected_orders($_POST['orders']);
+    });
 }, 25);
 
 function detail_link(\WC_Order $order): void {

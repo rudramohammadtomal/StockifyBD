@@ -71,7 +71,7 @@ if ($phase === 'checks') {
         else $order->set_total('1200.19');
         $order->save();
         denied_courier(fn()=>Courier\process_mock($sid), $name === 'cancel' ? 'synthetic' : 'total changed');
-        expect_courier($row_for($name)->state === 'queued' && !$row_for($name)->consignment, 'Ineligible job produced a receipt.');
+        expect_courier($row_for($name)->state === 'skipped' && !$row_for($name)->consignment, 'Ineligible job produced a receipt.');
         as_unschedule_all_actions(Courier\JOB, [$sid], Courier\GROUP);
     }
     $id = Courier\queue_mock($ids['rollback'], 'history');
@@ -82,7 +82,7 @@ if ($phase === 'checks') {
     try { denied_courier(fn()=>Courier\process_mock($id), 'write failed'); }
     finally { $wpdb->suppress_errors($prior); }
     expect_courier((int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $events WHERE shipment_id=%d",$id)) === 1 &&
-        $row_for('rollback')->state === 'queued' && !$row_for('rollback')->tracking_code, 'Partial receipt escaped rollback.');
+        $row_for('rollback')->state === 'ambiguous' && !$row_for('rollback')->tracking_code, 'Partial receipt escaped rollback.');
     $wpdb->delete($events,['shipment_id'=>$id,'event_id'=>'fixture-2']);
     WP_CLI::success('Eligibility, capabilities, missing scheduler receipt, stale order and transactional rollback.');
     return;
@@ -135,11 +135,11 @@ if ($phase === 'mode' || $phase === 'liveflag') {
     return;
 }
 if ($phase === 'version') {
-    update_option(Courier\VERSION_OPTION, 2);
+    update_option(Courier\VERSION_OPTION, Courier\VERSION + 1);
     denied_courier(fn()=>Courier\install_schema(), 'schema');
     denied_courier(fn()=>Courier\process_mock(1), 'schema');
-    expect_courier((int)get_option(Courier\VERSION_OPTION) === 2, 'Downgrade changed marker.');
-    update_option(Courier\VERSION_OPTION, 1);
+    expect_courier((int)get_option(Courier\VERSION_OPTION) === Courier\VERSION + 1, 'Downgrade changed marker.');
+    update_option(Courier\VERSION_OPTION, Courier\VERSION);
     return;
 }
 WP_CLI::error('Unknown fixture phase.');

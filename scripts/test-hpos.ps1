@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -65,20 +65,29 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
-    if ($Courier) {
+    if ($Courier -or $Bookings) {
         Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
         Run-Wp plugin activate stockifybd-courier
         & $php tests/courier-mode.php
         if ($LASTEXITCODE) { throw 'Courier environment checks failed' }
-        python tests/courier-mock.py
-        if ($LASTEXITCODE) { throw 'Mock courier checks failed' }
+        if ($Courier) {
+            python tests/courier-mock.py
+            if ($LASTEXITCODE) { throw 'Mock courier checks failed' }
+        }
+        if ($Bookings -and $Courier) { throw 'Use separate fixtures for -Bookings and -Courier' }
     }
-    if ($Staff) {
+    if ($Staff -or $Bookings) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
         Run-Wp eval-file "$root/tests/staff-fixture.php"
-        python tests/staff-orders.py
-        if ($LASTEXITCODE) { throw 'Staff HTTP checks failed' }
+        if ($Staff) {
+            python tests/staff-orders.py
+            if ($LASTEXITCODE) { throw 'Staff HTTP checks failed' }
+        }
+        if ($Bookings) {
+            python tests/staff-bookings.py
+            if ($LASTEXITCODE) { throw 'WC-010 staff booking checks failed' }
+        }
     }
     if ($CheckoutRace) {
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
