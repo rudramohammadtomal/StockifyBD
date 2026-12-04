@@ -1,0 +1,82 @@
+// Windows local demo visual smoke. No external network, login or order submission.
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const dest = path.join(root, 'screenshots');
+fs.mkdirSync(dest, { recursive: true });
+const chrome = spawn(path.join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'), [
+  '--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-pipe',
+  '--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+  '--user-data-dir=' + path.join(root, '.local/wc004-preview')
+], {windowsHide:true, stdio:['ignore','ignore','ignore','pipe','pipe']});
+let seq = 0, buffer = '';
+const pending = new Map();
+chrome.stdio[4].setEncoding('utf8');
+chrome.stdio[4].on('data', part => {
+  buffer += part;
+  let end;
+  while ((end = buffer.indexOf('\0')) >= 0) {
+    const msg = JSON.parse(buffer.slice(0,end));
+    buffer = buffer.slice(end + 1);
+    if (pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
+  }
+});
+function call(method, params={}, sessionId) {
+  const id = ++seq;
+  return new Promise((resolve,reject) => {
+    pending.set(id, m => m.error ? reject(Error(m.error.message)) : resolve(m.result));
+    chrome.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');
+  });
+}
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function verify() {
+  const {targetId} = await call('Target.createTarget',{url:'about:blank'});
+  const {sessionId} = await call('Target.attachToTarget',{targetId,flatten:true});
+  const send = (method,params) => call(method,params,sessionId);
+  async function value(expression) {
+    const reply = await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+    if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
+    return reply.result.value;
+  }
+  const base='http://127.0.0.1:8895/';
+  for (const [device,width,height] of [['desktop',1440,960],['mobile',390,844]]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
+    const pages={home:base};
+    for (const name of ['home','shop','category','brand','product']) {
+      const url=pages[name];
+      if(!url || new URL(url).origin!==new URL(base).origin) throw Error('Missing local '+name+' link');
+      await send('Page.navigate',{url:'about:blank'}); await send('Page.navigate',{url});
+      let ready=false;
+      for(let i=0;i<100;i++){
+        ready=await value('location.origin === '+JSON.stringify('http://127.0.0.1:8895')+' && document.readyState==="complete" && !!document.querySelector("main h1")');
+        if(ready)break; await pause(150);
+      }
+      if(!ready) throw Error('Page failed '+url+' '+await value('JSON.stringify([location.href,document.title,document.readyState])'));
+      await value('Promise.all([...document.querySelectorAll("main img")].map(im=>{im.loading="eager"; return im.decode().catch(()=>{});})).then(()=>true)');
+      await pause(650); // Woo animates the gallery on initialization.
+      const state=await value(`({
+        h1:document.querySelectorAll("h1").length,
+        overflow:document.documentElement.scrollWidth>innerWidth,
+        missing:[...document.querySelectorAll("main img")].filter(im=>!im.naturalWidth).map(im=>im.currentSrc||im.src), failed:[...document.querySelectorAll("main img")].some(im=>!im.naturalWidth),
+        count:document.querySelectorAll("li.product").length,
+        price:!!document.querySelector("main .price .amount"),
+        form:!!document.querySelector(".product-detail form.cart"),
+        stock:!!document.querySelector("main .availability,main .stock"),
+        shop:document.querySelector("a.shop-button")?.href,
+        category:[...document.querySelectorAll("nav a")].find(a=>a.textContent.trim()==="Audio")?.href,
+        brand:[...document.querySelectorAll("nav a")].find(a=>a.textContent.trim()==="Apple")?.href,
+        product:document.querySelector("li.product a.woocommerce-loop-product__link")?.href
+      })`);
+      if(state.h1!==1 || state.overflow || state.failed || !state.price || !state.stock ||
+         (name==='product' ? !state.form : state.count !== (name==='category'?2:3))) throw Error(name+' '+JSON.stringify(state));
+      if(name==='home') Object.assign(pages,{shop:state.shop,category:state.category,product:state.product});
+      if(name==='shop') pages.brand=state.brand;
+      const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:await value('document.documentElement.scrollHeight'),scale:1}});
+      fs.writeFileSync(path.join(dest,'wc004-'+name+'-'+device+'.png'),Buffer.from(data,'base64'));
+      console.log('PASS',device,name,state.count,'catalog cards');
+    }
+  }
+}
+const timeout=setTimeout(()=>{chrome.kill();process.exit(1);},150000);
+verify().catch(e=>{console.error(e.message);process.exitCode=1;}).finally(()=>{clearTimeout(timeout);chrome.kill();});

@@ -7,7 +7,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | READY_FOR_REVIEW | Codex / feat/WC-001-local-discovery |
 | WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | READY_FOR_REVIEW | Codex / feat/WC-002-offline-baseline |
 | WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | READY_FOR_REVIEW | Codex / feat/WC-003-commerce |
-| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | TODO | — |
+| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-004-storefront |
 | WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | TODO | — |
 | WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | TODO | — |
 | WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | TODO | — |
@@ -82,3 +82,7 @@ WC-002 local claim. Codex 2026-12-02T09:40:21.3373191Z, stacked on WC-001 04d118
 WC-003 claimed by Codex at 2026-12-02T09:46:48.0128602Z, base eb618b4. Scope: plugin, lab, checkout selection and handover.
 
 WC-003 evidence: TEST-20261202-004; docs/handover/20261202-WC-003-commerce.md; private PR #1 against WC-002.
+
+WC-004 claim: Codex, 2026-12-02T09:57:06.7829645Z, base d53a0c4. Theme, local page provisioning, visual evidence and tracking.
+
+WC-004 evidence: TEST-20261202-005 and docs/handover/20261202-WC-004-storefront.md.
