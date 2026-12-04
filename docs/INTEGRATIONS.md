@@ -57,3 +57,15 @@ Reference: https://developers.facebook.com/documentation/ads-commerce/conversion
 ## Payment
 
 WooCommerce native COD is required. Online gateway intentionally deferred, no live account setup. Future gateway contract, fees, verification, refund and idempotency are new owner-approved tickets. No card-data collection.
+
+WC-002 actual implementation: local MU plugin intercepts WordPress HTTP before dispatch, suppresses wp_mail, excludes non-COD checkout methods, and disables the asynchronous Action Scheduler runner. Lab config disables WP-Cron and sets WP_HTTP_BLOCK_EXTERNAL. These application-level guards do not implement the proposed carrier adapter, REST routes, or consent/outbox. No SDK, provider credentials, online payment plugin or tracking script installed.
+
+WC-003 commerce plugin allows native COD in Woo checkout. Online gateways remain deferred. The isolated HPOS test uses no merchant accounts or provider APIs. GitHub origin tracks code and documentation only.
+
+WC-009 public source review and merchant verification checklist are in [Steadfast API requirements](STEADFAST_API.md). The SDK revision is pinned there. All merchant-specific capabilities remain unverified.
+
+WC-009 implementation uses WordPress constants STORE_EXTERNAL_MODE and STORE_STEADFAST_ENABLED. Only the exact mock mode and disabled live flag are accepted, in local or staging. Project classes expose fixture booking, current status and optional history. Unknown operations return unsupported. The mock contains no HTTP client or credential lookup. Actual carrier transport is deferred to WC-013.
+
+WC-010 exercises staff booking through independent mock responses for acceptance, definite refusal, lost reply with invoice recovery, status-only evidence and unknown outcome. Local test hooks simulate worker interruption. No new provider endpoint, token, webhook, real rate or merchant permission was verified.
+
+WC-011 tracking reads the WC-009/010 mock ledger on the merchant origin. Refresh reads the database. The only carrier link is a customer-initiated visit to the generic official portal with no identifier or referrer. The browser loads local assets and makes no courier or analytics requests. Account ownership and guest access are checked before looking up a parcel.

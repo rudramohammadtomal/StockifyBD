@@ -33,3 +33,25 @@ Owner requirement: no required recurring software fees or metered paid service b
 - Owner decision (approved/rejected/deferred), date and evidence:
 
 Block mandatory paid service until approved. Distinguish operational delivery, domain, ad and payment costs from software fees. Do not write "free forever" without an enforceable verified commitment. Record rejected dependencies as well as accepted ones.
+
+WC-001 local stack uses existing free WordPress/Woo core (GPL), WordPress SQLite Database Integration 3.1.3 (GPL), PHP 8.3.37 (PHP License), SQLite (public domain), WP-CLI 2.12.0 (MIT) and Git. No purchases, license activation, hosted service or mandatory subscription. Demo photos are local fixtures; commercial redistribution rights have not been verified.
+
+WC-002 reuses the same five offline tool/package inputs recorded in WC-001. No new paid service or build-time API. The second independent fixture consumes local disk only.
+
+WC-003: project plugin GPL-2.0-or-later, native Woo COD and classic shortcodes. Portable MariaDB Community Server 11.4.9 (GPLv2, local test use). GitHub private repository under the owner's authorized account; no paid service or add-on activated. No online payment provider or transaction fee dependency.
+
+WC-005 uses installed WordPress, WooCommerce, local PHP and browser-native suggestions. No search SaaS, translation API, subscription, new package or paid quota.
+
+WC-006: owner-specified customer delivery charges of ৳70/৳130, configurable using free WooCommerce core. Actual merchant courier fees remain separate and unverified. No new software cost.
+
+WC-007 uses native Woo product inventory, order metadata and database locking. Python standard library, the existing browser and local MariaDB serve development tests. No added software purchase, subscription or external stock service.
+
+WC-008 uses the existing WordPress, WooCommerce and local MariaDB/SQLite runtimes. Product photos use local storage and the bundled Pillow decoder. Source files are deduplicated and converted to one bounded WebP per distinct image. No additional software purchase or subscription. Source bandwidth and disk usage depend on the actual catalog.
+
+WC-029 uses the existing original theme, commerce plugin, WordPress Dashicons, native browser controls and WooCommerce catalog data. Added software and recurring cost are zero.
+
+WC-009 uses the existing WooCommerce Action Scheduler, WordPress CLI, MariaDB and project-owned PHP code. Added license, subscription and test booking cost is zero. The public Laravel SDK was consulted as documentation. Actual merchant parcel, return and COD fees await merchant confirmation.
+
+WC-010 uses the project plugins, WooCommerce Action Scheduler and local fixture tools. Added software, subscription and parcel charges are zero. The carrier ledger is a mock database table.
+
+WC-011 uses project-owned PHP, CSS and JavaScript, WooCommerce core and the existing MariaDB instance. Added software, subscription and mock shipment cost are zero. Guest access uses one expiring credential row per participating order. Viewing a parcel creates no attachments or per-view files.

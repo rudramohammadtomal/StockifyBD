@@ -44,3 +44,7 @@ Use Woo bundled Action Scheduler. Verify system cron or approved shared-host sch
 - Smoke/TEST_LOG evidence:
 - External actions explicitly approved or none:
 - Rollback availability / known issues / signoff:
+
+WC-002 development only: local loopback demo on 8895, test installations are CLI-only. Never copy .local/, wordpress/wp-config.php or stockifybd-local.php to hosting. Use a representative isolated MySQL/MariaDB environment for later release evidence. No staging or production host, rollback exercise, external cron or deployment was accessed.
+
+WC-010 has an explicit mock-only v1-to-v2 schema upgrade. Stop the isolated queue and back up Woo, options, Action Scheduler and both courier ledgers before migration on a retained copy. Restore into a separate offline copy for rollback; inspect all sending and ambiguous invoices before any worker runs. The disposable migration check and commands are in the [WC-010 handover](handover/20261204-WC-010-staff-bookings.md).

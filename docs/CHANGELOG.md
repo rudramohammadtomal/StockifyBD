@@ -19,3 +19,47 @@ Record user-visible changes by release or milestone. This is not a substitute fo
 - Migration / compatibility / rollback:
 - Deferred / known issues:
 - Ticket IDs, commit/PR, test evidence and release date:
+
+### WC-001 / WC-002 local development
+
+Preserved the original three-product theme, added a version-checked offline fixture installer and a local-only transport guard. No customer-facing release.
+
+### WC-003
+
+Added the StockifyBD Commerce plugin and local classic cart/checkout provisioning, enabled native guest COD in the demo, and added a disposable MariaDB order-storage test.
+
+### WC-004
+
+The homepage now has editable WordPress content and featured media. Shoppers can navigate by department and brand, see stock with prices, and use Woo’s product gallery. No new paid dependencies.
+
+### WC-005
+
+Shoppers can search by SKU, model, brand or localized alias and narrow results by category, brand, availability and BDT price. Single hits stay on the results page. New model and alias fields are editable in WooCommerce.
+
+### WC-006
+
+Guest COD now supports Bangladesh address fields and 64 bilingual district options. Local delivery starts at ৳70 for Dhaka district and ৳130 for the remaining districts. Both native WooCommerce shipping rates are editable.
+
+### WC-007
+
+Source-to-order items display “Available to order” and can accept multiple independent orders without a quantity. Counted items and variations follow Woo's stock limit. Repeated COD submissions are guarded per checkout. Accepted COD orders enter On hold, and the receipt tells the customer to pay on delivery.
+
+### WC-008
+
+The new Order desk supports manual phone/Facebook COD orders, district-based delivery, supplier verification, staff confirmation, packing and private notes. Existing WooCommerce order and payment statuses retain their financial meaning. The storefront uses the owner's Stockify logo, navy and orange colors and matching browser icon.
+
+### WC-029
+
+The shop now puts products on the first phone screen. A mobile filter sheet and desktop sidebar offer category, brand, price and availability. Shoppers can remove individual choices and keep filters when sorting. Category and brand selectors include the full available lists and accept Bangla slugs. The homepage, archives and product details share the revised header and card styling.
+
+### WC-009
+
+Added an opt-in local courier simulation for packed synthetic COD orders. It records one mock parcel intent and can return either two supplied history events or a current status only. Standard checkout and staff packing do not start a courier job.
+
+### WC-010
+
+Fulfillment staff can preview and confirm single or bulk mock bookings, see each parcel outcome, and check an unclear result against its existing invoice. The mock worker protects against duplicate submissions and worker restarts.
+
+### WC-011
+
+Customers can track a saved mock shipment on StockifyBD in English or Bangla. Guest receipts issue one-time private links. Signed-in customers can track their own orders from My Account. The page distinguishes courier events, status-only updates and store milestones, and shows when the saved update was last checked.

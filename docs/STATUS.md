@@ -1,34 +1,11 @@
-# Current project status
+# StockifyBD project status
 
-Last updated: 2026-12-02 | Maintainer: initial documentation kit | Phase: 0 — discovery not yet started
+WC-001 through WC-008 and the WC-029 storefront follow-up are on the local review branch `feat/WC-029-mobile-shop`. The owner assigned review to Codex. The recorded pre-merge status is READY_FOR_REVIEW. See [review evidence and run instructions](handover/20261204-WC-029-mobile-storefront.md) and [the test log](TEST_LOG.md).
 
-## Verified state
+The local store uses the owner's orange and navy branding, a mobile filter sheet, a desktop sidebar and the original project-owned theme. The order desk supports staff permissions, phone COD, supplier verification, confirmation, packing and private notes. The local catalog comparison matched all 9,698 source rows, including 294 variations. The [WC-008 handover](handover/20261204-WC-008-staff-catalog.md) records import exceptions. The shared WC-008 base is `b6a66f5` on `feat/WC-008-staff-orders`. [Private draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6).
 
-- Master requirements, collaboration rules, backlog and templates prepared. No code was implemented or installed by this kit.
-- Actual repository, branch, runtime, hosting quota, WordPress/WooCommerce version, production state and application paths not inspected.
-- No tests of application behavior have been run. No provider credentials or merchant API contract inspected. No live calls, deployments, bookings, ad events or purchases performed.
-- Owner-directed platform and cost decisions documented in ADR-0001.
+WC-009 is READY_FOR_REVIEW on `feat/WC-009-mock-courier`, based on WC-029 at `acf652d`. Codex self-reviewed and tested the mock courier implementation at `026b062`. The final offline HPOS run passed with five unique queued mock parcels, status-only and history fixtures, and unchanged unpaid COD orders. See the [WC-009 handover](handover/20261204-WC-009-mock-courier.md) and [Steadfast merchant requirements](STEADFAST_API.md).
 
-## Current work
+WC-010 is READY_FOR_REVIEW on `feat/WC-010-staff-bookings`, based on WC-009 at `111470f`. The final staff HTTP and migration run passed at `5acb11f`. Single and bulk submissions preserve each parcel invoice, and an uncertain response only triggers a receipt lookup. See the [staff booking handover](handover/20261204-WC-010-staff-bookings.md) and TEST-20261204-006.
 
-| Field | Value |
-| --- | --- |
-| Active ticket | None |
-| Next available ticket | WC-001 |
-| Active branch / base commit | Unknown |
-| Implemented vertical slice | None |
-| Last passing test run | None |
-| Last deployment | Unknown; none performed by kit |
-| Live integrations | Not verified; keep disabled in new development |
-| Latest handover | `docs/handover/0000-initial-handover.md` |
-
-## Blockers / decisions to resolve
-
-- Inspect actual repository, hosting capabilities and local PHP/WP/Woo stack.
-- Obtain owner-approved merchant Steadfast contract and read-only test authorization before live adapter verification. Full hub/next-destination fields and tracking URL shape are unknown.
-- Confirm branding, business policies, delivery fee rules, COD conversion milestone, consent, backup location and existing store migration scope.
-- Payment gateway explicitly deferred; not a blocker. No new costs authorized.
-
-## Update rules
-
-Update at end of every session with date/UTC time, editor, phase, verified facts, branch/commit, active/next tickets, test-run reference, changes, blockers, any production action and handover link. Do not mark phase completed until acceptance gates have evidence. Record history in DEV_LOG rather than expanding this snapshot indefinitely.
+WC-011 is READY_FOR_REVIEW on `feat/WC-011-private-tracking`, based on WC-010 at `3209110`. The private guest and account tracking suite passed with the implementation at `0e0341b`. See the [handover and screenshots](handover/20261204-WC-011-private-tracking.md) and TEST-20261204-007. WC-012 is next for tracking ingestion and polling. Live bookings are disabled, online gateways are deferred, and hosting cache verification and deployment are pending.

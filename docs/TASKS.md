@@ -1,20 +1,20 @@
 # Shared task board
 
-Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Priority P0 launch critical, P1 enhancement, P2 later. Dependencies are ticket IDs; an optional/deferred ticket must not block core COD. All implementation tasks below are initially TODO unless explicitly deferred. No ticket has been claimed or completed. Update one row per ticket with owner/branch; detailed evidence in linked logs or handover. Add new ticket IDs without renumbering existing work.
+Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Priority P0 launch critical, P1 enhancement, P2 later. Dependencies are ticket IDs; an optional/deferred ticket must not block core COD. All implementation tasks below are initially TODO unless explicitly deferred. Current ownership is recorded below. Update one row per ticket with owner/branch; detailed evidence in linked logs or handover. Add new ticket IDs without renumbering existing work.
 
 | ID | Phase / priority | Task | Depends on | Status | Owner / branch |
 | --- | --- | --- | --- | --- | --- |
-| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | TODO | — |
-| WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | TODO | — |
-| WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | TODO | — |
-| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | TODO | — |
-| WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | TODO | — |
-| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | TODO | — |
-| WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | TODO | — |
-| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | TODO | — |
-| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | TODO | — |
-| WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | TODO | — |
-| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | TODO | — |
+| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | READY_FOR_REVIEW | Codex / feat/WC-001-local-discovery |
+| WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | READY_FOR_REVIEW | Codex / feat/WC-002-offline-baseline |
+| WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | READY_FOR_REVIEW | Codex / feat/WC-003-commerce |
+| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-004-storefront |
+| WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-005-catalog-search |
+| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-006-bd-checkout |
+| WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | READY_FOR_REVIEW | Codex / feat/WC-007-checkout-retries |
+| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-008-staff-orders |
+| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-009-mock-courier |
+| WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | READY_FOR_REVIEW | Codex / feat/WC-010-staff-bookings |
+| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | READY_FOR_REVIEW | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | TODO | — |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | TODO | — |
@@ -32,6 +32,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-026 | 6/P2 | Future online gateway (no current build) | Owner approval | DEFERRED | — |
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
+| WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | READY_FOR_REVIEW | Codex / feat/WC-029-mobile-shop |
 
 ## Acceptance details
 
@@ -74,3 +75,47 @@ Append or update a compact record here or link a handover (never include PII/sec
 - Acceptance evidence / TEST_LOG run:
 - Commit/PR or not committed:
 - Blocker / next step / transfer approval:
+
+WC-001 local claim. Codex, 2026-12-02T09:39:46.4590120Z, base 2efe59f. Discovery, README, architecture and logs. No shared remote.
+
+WC-002 local claim. Codex 2026-12-02T09:40:21.3373191Z, stacked on WC-001 04d118b. Isolated setup, safety guard, smoke tests and evidence.
+
+WC-003 claimed by Codex at 2026-12-02T09:46:48.0128602Z, base eb618b4. Scope: plugin, lab, checkout selection and handover.
+
+WC-003 evidence: TEST-20261202-004; docs/handover/20261202-WC-003-commerce.md; private PR #1 against WC-002.
+
+WC-004 claim: Codex, 2026-12-02T09:57:06.7829645Z, base d53a0c4. Theme, local page provisioning, visual evidence and tracking.
+
+WC-004 evidence: TEST-20261202-005 and docs/handover/20261202-WC-004-storefront.md.
+
+WC-005 claimed by Codex at 2026-12-02T10:05:47.2238569Z, base 3f3a6a9. Search, catalog controls, local fixtures and QA.
+
+WC-005 evidence: TEST-20261202-006 and docs/handover/20261202-WC-005-catalog-search.md.
+
+WC-006 claimed by Codex 2026-12-04T10:45:43.6330327Z, base 2564b47, local checkout and shipping.
+
+WC-006: TEST-20261204-001 and docs/handover/20261204-WC-006-bd-checkout.md.
+
+WC-007 claimed by Codex 2026-12-04T10:56:23.8895116Z, base e710ee6. Concurrent COD, stock lifecycle and confirmation.
+
+WC-007 evidence: TEST-20261204-002, implementation 929d3a7, [handover](handover/20261204-WC-007-cod-stock.md) and [private draft PR #5](https://github.com/rudramohammadtomal/StockifyBD/pull/5).
+
+WC-008 claimed by Codex 2026-12-04T11:12:02.5327815Z, base 50973e9. Staff order operations and owner-authorized local catalog import.
+
+WC-008 evidence: TEST-20261204-003 and docs/handover/20261204-WC-008-staff-catalog.md. Verified commit `9224677` and the handover are shared on `origin/feat/WC-008-staff-orders` in [draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6). WC-009 is available for the next teammate to claim.
+
+WC-029 claimed by Codex at 2026-12-04T13:15:50.4015354Z, base b6a66f5. Self-review and mobile storefront redesign, category and catalog filters.
+
+WC-029 review evidence for WC-001 through WC-008 and the responsive shop is in TEST-20261204-004 and docs/handover/20261204-WC-029-mobile-storefront.md. The owner assigned review to Codex. Branch integration remains pending.
+
+WC-009 claimed by Codex at 2026-12-04T13:48:25.3793627Z from WC-029 acf652d. Public contract inventory, local courier fixtures, versioned shipment storage and scheduler. Live transport deferred.
+
+WC-009 self-review: final tested implementation 026b062 on feat/WC-009-mock-courier, TEST-20261204-005, [handover](handover/20261204-WC-009-mock-courier.md). WC-010 starts from this ticket branch. Integration into the release branch is pending.
+
+WC-010 claimed by Codex at 2026-12-04T14:05:19.5640425Z from WC-009 111470f. Staff single/bulk bookings, duplicate and ambiguous mock outcomes; live off.
+
+WC-010 evidence: TEST-20261204-006, functional and test commits d8e1d08 and 5acb11f, [handover](handover/20261204-WC-010-staff-bookings.md). Local self-review complete; branch integration and staging pending.
+
+WC-011 claimed by Codex at 2026-12-04T14:18:20.4038744Z from WC-010 3209110. Private native tracking, guest and account verification and responsive evidence.
+
+WC-011 evidence is recorded in TEST-20261204-007 and the [tracking handover](handover/20261204-WC-011-private-tracking.md). Codex reviewed the access paths and both responsive previews. Integration and staging are pending.
