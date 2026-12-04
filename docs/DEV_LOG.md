@@ -59,3 +59,5 @@ WC-011 / 2026-12-04 / Codex. Started from WC-010 at 3209110. Added a private rea
 WC-011 verification checkpoint. The archived WC-010 upgrade and two-worker guest exchange passed. The browser run exposed a difference between a programmatic POST and a form on a no-referrer page. The origin check now accepts an opaque Origin only when the browser marks the request same-origin. A fresh browser run is in progress.
 
 WC-011 final review. The standalone tracking and staff regressions exited 0. Saved browser captures at f381b1a, recorded evidence and advanced the queue to WC-012. See TEST-20261204-007.
+
+4 December 2026 · Existing branch integration. Codex audited PRs #1–#12 against their original Git parents, checked the 12 remote feature tips, tested the combined tree and merged the original histories into main at 5b8cfe0. Closed the six pending rollback PRs on the owner's instruction after verifying the remote merge. No new branch, feature, deployment or live courier booking. Future tickets start from main. Full mapping and test evidence are in the integration handover.

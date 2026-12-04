@@ -63,3 +63,7 @@ Fulfillment staff can preview and confirm single or bulk mock bookings, see each
 ### WC-011
 
 Customers can track a saved mock shipment on StockifyBD in English or Bangla. Guest receipts issue one-time private links. Signed-in customers can track their own orders from My Account. The page distinguishes courier events, status-only updates and store milestones, and shows when the saved update was last checked.
+
+### Existing branch integration
+
+Integrated WC-001 through WC-011 and WC-029 on main after local testing. New development resumes from main. See the [integration audit](handover/20261204-existing-branch-integration.md).

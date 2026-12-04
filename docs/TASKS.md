@@ -4,17 +4,17 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 
 | ID | Phase / priority | Task | Depends on | Status | Owner / branch |
 | --- | --- | --- | --- | --- | --- |
-| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | READY_FOR_REVIEW | Codex / feat/WC-001-local-discovery |
-| WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | READY_FOR_REVIEW | Codex / feat/WC-002-offline-baseline |
-| WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | READY_FOR_REVIEW | Codex / feat/WC-003-commerce |
-| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-004-storefront |
-| WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-005-catalog-search |
-| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-006-bd-checkout |
-| WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | READY_FOR_REVIEW | Codex / feat/WC-007-checkout-retries |
-| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-008-staff-orders |
-| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-009-mock-courier |
-| WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | READY_FOR_REVIEW | Codex / feat/WC-010-staff-bookings |
-| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | READY_FOR_REVIEW | Codex / feat/WC-011-private-tracking |
+| WC-001 | 0/P0 | Inspect repo/host/runtime, decide local setup | — | DONE | Codex / feat/WC-001-local-discovery |
+| WC-002 | 0/P0 | Reproducible local WP/Woo + mock-safe baseline | WC-001 | DONE | Codex / feat/WC-002-offline-baseline |
+| WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | DONE | Codex / feat/WC-003-commerce |
+| WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | DONE | Codex / feat/WC-004-storefront |
+| WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | DONE | Codex / feat/WC-005-catalog-search |
+| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | DONE | Codex / feat/WC-006-bd-checkout |
+| WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | DONE | Codex / feat/WC-007-checkout-retries |
+| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | DONE | Codex / feat/WC-008-staff-orders |
+| WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | DONE | Codex / feat/WC-009-mock-courier |
+| WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | DONE | Codex / feat/WC-010-staff-bookings |
+| WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | TODO | — |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | TODO | — |
@@ -32,7 +32,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-026 | 6/P2 | Future online gateway (no current build) | Owner approval | DEFERRED | — |
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
-| WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | READY_FOR_REVIEW | Codex / feat/WC-029-mobile-shop |
+| WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
 
 ## Acceptance details
 
@@ -119,3 +119,5 @@ WC-010 evidence: TEST-20261204-006, functional and test commits d8e1d08 and 5acb
 WC-011 claimed by Codex at 2026-12-04T14:18:20.4038744Z from WC-010 3209110. Private native tracking, guest and account verification and responsive evidence.
 
 WC-011 evidence is recorded in TEST-20261204-007 and the [tracking handover](handover/20261204-WC-011-private-tracking.md). Codex reviewed the access paths and both responsive previews. Integration and staging are pending.
+
+Integration checkpoint, 4 December 2026. WC-001 through WC-011 and WC-029 are DONE on main after local combined testing, merge 5b8cfe0 and the [branch audit](handover/20261204-existing-branch-integration.md). Earlier branch status notes below the table are historical. Start WC-012 from main.

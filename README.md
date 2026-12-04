@@ -18,7 +18,7 @@ Lint in PowerShell with `Get-ChildItem scripts,tests,wordpress/wp-content/themes
 
 ## WC-003 commerce baseline
 
-Private origin: https://github.com/rudramohammadtomal/StockifyBD. The ticket branches are stacked; see docs/STATUS.md for current review state. Runtime packages, DBs, credentials and uploads stay local.
+Private origin: https://github.com/rudramohammadtomal/StockifyBD. The existing ticket branches through WC-011 and WC-029 were integrated into main. Begin future tickets from main. See docs/STATUS.md for the current handover. Runtime packages, DBs, credentials and uploads stay local.
 
 Windows PowerShell 7: run ./scripts/setup-lab.ps1 first. Obtain the official portable ZIP from https://archive.mariadb.org/mariadb-11.4.9/winx64-packages/mariadb-11.4.9-winx64.zip into .local/mariadb-11.4.9-winx64.zip. Check (Get-FileHash .local/mariadb-11.4.9-winx64.zip).Hash against 802F9F40A9DCA774A3BA62F39C21093942954F178D6D7D458DC51453929BCDDA before running tar.exe -xf .local/mariadb-11.4.9-winx64.zip -C .local. Run ./scripts/test-hpos.ps1 from the root. It provisions a disposable loopback-only MariaDB, synthetic order and dedicated WP installation, then stops its process and removes its own fixture. No Windows service. Use this pinned binary for reproducing the fixture only; production version selection is separate.
 
