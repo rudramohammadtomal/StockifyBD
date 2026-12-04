@@ -74,29 +74,3 @@ nav ul,.utilities,.catalog-links{display:flex;flex-wrap:wrap;align-items:center;
 .woocommerce-checkout form .input-text {width:100%;border:1px solid #aea7b6;border-radius:.5rem;min-height:44px;padding:.55rem;font:inherit}
 .woocommerce-checkout form.checkout:before,.woocommerce-checkout form.checkout:after {display:none}
 @media(max-width:760px){.woocommerce-checkout form.checkout{display:block}.woocommerce-checkout form.checkout #order_review_heading{margin:1.25rem 0 .6rem}}
-
-.woocommerce-order-received .woocommerce-thankyou-order-received {
-    color: var(--ink);
-    font-size: 1.125rem;
-}
-.woocommerce-order-received .woocommerce ul.woocommerce-order-overview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem 2.5rem;
-    padding: 1.5rem;
-    margin: 1.5rem 0;
-    background: var(--wash);
-    border-radius: var(--radius);
-}
-.woocommerce-order-received .woocommerce ul.woocommerce-order-overview::before,
-.woocommerce-order-received .woocommerce ul.woocommerce-order-overview::after { display: none; }
-.woocommerce-order-received .woocommerce ul.woocommerce-order-overview li {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    color: var(--muted);
-}
-.woocommerce-order-received .woocommerce ul.woocommerce-order-overview strong {
-    color: var(--ink);
-    margin-top: .2rem;
-}

@@ -22,8 +22,7 @@ try {
         $nonce=[regex]::Match($page.Content,'name="woocommerce-process-checkout-nonce" value="([^"]+)"').Groups[1].Value
         if(!$nonce){throw 'Checkout nonce missing'}
         $zone=Lab ('echo array_values(WC_Shipping_Zones::get_zone_matching_package(["destination"=>["country"=>"BD","state"=>"'+$case[0]+'","postcode"=>""]])->get_shipping_methods(true))[0]->get_rate_id();')
-        $attempt=[regex]::Match($page.Content,'name="stockifybd_cod_attempt" value="([^"]+)"').Groups[1].Value
-        $body=@{stockifybd_cod_attempt=$attempt;billing_first_name=$case[1];billing_country='BD';billing_state=$case[0];billing_city=$case[2];billing_address_1=$case[3];billing_phone=$case[4];billing_email='';payment_method='cod';'shipping_method[0]'=$zone;'woocommerce-process-checkout-nonce'=$nonce;order_total='1'}
+        $body=@{billing_first_name=$case[1];billing_country='BD';billing_state=$case[0];billing_city=$case[2];billing_address_1=$case[3];billing_phone=$case[4];billing_email='';payment_method='cod';'shipping_method[0]'=$zone;'woocommerce-process-checkout-nonce'=$nonce;order_total='1'}
         # Run Woo's normal session refresh before submitting the selected method.
         $reviewNonce=[regex]::Match($page.Content,'"update_order_review_nonce":"([^"]+)"').Groups[1].Value
         if(!$reviewNonce){throw 'Review nonce missing'}

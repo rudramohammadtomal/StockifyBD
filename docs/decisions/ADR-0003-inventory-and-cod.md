@@ -1,7 +1,0 @@
-# ADR-0003 — Source-to-order inventory and cash on delivery
-
-WC-007, 2026-12-04. The owner expects most items to be sourced after an order and only some to have a stated quantity. Use WooCommerce's existing per-product inventory settings. A new ordinary product can retain the Woo default of quantity tracking off, blank quantity and the orderable stock status. Show “Available to order” on the storefront. Two different customers can order that item. Cancelling an order for it must leave the quantity undefined.
-
-For a physical stock limit, enable quantity tracking on the product or variation, enter the quantity and disallow backorders. An explicit zero is meaningful in this mode. Existing manually unavailable products and deliberate backorder settings retain Woo's behavior. Products and variations retain their existing inventory settings on upgrade. Do not mass-enable tracking or fill blank quantities with zero when importing products.
-
-Every positive-total guest COD order accepted at checkout starts On hold with no paid date. The customer has placed an order and owes the total on delivery. Stock reservation/reduction/restoration follows Woo core. The checkout receipt does not mean that staff secured the item, dispatched it, collected cash or received a payout. Staff confirmation belongs to WC-008 and reconciliation to WC-014. Automatically restoring stock on an ordinary pre-dispatch cancellation does not authorize a courier status to restock a parcel in transit or a physical return awaiting inspection.

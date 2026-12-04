@@ -43,5 +43,3 @@ WC-003: project plugin GPL-2.0-or-later, native Woo COD and classic shortcodes. 
 WC-005 uses installed WordPress, WooCommerce, local PHP and browser-native suggestions. No search SaaS, translation API, subscription, new package or paid quota.
 
 WC-006: owner-specified customer delivery charges of ৳70/৳130, configurable using free WooCommerce core. Actual merchant courier fees remain separate and unverified. No new software cost.
-
-WC-007 uses native Woo product inventory, order metadata and database locking. Python standard library, the existing browser and local MariaDB serve development tests. No added software purchase, subscription or external stock service.

@@ -22,7 +22,7 @@ if (is_wp_error($terms) || !$terms) continue; ?>
 <label><?php echo esc_html($label); ?><select name="<?php echo esc_attr($key); ?>"><option value="">All</option>
 <?php foreach ($terms as $term) : ?><option value="<?php echo esc_attr($term->slug); ?>" <?php selected($term->slug,$values[$key]); ?>><?php echo esc_html($term->name); ?></option><?php endforeach; ?></select></label>
 <?php endforeach; ?>
-<label>Availability<select name="availability"><?php foreach ([''=>'All','instock'=>'Available to order','outofstock'=>'Out of stock','onbackorder'=>'On backorder'] as $key=>$label) : ?><option value="<?php echo esc_attr($key); ?>" <?php selected($key,$values['availability']); ?>><?php echo esc_html($label); ?></option><?php endforeach; ?></select></label>
+<label>Availability<select name="availability"><?php foreach ([''=>'All','instock'=>'In stock','outofstock'=>'Out of stock','onbackorder'=>'On backorder'] as $key=>$label) : ?><option value="<?php echo esc_attr($key); ?>" <?php selected($key,$values['availability']); ?>><?php echo esc_html($label); ?></option><?php endforeach; ?></select></label>
 <?php foreach (['price_from'=>'Min ৳','price_to'=>'Max ৳'] as $key=>$label) : ?><label><?php echo esc_html($label); ?><input inputmode="decimal" name="<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($values[$key]); ?>" maxlength="12"></label><?php endforeach; ?>
 </div><?php endif; ?>
 <button type="submit"><?php echo $expanded ? 'Show results' : 'Search'; ?></button>
