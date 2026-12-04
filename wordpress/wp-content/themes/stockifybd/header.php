@@ -4,6 +4,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="bar"><a class="brand" href="<?php echo esc_url(home_url('/')); ?>">StockifyBD<span>.</span></a>
 <?php if (function_exists('wc_get_page_permalink')) : ?>
+<?php if (!is_shop() && !is_product_taxonomy() && !is_search()) do_action('stockifybd_catalog_form', false); ?>
 <nav class="utilities" aria-label="Customer"><a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">My account</a><a class="cart-link" href="<?php echo esc_url(wc_get_cart_url()); ?>">Cart</a></nav>
 <?php endif; ?></div>
 <nav class="collections" aria-label="Shop departments"><div class="bar">
