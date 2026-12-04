@@ -109,6 +109,7 @@ function detail_screen(int $id): void {
         }
     }
     echo '</div>';
+    do_action('stockifybd_order_desk_detail', $order);
     if (current_user_can('sbd_orders_notes')) {
         echo '<div class="sbd-card"><h3>Private order notes</h3>';
         foreach (wc_get_order_notes(['order_id'=>$id,'type'=>'internal','limit'=>12]) as $note) {
@@ -152,6 +153,7 @@ function list_screen(): void {
         if (current_user_can('sbd_orders_pack')) options(['pack'=>'Mark as packed']);
         echo '</select></label><label><input type="checkbox" name="sourced"> Supplier availability verified</label><button class="button">Apply to selected</button></div>';
     }
+    do_action('stockifybd_order_desk_bulk');
     echo '</form>';
     echo wp_kses_post(paginate_links(['base'=>add_query_arg('paged','%#%'),'current'=>$args['paged'],'total'=>$results->max_num_pages]));
 }

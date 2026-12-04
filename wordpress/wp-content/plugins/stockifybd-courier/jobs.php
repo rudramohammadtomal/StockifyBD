@@ -26,11 +26,35 @@ function eligible_fixture(int $order_id): \WC_Order {
     return $order;
 }
 
-function queue_mock(int $order_id, string $profile): int {
+function destination(\WC_Order $order): array {
+    if (!function_exists('StockifyBD\\Commerce\\Checkout\\mobile')) throw new \RuntimeException('Enable the StockifyBD commerce plugin for staff booking.');
+    $states = WC()->countries->get_states('BD');
+    $address = [
+        'recipient'=>trim($order->get_billing_first_name().' '.$order->get_billing_last_name()),
+        'phone'=>$order->get_billing_phone(), 'street'=>$order->get_billing_address_1(),
+        'area'=>$order->get_billing_city(), 'district'=>$states[$order->get_billing_state()] ?? '',
+    ];
+    if ($order->get_billing_country() !== 'BD' || in_array('', $address, true) ||
+        !\StockifyBD\Commerce\Checkout\mobile($address['phone'])) throw new \RuntimeException('Check the delivery address and Bangladesh mobile.');
+    $address['landmark'] = $order->get_billing_address_2();
+    $address['district_code'] = $order->get_billing_state();
+    return $address;
+}
+
+function payload_hash(\WC_Order $order): string {
+    $values = [$order->get_id(), destination($order), cod_snapshot((string)$order->get_total()), $order->get_currency()];
+    return hash_hmac('sha256', wp_json_encode($values), wp_salt('auth'));
+}
+
+function queue_mock(int $order_id, string $profile, string $approved_hash = '', int $actor = 0): int {
     global $wpdb;
     require_schema();
-    new MockCourierProvider($profile);
     $order = eligible_fixture($order_id);
+    $scenario = (string)$order->get_meta('_sbd_mock_outcome') ?: 'accepted';
+    new MockCourierProvider($profile, $scenario);
+    if ($actor && (!$approved_hash || !hash_equals(payload_hash($order), $approved_hash))) {
+        throw new \RuntimeException('Delivery details changed. Preview again.');
+    }
     $amount = cod_snapshot((string)$order->get_total());
     if (!did_action('action_scheduler_init') || !function_exists('as_enqueue_async_action')) {
         throw new \RuntimeException('WooCommerce Action Scheduler is unavailable.');
@@ -38,14 +62,14 @@ function queue_mock(int $order_id, string $profile): int {
     [$table] = tables();
     $invoice = sprintf('MOCK-%d-%d-1', get_current_blog_id(), $order_id);
     write_query($wpdb->query($wpdb->prepare("INSERT INTO $table
-        (order_id,parcel_seq,invoice,profile,state,cod_amount,currency,created_utc)
-        VALUES (%d,1,%s,%s,'queued',%s,'BDT',%s) ON DUPLICATE KEY UPDATE id=id",
-        $order_id, $invoice, $profile, $amount, gmdate('Y-m-d H:i:s'))));
+        (order_id,parcel_seq,invoice,profile,state,cod_amount,currency,created_utc,payload_hash,actor_id,scenario)
+        VALUES (%d,1,%s,%s,'queued',%s,'BDT',%s,%s,%d,%s) ON DUPLICATE KEY UPDATE id=id",
+        $order_id, $invoice, $profile, $amount, gmdate('Y-m-d H:i:s'), $approved_hash, $actor, $scenario)));
     // The intent is already durable. Serialize scheduler lookup and insertion even on Woo's hybrid store.
     write_query($wpdb->query('START TRANSACTION'));
     try {
         $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE order_id=%d AND parcel_seq=1 AND invoice=%s FOR UPDATE", $order_id, $invoice));
-        if (!$row || $row->profile !== $profile || $amount !== $row->cod_amount) {
+        if (!$row || $row->profile !== $profile || $amount !== $row->cod_amount || ($actor && $row->payload_hash !== $approved_hash)) {
             throw new \RuntimeException('Existing mock intent conflicts with this request.');
         }
         $args = [(int)$row->id];
@@ -59,37 +83,5 @@ function queue_mock(int $order_id, string $profile): int {
     } catch (\Throwable $error) {
         $wpdb->query('ROLLBACK');
         throw $error;
-    }
-}
-
-function process_mock(int $id): void {
-    global $wpdb;
-    require_schema();
-    [$shipments, $events] = tables();
-    // The mock is pure local computation. A live network call must never use this transaction.
-    write_query($wpdb->query('START TRANSACTION'));
-    try {
-        $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $shipments WHERE id=%d FOR UPDATE", $id));
-        if (!$row) throw new \RuntimeException('Unknown mock shipment.');
-        if ($row->state === 'queued') {
-            $order = eligible_fixture((int)$row->order_id);
-            if (cod_snapshot((string)$order->get_total()) !== $row->cod_amount) {
-                throw new \RuntimeException('Order total changed since the mock was queued.');
-            }
-            $provider = new MockCourierProvider($row->profile);
-            $receipt = $provider->book($row->invoice);
-            $snapshot = $provider->tracking($row->invoice);
-            $received = gmdate('Y-m-d H:i:s');
-            foreach ($snapshot['events'] as $event) {
-                write_query($wpdb->insert($events, ['shipment_id'=>$id, 'event_id'=>$event['id'], 'source'=>$snapshot['source'],
-                    'raw_status'=>$event['status'], 'event_utc'=>$event['utc'], 'received_utc'=>$received]));
-            }
-            write_query($wpdb->update($shipments, ['state'=>'mock_booked', 'consignment'=>$receipt['consignment'],
-                'tracking_code'=>$receipt['tracking_code'], 'raw_status'=>$snapshot['status'], 'observed_utc'=>$received], ['id'=>$id]));
-        }
-        write_query($wpdb->query('COMMIT'));
-    } catch (\Throwable $e) {
-        $wpdb->query('ROLLBACK');
-        throw $e;
     }
 }

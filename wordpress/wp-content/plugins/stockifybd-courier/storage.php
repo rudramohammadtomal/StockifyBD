@@ -3,7 +3,7 @@ namespace StockifyBD\Courier;
 
 defined('ABSPATH') || exit;
 
-const VERSION = 1;
+const VERSION = 2;
 const VERSION_OPTION = 'stockifybd_courier_schema';
 
 function tables(): array {
@@ -14,10 +14,11 @@ function tables(): array {
 function install_schema(): void {
     global $wpdb;
     require_mock_mode();
-    if (!in_array((string)get_option(VERSION_OPTION, 0), ['0', (string)VERSION], true) || defined('FQDBDIR')) {
+    if (!in_array((string)get_option(VERSION_OPTION, 0), ['0', '1', (string)VERSION], true) || defined('FQDBDIR')) {
         throw new \RuntimeException('Cannot install this schema on this version or database.');
     }
     [$shipments, $events] = tables();
+    $receipts = $wpdb->prefix.'sbd_mock_carrier_receipts';
     $collation = $wpdb->get_charset_collate();
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     dbDelta("CREATE TABLE $shipments (
@@ -32,6 +33,11 @@ function install_schema(): void {
         consignment varchar(96) DEFAULT NULL,
         tracking_code varchar(96) DEFAULT NULL,
         raw_status varchar(40) DEFAULT NULL,
+        actor_id bigint unsigned NOT NULL DEFAULT 0,
+        payload_hash char(64) NOT NULL DEFAULT '',
+        scenario varchar(16) NOT NULL DEFAULT 'accepted',
+        attempted_utc datetime DEFAULT NULL,
+        outcome_code varchar(32) NOT NULL DEFAULT '',
         created_utc datetime NOT NULL,
         observed_utc datetime DEFAULT NULL,
         PRIMARY KEY  (id),
@@ -47,7 +53,16 @@ function install_schema(): void {
         received_utc datetime NOT NULL,
         PRIMARY KEY  (shipment_id,event_id)
     ) ENGINE=InnoDB $collation;");
-    foreach ([$shipments=>['PRIMARY'=>['id'],'order_parcel'=>['order_id','parcel_seq'],'invoice'=>['invoice']],
+    // Independent mock carrier ledger survives a worker exiting before the local receipt is saved.
+    dbDelta("CREATE TABLE $receipts (
+        invoice varchar(80) NOT NULL,
+        evidence varchar(16) NOT NULL,
+        consignment varchar(96) DEFAULT NULL,
+        tracking_code varchar(96) DEFAULT NULL,
+        calls int unsigned NOT NULL,
+        PRIMARY KEY  (invoice)
+    ) ENGINE=InnoDB $collation;");
+    foreach ([$receipts=>['PRIMARY'=>['invoice']], $shipments=>['PRIMARY'=>['id'],'order_parcel'=>['order_id','parcel_seq'],'invoice'=>['invoice']],
               $events=>['PRIMARY'=>['shipment_id','event_id']]] as $table=>$required) {
         $engine = $wpdb->get_var($wpdb->prepare('SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s', $table));
         $keys = [];
@@ -61,8 +76,9 @@ function install_schema(): void {
         }
     }
     // dbDelta can return after partial DDL. Publish the version only once all v1 fields are usable.
-    write_query($wpdb->query("SELECT id,order_id,parcel_seq,invoice,profile,state,cod_amount,currency,consignment,tracking_code,raw_status,created_utc,observed_utc FROM $shipments LIMIT 0"));
+    write_query($wpdb->query("SELECT id,order_id,parcel_seq,invoice,profile,state,cod_amount,currency,consignment,tracking_code,raw_status,created_utc,observed_utc,actor_id,payload_hash,scenario,attempted_utc,outcome_code FROM $shipments LIMIT 0"));
     write_query($wpdb->query("SELECT shipment_id,event_id,source,raw_status,event_utc,received_utc FROM $events LIMIT 0"));
+    write_query($wpdb->query("SELECT invoice,evidence,consignment,tracking_code,calls FROM $receipts LIMIT 0"));
     update_option(VERSION_OPTION, VERSION, false);
     require_schema();
 }

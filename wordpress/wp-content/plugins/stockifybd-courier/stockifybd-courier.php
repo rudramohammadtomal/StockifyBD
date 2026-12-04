@@ -2,7 +2,7 @@
 /**
  * Plugin Name: StockifyBD Courier
  * Description: Offline mock parcel integration for the StockifyBD development store.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce
  * License: GPL-2.0-or-later
@@ -14,6 +14,8 @@ defined('ABSPATH') || exit;
 require_once __DIR__ . '/provider.php';
 require_once __DIR__ . '/storage.php';
 require_once __DIR__ . '/jobs.php';
+require_once __DIR__ . '/dispatch.php';
+require_once __DIR__ . '/staff-bookings.php';
 
 add_action('before_woocommerce_init', static function () {
     if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
