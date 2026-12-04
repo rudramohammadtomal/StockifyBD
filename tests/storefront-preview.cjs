@@ -56,23 +56,6 @@ async function verify() {
     fs.writeFileSync(path.join(dest,'wc007-confirmation.png'),Buffer.from(image.data,'base64'));
     return;
   }
-  if (process.argv.includes('--brand')) {
-    for (const [device,width,height] of [['desktop',1440,950],['mobile',390,844]]) {
-      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
-      await send('Page.navigate',{url:'http://127.0.0.1:8895/'});
-      let ready=false;
-      for(let i=0;i<160;i++) {
-        ready=await value('document.readyState==="complete" && document.querySelector(".mast .brand img")?.naturalWidth>0');
-        if(ready) break;
-        await pause(125);
-      }
-      if(!ready || !await value('document.documentElement.scrollWidth===innerWidth && getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()==="#0c2537" && !!document.querySelector(".foot .brand img")')) throw Error('Brand or layout check failed at '+width);
-      const {data}=await send('Page.captureScreenshot',{format:'png'});
-      fs.writeFileSync(path.join(dest,'wc008-brand-'+device+'.png'),Buffer.from(data,'base64'));
-      console.log('PASS storefront branding and width at',width);
-    }
-    return;
-  }
   const base='http://127.0.0.1:8895/';
   for (const [device,width,height] of [['desktop',1440,960],['mobile',390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});

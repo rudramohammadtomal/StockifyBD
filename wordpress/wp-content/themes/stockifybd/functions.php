@@ -53,9 +53,3 @@ add_action('woocommerce_single_product_summary', static function () {
 
 // Use system glyphs for Woo gallery controls, including offline previews.
 remove_action('wp_head', 'print_emoji_detection_script', 7);
-
-add_action('wp_head', static function () {
-    if (!has_site_icon()) {
-        printf('<link rel="icon" sizes="32x32" href="%s"><link rel="apple-touch-icon" href="%s">', esc_url(get_theme_file_uri('/assets/favicon-32x32.png')), esc_url(get_theme_file_uri('/assets/apple-touch-icon.png')));
-    }
-});

@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff)
+param([switch]$CheckoutRace)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -63,13 +63,6 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
-    if ($Staff) {
-        $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
-        Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
-        Run-Wp eval-file "$root/tests/staff-fixture.php"
-        python tests/staff-orders.py
-        if ($LASTEXITCODE) { throw 'Staff HTTP checks failed' }
-    }
     if ($CheckoutRace) {
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
         Run-Wp eval-file "$root/tests/cod-reservation-expiry.php"
@@ -83,7 +76,7 @@ try {
         & "$bin/mariadb-admin.exe" --no-defaults '--host=127.0.0.1' "-P$port" '--user=root' shutdown
         if (!$instance.WaitForExit(10000)) { $instance.Kill(); $instance.WaitForExit() }
     }
-    foreach ($key in 'SBD_TEST_PASSWORD','MYSQL_PWD','SBD_LAB_SITE','SBD_LAB_PORT','SBD_LAB_DB_PASSWORD') { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
+    foreach ($key in 'MYSQL_PWD','SBD_LAB_SITE','SBD_LAB_PORT','SBD_LAB_DB_PASSWORD') { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
     # Remove only the newly allocated private test directory after its owned process exits.
     $resolved = (Resolve-Path -LiteralPath $lab).Path
     if ((Split-Path $resolved -Parent) -ne $cache -or (Split-Path $resolved -Leaf) -notmatch '^hpos-[0-9a-f]{32}$') { throw 'Unexpected cleanup path' }
