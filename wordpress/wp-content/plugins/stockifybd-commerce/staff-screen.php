@@ -6,6 +6,12 @@ defined('ABSPATH') || exit;
 add_action('admin_menu', static function () {
     add_menu_page('Order desk','Order desk','sbd_orders_view','sbd-orders',__NAMESPACE__ . '\\screen','dashicons-clipboard',55);
 });
+// Reject restricted subpages before WordPress sends the admin header.
+add_action('load-toplevel_page_sbd-orders', static function () {
+    if (isset($_GET['new']) && !current_user_can('sbd_orders_manual')) {
+        wp_die('Your role cannot create manual orders.', 'Order desk', ['response'=>403]);
+    }
+});
 function field(array $data,string $key): string {
     return isset($data[$key]) && is_string($data[$key]) ? sanitize_text_field(wp_unslash($data[$key])) : '';
 }

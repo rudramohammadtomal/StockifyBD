@@ -176,7 +176,7 @@ function manual_order(array $data): int {
         $order->calculate_totals();
         $order->save();
         wc_reserve_stock_for_order($order);
-        $order->update_status('on-hold','Manual COD order created.',true);
+        if (!$order->update_status('on-hold','Manual COD order created.',true)) throw new \RuntimeException('Order status requires staff review.');
         return $order->get_id();
     } catch (\Throwable $error) {
         if ($order->get_id() && $order->has_status('pending')) {
