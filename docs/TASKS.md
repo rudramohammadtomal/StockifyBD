@@ -9,7 +9,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-003 | 0/P0 | Custom theme/plugin scaffolding + naming and HPOS decision | WC-002 | READY_FOR_REVIEW | Codex / feat/WC-003-commerce |
 | WC-004 | 1/P0 | Editable homepage, navigation, archives, product templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-004-storefront |
 | WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-005-catalog-search |
-| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-006-bd-checkout |
+| WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | TODO | — |
 | WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | TODO | — |
 | WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | TODO | — |
 | WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | TODO | — |
@@ -90,7 +90,3 @@ WC-004 evidence: TEST-20261202-005 and docs/handover/20261202-WC-004-storefront.
 WC-005 claimed by Codex at 2026-12-02T10:05:47.2238569Z, base 3f3a6a9. Search, catalog controls, local fixtures and QA.
 
 WC-005 evidence: TEST-20261202-006 and docs/handover/20261202-WC-005-catalog-search.md.
-
-WC-006 claimed by Codex 2026-12-04T10:45:43.6330327Z, base 2564b47, local checkout and shipping.
-
-WC-006: TEST-20261204-001 and docs/handover/20261204-WC-006-bd-checkout.md.
