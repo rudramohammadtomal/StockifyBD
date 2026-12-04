@@ -27,9 +27,3 @@ The local demo uses stockifybd-commerce and the classic shortcodes. Local provis
 ## WC-004 storefront editing and local previews
 
 Open Pages → Everyday tech essentials. Edit the page title, excerpt, featured image and content blocks. The Woo products shortcode updates prices from the catalog. Manage navigation under Appearance → Menus. To reproduce on the existing demo, run .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/setup-local-storefront.php. The scoped seed targets the three synthetic SKUs and the exact local demo origin. Then run node tests/storefront-preview.cjs with the loopback site running, Node and Windows Chrome installed. Outputs are screenshots/wc004-{home,shop,category,brand,product}-{desktop,mobile}.png.
-
-## WC-005 catalog search
-
-Edit a product's model identifier and search aliases under Product data → General. Assign brands and categories in WooCommerce. Separate Bangla spellings and transliterations with spaces. The store accepts Bangla digits in both queries and BDT price filters. Category, brand, stock and price constraints can be combined and bookmarked.
-
-From C:\StockifyBD, run .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/seed-demo-search.php against the existing synthetic demo; then ./tests/catalog-search.ps1 and node tests/storefront-preview.cjs --search. Test pagination with .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file tests/catalog-pagination.php. For exact ranking/variation coverage, copy wordpress/wp-content/plugins/stockifybd-commerce into .local/wc-lab/wordpress/wp-content/plugins/, activate it there, and run .local/wc-lab/php/php.exe .local/wp-cli.phar --path=.local/wc-lab/wordpress eval-file tests/catalog-ranking.php. That test requires the marked disposable DB and removes only the products it creates.

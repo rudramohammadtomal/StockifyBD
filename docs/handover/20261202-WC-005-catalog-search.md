@@ -1,7 +1,0 @@
-# WC-005 handover — 2026-12-02 UTC
-
-Codex. C:\StockifyBD, feat/WC-005-catalog-search, base 3f3a6a9 and claim 188dca3. Use git log -1 and git status -sb to verify the pushed checkpoint. Review against feat/WC-004-storefront.
-
-Commerce plugin catalog.php adds bounded token search, metadata editing, ranking and scoped URL filters. The theme invokes stockifybd_catalog_form. Product data → General holds a normalized model identifier and search aliases. Add Bangla equivalents per product when onboarding real inventory. Fixture SBD-MAX-01, SBD-MINI-02 and SBD-CASE-12 are synthetic identifiers, not manufacturer specifications. English brand lookup uses the current Woo brand taxonomy. Exact variation SKU returns its visible parent on the catalog results page. The local seed fills missing demo fields and preserves existing edits.
-
-Reproduce using README and TEST-20261202-006. On localhost the screenshot harness submits the actual form, then chooses Audio for both Apple and অ্যাপল. Outputs live under screenshots/wc005-*.png, intentionally outside Git. Search uses prepared SQL for product lookup and WP taxonomy constraints, with no custom index, background job, order data or external dependency. No schema migration. Removing this ticket's code leaves model and alias metadata inert. Review query plans with a representative staging catalog before launch; no large-store load or physical phone test performed. Next WC-006.

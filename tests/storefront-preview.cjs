@@ -42,29 +42,6 @@ async function verify() {
   const base='http://127.0.0.1:8895/';
   for (const [device,width,height] of [['desktop',1440,960],['mobile',390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
-if (process.argv.includes('--search')) {
-      for (const [language,term] of [['english','Apple'],['bangla','অ্যাপল']]) {
-        await send('Page.navigate',{url:base});
-        for (let i=0; i<100 && !await value('!!document.querySelector(".quick-search [name=s]")'); i++) await pause(100);
-        await value(`document.querySelector(".quick-search [name=s]").value=${JSON.stringify(term)};document.querySelector(".quick-search").requestSubmit();true`);
-        for(let i=0;i<100 && !await value('!!document.querySelector(".full-search select[name=department]")');i++) await pause(100);
-        await value('document.querySelector(".full-search [name=department]").value="audio";document.querySelector(".full-search").requestSubmit();true');
-        let ready=false;
-        for(let i=0;i<100;i++){
-          ready=await value('document.readyState==="complete" && new URL(location.href).searchParams.get("department")==="audio" && document.querySelectorAll("li.product").length===2');
-          if(ready)break; await pause(120);
-        }
-        if(!ready)throw Error('Filtered result did not load '+language);
-        await value('Promise.all([...document.querySelectorAll("main img")].map(im=>{im.loading="eager";return im.decode()})).then(()=>true)');
-        const ok=await value(`document.querySelector('.full-search [name=s]').value===${JSON.stringify(term)} && document.documentElement.scrollWidth<=innerWidth && document.querySelector('.full-search [name=department]').value==='audio' && [...document.querySelectorAll('li.product h2')].map(el=>el.textContent).sort().join('|')==='Apple AirPods Max · Silver|HomePod mini · Cosmic Grey'`);
-        if(!ok)throw Error('Search state or layout mismatch '+language);
-        const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:await value('document.documentElement.scrollHeight'),scale:1}});
-        fs.writeFileSync(path.join(dest,'wc005-'+language+'-'+device+'.png'),Buffer.from(data,'base64'));
-        console.log('PASS',device,language,'search form + Audio filter');
-      }
-      continue;
-    }
-
     const pages={home:base};
     for (const name of ['home','shop','category','brand','product']) {
       const url=pages[name];

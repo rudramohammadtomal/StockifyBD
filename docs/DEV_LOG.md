@@ -31,5 +31,3 @@ WC-001 / Codex / 2026-12-02. Inspected standalone directory and supplied seed. I
 WC-003 / Codex / 2026-12-02 UTC. Created confirmed private origin, tracked all ticket branches, selected classic COD and built the project plugin, reversible local page provisioning, isolated MariaDB harness and integration assertions. Implementation 8fa54b6; PR #1 stacked on WC-002. Updated architecture, cost, integrations, ADR, status and handover. No external store provider contacted. Only software download and authorized GitHub operations.
 
 WC-004 / Codex / 2026-12-02. Built a distinct editable home and shop archive, responsive navigation, category/brand browsing and product detail presentation. Seeded only synthetic demo catalog terms and the homepage, with existing media. Recorded desktop and mobile evidence. Scoped branch based on d53a0c4; next WC-005.
-
-WC-005 / Codex / 2026-12-02 UTC. Claimed on 188dca3, built product search and filters in the commerce plugin, linked the theme, seeded only synthetic records, verified English/Bangla results and generated four full-page previews. Review on the WC-004 base. No paid or schema impact.

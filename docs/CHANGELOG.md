@@ -31,7 +31,3 @@ Added the StockifyBD Commerce plugin and local classic cart/checkout provisionin
 ### WC-004
 
 The homepage now has editable WordPress content and featured media. Shoppers can navigate by department and brand, see stock with prices, and use Woo’s product gallery. No new paid dependencies.
-
-### WC-005
-
-Shoppers can search by SKU, model, brand or localized alias and narrow results by category, brand, availability and BDT price. Single hits stay on the results page. New model and alias fields are editable in WooCommerce.

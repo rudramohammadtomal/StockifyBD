@@ -31,5 +31,3 @@ add_filter('woocommerce_create_pages', static function (array $pages): array {
 add_filter('woocommerce_available_payment_gateways', static function (array $gateways): array {
     return array_intersect_key($gateways, ['cod' => true]);
 }, PHP_INT_MAX);
-
-require_once __DIR__ . '/catalog.php';

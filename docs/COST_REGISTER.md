@@ -39,5 +39,3 @@ WC-001 local stack uses existing free WordPress/Woo core (GPL), WordPress SQLite
 WC-002 reuses the same five offline tool/package inputs recorded in WC-001. No new paid service or build-time API. The second independent fixture consumes local disk only.
 
 WC-003: project plugin GPL-2.0-or-later, native Woo COD and classic shortcodes. Portable MariaDB Community Server 11.4.9 (GPLv2, local test use). GitHub private repository under the owner's authorized account; no paid service or add-on activated. No online payment provider or transaction fee dependency.
-
-WC-005 uses installed WordPress, WooCommerce, local PHP and browser-native suggestions. No search SaaS, translation API, subscription, new package or paid quota.
