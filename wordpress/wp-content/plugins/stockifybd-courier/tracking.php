@@ -51,12 +51,14 @@ function delivery_status(string $value): string {
     return match ($value) {
         'pending'=>label('Pending with courier','কুরিয়ারের কাছে অপেক্ষমাণ'),
         'in_review'=>label('Under review','পর্যালোচনাধীন'),
+        'in_transit'=>label('In transit','পরিবহন চলছে'),
+        'delivered_approval_pending','partial_delivered_approval_pending','cancelled_approval_pending'=>label('Awaiting approval','অনুমোদনের অপেক্ষায়'),
         'delivered'=>label('Delivered','ডেলিভারি সম্পন্ন'),
         'partial_delivered'=>label('Partially delivered','আংশিক ডেলিভারি'),
         'cancelled'=>label('Cancelled','বাতিল'),
         'hold'=>label('On hold','স্থগিত'),
         'returned'=>label('Returned','ফেরত এসেছে'),
-        default=>label('Courier update available','কুরিয়ারের তথ্য এসেছে'),
+        default=>label('Courier status needs review','কুরিয়ারের অবস্থা যাচাই করা হচ্ছে'),
     };
 }
 
@@ -64,12 +66,13 @@ function snapshot(\WC_Order $order): array {
     global $wpdb;
     [$shipments,$events] = \StockifyBD\Courier\tables();
     // WC-010 creates exactly one parcel per order, sequence 1.
-    $row = $wpdb->get_row($wpdb->prepare("SELECT id,state,tracking_code,raw_status,observed_utc FROM $shipments
+    $row = $wpdb->get_row($wpdb->prepare("SELECT id,state,profile,tracking_code,raw_status,observed_utc,poll_due,poll_problem FROM $shipments
         WHERE order_id=%d AND parcel_seq=1", $order->get_id()));
     if ($wpdb->last_error) throw new \RuntimeException('Shipment read unavailable.');
     $history = [];
     if ($row) {
-        $history = $wpdb->get_results($wpdb->prepare("SELECT raw_status,event_utc FROM $events WHERE shipment_id=%d AND source='mock' ORDER BY event_utc,event_id", $row->id));
+        $source = $row->profile === 'status' ? 'observation' : 'mock';
+        $history = $wpdb->get_results($wpdb->prepare("SELECT raw_status,event_utc,hub,next_hub FROM $events WHERE shipment_id=%d AND source=%s ORDER BY event_utc DESC,event_id DESC LIMIT 51", $row->id,$source));
         if ($wpdb->last_error) throw new \RuntimeException('Event read unavailable.');
     }
     $milestones = [];
@@ -84,10 +87,18 @@ function snapshot(\WC_Order $order): array {
     if ($row && !$booked) $title = label('Awaiting courier confirmation','কুরিয়ারের নিশ্চিতকরণের অপেক্ষায়');
     if ($order->has_status('cancelled')) $title = label('Order cancelled','অর্ডার বাতিল');
     $observed = $row && $row->observed_utc ? strtotime($row->observed_utc.' UTC') : null;
+    $partial = count($history)>50;
+    $history = array_reverse(array_slice($history,0,50));
+    $stale = $observed && time()-$observed > DAY_IN_SECONDS;
+    if ($stale && $booked && $row->poll_due !== null && (int)$row->poll_due <= time()) \StockifyBD\Courier\wake_poll();
+    $places = ['dhaka'=>label('Dhaka hub','ঢাকা হাব'),'chattogram'=>label('Chattogram hub','চট্টগ্রাম হাব')];
+    $location = $history ? end($history)->hub : null;
     return ['ref'=>'•••'.substr((string)$order->get_order_number(), -2), 'title'=>$title,
         'code'=>$row ? (string)$row->tracking_code : '', 'booked'=>$booked, 'store'=>$milestones,
-        'observed'=>$observed, 'stale'=>$observed && time()-$observed > DAY_IN_SECONDS,
-        'history'=>array_map(static fn($event)=>[delivery_status($event->raw_status), strtotime($event->event_utc.' UTC')], $history)];
+        'observed'=>$observed,'stale'=>$stale,'sync_problem'=>$row && !in_array($row->poll_problem,['','unknown_status'],true),
+        'status_only'=>$row && $row->profile==='status','partial'=>$partial,'location'=>$places[$location] ?? null,
+        'history'=>array_map(static fn($event)=>[delivery_status($event->raw_status),strtotime($event->event_utc.' UTC'),
+            $places[$event->hub] ?? null,$places[$event->next_hub] ?? null], $history)];
 }
 
 function handle(): void {

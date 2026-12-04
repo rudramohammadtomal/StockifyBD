@@ -22,8 +22,10 @@ final class MockRefusal extends \RuntimeException {}
 final class MockUnclear extends \RuntimeException {}
 
 final class MockCourierProvider implements CourierProvider {
-    public function __construct(private readonly string $profile, private readonly string $scenario = 'accepted') {
+    public const SAMPLES = ['baseline','in_transit','hold','delivered','unknown','outage','throttled','late'];
+    public function __construct(private readonly string $profile, private readonly string $scenario = 'accepted', private readonly string $sample = 'baseline') {
         require_mock_mode();
+        if (!in_array($sample,self::SAMPLES,true)) throw new \InvalidArgumentException('Unknown mock tracking sample.');
         if (!in_array($scenario, ['accepted','timeout','status_only','unknown','rejected'], true)) throw new \InvalidArgumentException('Unknown mock outcome.');
         if (!in_array($profile, ['history', 'status'], true)) {
             throw new \InvalidArgumentException('Unknown mock profile.');
@@ -75,6 +77,30 @@ final class MockCourierProvider implements CourierProvider {
             ['id'=>'fixture-1', 'status'=>'in_review', 'utc'=>'2026-01-01 08:00:00'],
             ['id'=>'fixture-2', 'status'=>'pending', 'utc'=>'2026-01-01 09:00:00'],
         ] : [];
-        return ['source'=>'mock', 'status'=>'pending', 'events'=>$events];
+        if ($this->sample === 'outage') throw new MockTrackingFailure('provider_unavailable');
+        if ($this->sample === 'throttled') throw new MockTrackingFailure('rate_limited', 1800);
+        // Explicit samples, never generated from elapsed time. Only history has carrier timestamps.
+        [$status,$at] = match ($this->sample) {
+            'in_transit'=>['in_transit','2026-01-01 13:00:00'],
+            'hold'=>['hold','2026-01-02 10:00:00'],
+            'delivered'=>['delivered','2026-01-03 11:00:00'],
+            'unknown'=>['unmapped_fixture','2026-01-04 12:00:00'],
+            'late'=>['in_review','2026-01-01 08:00:00'],
+            default=>['pending','2026-01-01 09:00:00'],
+        };
+        if ($this->supports('history') && $this->sample !== 'baseline') {
+            $event = ['id'=>'sample-'.$this->sample,'status'=>$status,'utc'=>$at];
+            if ($this->sample === 'in_transit') {
+                $event += ['hub'=>'dhaka','next_hub'=>'chattogram'];
+                $events[] = $event;
+                // The mock history feed deliberately repeats and reorders two records.
+                $without_id = ['status'=>'in_review','utc'=>'2026-01-01 08:10:00'];
+                $events[] = $without_id;
+                $events[] = $without_id;
+            }
+            $events[] = $event;
+        }
+        return ['source'=>'mock','invoice'=>$invoice,'status'=>$status,
+            'status_utc'=>$this->supports('history') ? $at : null,'events'=>$events];
     }
 }

@@ -56,7 +56,8 @@ switch ($phase) {
     case 'reassign':
         $order=wc_get_order($id); $order->set_customer_id(get_user_by('login','fixture_other')->ID); $order->save(); break;
     case 'returned': $wpdb->update($ship,['raw_status'=>'returned','tracking_code'=>null],['order_id'=>$ids['buyer']]); break;
-    case 'stale': $wpdb->update($ship,['observed_utc'=>'2026-01-01 09:00:00'],['order_id'=>$ids['buyer']]); break;
+    case 'wake-count': echo count(as_get_scheduled_actions(['hook'=>C\POLL_WAKE,'group'=>C\POLL_GROUP,'status'=>'pending'])); break;
+    case 'stale': $wpdb->update($ship,['observed_utc'=>'2026-01-01 09:00:00','poll_due'=>time()-1],['order_id'=>$ids['buyer']]); break;
     case 'ledger':
         $table=$wpdb->prefix.'sbd_mock_carrier_receipts';
         echo (int)$wpdb->get_var("SELECT SUM(calls) FROM $table");

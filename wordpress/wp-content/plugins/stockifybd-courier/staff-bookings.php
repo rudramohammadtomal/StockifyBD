@@ -78,6 +78,7 @@ function signed_preview(int $id, string $hash): string {
 function booking_screen(): void {
     enforce_staff_access();
     echo '<div class="wrap"><h1>Mock courier bookings</h1>';
+    tracking_health();
     $batch = is_string($_GET['batch'] ?? null) ? sanitize_key(wp_unslash($_GET['batch'])) : '';
     if ($batch) {
         $items = wp_is_uuid($batch,4) ? get_transient('sbd_book_'.get_current_user_id().'_'.$batch) : false;
@@ -140,6 +141,35 @@ function render_preview(array $ids): void {
         echo '</form>';
     }
 }
+
+function tracking_health(): void {
+    global $wpdb;
+    [$table] = tables();
+    $stats = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) AS total, SUM(poll_due<=%d) AS due,
+        SUM(observed_utc IS NULL OR observed_utc<%s) AS stale, SUM(poll_failures>0) AS retrying, SUM(poll_problem IN ('unknown_status','terminal_conflict','event_conflict','invalid_snapshot','history_limit')) AS review,
+        SUM(poll_attempts) AS attempts,SUM(poll_errors) AS failures,MAX(observed_utc) AS last_ok
+        FROM $table WHERE state='mock_booked'",time(),gmdate('Y-m-d H:i:s',time()-DAY_IN_SECONDS)));
+    if (!$stats || $wpdb->last_error) return;
+    $next = as_next_scheduled_action(POLL_CLOCK,[],POLL_GROUP);
+    echo '<details><summary>Mock tracking health</summary>';
+    printf('<p>%d booked · %d due · %d stale · %d retrying · %d need review · %d failed reads / %d attempts</p>',
+        $stats->total,$stats->due,$stats->stale,$stats->retrying,$stats->review,$stats->failures,$stats->attempts);
+    printf('<p>Last verified (UTC) %s · Next sweep (UTC) %s · Refresh queued %s</p>',esc_html($stats->last_ok ?? '—'),
+        esc_html(is_int($next)?gmdate('Y-m-d H:i:s',$next):'—'),as_has_scheduled_action(POLL_WAKE,[],POLL_GROUP)?'yes':'no');
+    echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sbd_wake_mock_tracking">';
+    wp_nonce_field('sbd_wake_mock_tracking');
+    submit_button('Refresh due mock tracking','secondary');
+    echo '</form></details>';
+}
+
+add_action('admin_post_sbd_wake_mock_tracking', static function () {
+    enforce_staff_access();
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') wp_die('Use the tracking form.', '', ['response'=>405]);
+    check_admin_referer('sbd_wake_mock_tracking');
+    wake_poll();
+    wp_safe_redirect(booking_url(),303);
+    exit;
+});
 
 function show_batch(array $items): void {
     $batch = wp_generate_uuid4();

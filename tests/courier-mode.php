@@ -14,7 +14,7 @@ foreach (['local'=>true, 'staging'=>true, 'production'=>false, 'development'=>fa
         if ($allowed || !str_contains($exception->getMessage(), 'disabled')) throw $exception;
         continue;
     }
-    if (!$allowed || $snapshot !== ['source'=>'mock','status'=>'pending','events'=>[]]) {
+    if (!$allowed || $snapshot !== ['source'=>'mock','invoice'=>'MOCK-1-123-1','status'=>'pending','status_utc'=>null,'events'=>[]]) {
         throw new RuntimeException('Unexpected environment or status-only facts.');
     }
 }

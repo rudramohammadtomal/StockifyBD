@@ -116,7 +116,11 @@ try:
     fixture('returned')
     assert 'Returned' in page(owner,guessed)[1] and 'Code unavailable' in page(owner,guessed)[1]
     fixture('stale')
-    assert 'over 24 hours old' in page(owner,guessed)[1]
+    assert denied in page(other,guessed)[1] and fixture('wake-count')=='0'
+    for _ in range(2):
+        assert 'over 24 hours old' in page(owner,guessed)[1]
+    assert fixture('wake-count')=='1', 'Authorized stale reads should coalesce'
+    print('PASS unauthorized view queued nothing and two authorized stale views queued one worker',flush=True)
     assert denied in page(other,guessed)[1] and denied in page(guest,guessed)[1]
     assert page(other,guessed)[1].split('role="alert">')[1].split('</p>')[0]==page(other,route+'?order=888888')[1].split('role="alert">')[1].split('</p>')[0]
     link = issue()

@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -65,7 +65,7 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
-    if ($Courier -or $Bookings -or $Tracking) {
+    if ($Courier -or $Bookings -or $Tracking -or $Polling) {
         Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
         Run-Wp plugin activate stockifybd-courier
         & $php tests/courier-mode.php
@@ -88,6 +88,10 @@ try {
             python tests/staff-bookings.py
             if ($LASTEXITCODE) { throw 'WC-010 staff booking checks failed' }
         }
+    }
+    if ($Polling) {
+        python tests/mock-polling.py
+        if ($LASTEXITCODE) { throw 'WC-012 mock polling checks failed' }
     }
     if ($Tracking) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')

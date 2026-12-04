@@ -76,10 +76,10 @@ if ($phase === 'checks') {
     }
     $id = Courier\queue_mock($ids['rollback'], 'history');
     // A conflicting second event forces an actual write failure after the first insertion.
-    expect_courier($wpdb->insert($events,['shipment_id'=>$id,'event_id'=>'fixture-2','source'=>'mock','raw_status'=>'pending',
+    expect_courier($wpdb->insert($events,['shipment_id'=>$id,'event_id'=>'fixture-2','source'=>'mock','raw_status'=>'hold',
         'event_utc'=>'2026-01-01 09:00:00','received_utc'=>'2026-01-01 09:00:00']) === 1, 'Could not inject fixture conflict.');
     $prior = $wpdb->suppress_errors();
-    try { denied_courier(fn()=>Courier\process_mock($id), 'write failed'); }
+    try { denied_courier(fn()=>Courier\process_mock($id), 'event_conflict'); }
     finally { $wpdb->suppress_errors($prior); }
     expect_courier((int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $events WHERE shipment_id=%d",$id)) === 1 &&
         $row_for('rollback')->state === 'ambiguous' && !$row_for('rollback')->tracking_code, 'Partial receipt escaped rollback.');
@@ -112,7 +112,7 @@ if ($phase === 'verify') {
         expect_courier($row && $row->state === 'mock_booked' && $row->raw_status === 'pending' && $row->observed_utc &&
             $row->tracking_code === 'T-'.$row->invoice && $row->consignment === 'C-'.$row->invoice &&
             $row->cod_amount === '1070.25000000' && $row->currency === 'BDT', 'Receipt mismatch: '.$name);
-        $found = $wpdb->get_results($wpdb->prepare("SELECT * FROM $events WHERE shipment_id=%d ORDER BY event_utc", $row->id));
+        $found = $wpdb->get_results($wpdb->prepare("SELECT * FROM $events WHERE shipment_id=%d AND source='mock' ORDER BY event_utc", $row->id));
         expect_courier(count($found) === $count, 'Event count: '.$name);
         if ($count) expect_courier($found[0]->source === 'mock' && $found[0]->raw_status === 'in_review' &&
             $found[1]->raw_status === 'pending' && $found[1]->event_utc === '2026-01-01 09:00:00', 'History mismatch.');
@@ -122,7 +122,7 @@ if ($phase === 'verify') {
             !as_has_scheduled_action(Courier\JOB, [(int)$row->id], Courier\GROUP), 'Completed parcel queued again.');
     }
     denied_courier(fn()=>Courier\queue_mock($ids['history'], 'status'), 'conflicts');
-    expect_courier((int)$wpdb->get_var("SELECT COUNT(*) FROM $shipments") === 7 && (int)$wpdb->get_var("SELECT COUNT(*) FROM $events") === 6, 'Unexpected persisted footprint.');
+    expect_courier((int)$wpdb->get_var("SELECT COUNT(*) FROM $shipments") === 7 && (int)$wpdb->get_var("SELECT COUNT(*) FROM $events WHERE source='mock'") === 6 && (int)$wpdb->get_var("SELECT COUNT(*) FROM $events WHERE source='observation'") === 2, 'Unexpected persisted footprint.');
     WP_CLI::success('History, status only, replay, recovery, order state and fixed row counts.');
     return;
 }

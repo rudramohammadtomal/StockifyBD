@@ -24,19 +24,15 @@ function save_receipt(object $row, array $receipt, MockCourierProvider $provider
         throw new MockUnclear('Incomplete mock receipt.');
     }
     $snapshot = $provider->tracking($row->invoice);
-    [$shipments,$events] = tables();
+    [$shipments] = tables();
     write_query($wpdb->query('START TRANSACTION'));
     try {
-        $state = $wpdb->get_var($wpdb->prepare("SELECT state FROM $shipments WHERE id=%d FOR UPDATE", $row->id));
-        if (in_array($state,['sending','ambiguous'],true)) {
-            $received = gmdate('Y-m-d H:i:s');
-            foreach ($snapshot['events'] as $event) {
-                write_query($wpdb->insert($events, ['shipment_id'=>$row->id,'event_id'=>$event['id'],'source'=>$snapshot['source'],
-                    'raw_status'=>$event['status'],'event_utc'=>$event['utc'],'received_utc'=>$received]));
-            }
+        $locked = $wpdb->get_row($wpdb->prepare("SELECT * FROM $shipments WHERE id=%d FOR UPDATE", $row->id));
+        if (!$locked) throw new \RuntimeException('Shipment unavailable.');
+        if (in_array($locked->state,['sending','ambiguous'],true)) {
+            apply_mock_snapshot($locked, $snapshot, time());
             write_query($wpdb->update($shipments, ['state'=>'mock_booked','outcome_code'=>'receipt_verified',
-                'consignment'=>$receipt['consignment'],'tracking_code'=>$receipt['tracking_code'],
-                'raw_status'=>$snapshot['status'],'observed_utc'=>$received], ['id'=>$row->id]));
+                'consignment'=>$receipt['consignment'],'tracking_code'=>$receipt['tracking_code']], ['id'=>$row->id]));
         }
         write_query($wpdb->query('COMMIT'));
     } catch (\Throwable $error) {

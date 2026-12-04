@@ -27,4 +27,13 @@ if ($before) {
 }
 $rows = array_map(static fn($name)=>$wpdb->get_results("SELECT * FROM $name", ARRAY_A), [$ship,$events,$receipts]);
 if ($before) update_option('sbd_tracking_prior_rows',$rows,false);
-elseif ((int)get_option(C\VERSION_OPTION)!==3 || get_option('sbd_tracking_prior_rows')!==$rows) WP_CLI::error('WC-010 rows changed during the upgrade.');
+else {
+    $prior = get_option('sbd_tracking_prior_rows');
+    foreach ($prior as $table=>$old_rows) {
+        if (count($old_rows)!==count($rows[$table])) WP_CLI::error('WC-010 row count changed.');
+        foreach ($old_rows as $index=>$old) {
+            if (array_intersect_key($rows[$table][$index],$old)!==$old) WP_CLI::error('WC-010 fields changed.');
+        }
+    }
+    if ((int)get_option(C\VERSION_OPTION)!==C\VERSION) WP_CLI::error('Upgrade marker missing.');
+}

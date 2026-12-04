@@ -105,6 +105,11 @@ with contextlib.ExitStack() as stack:
         assert page(restricted, preview)[0] == 403
     single_html = page(staff, preview + "&order=" + str(ids["single"]))[1]
     assert "Fixture lane" in single_html and "নমুনা এলাকা" in single_html and "1,070.25" in single_html
+    refresh = form(single_html, 'sbd_wake_mock_tracking')
+    assert 'Mock tracking health' in single_html
+    assert page(support,post,refresh)[0]==403
+    assert page(staff,post,dict(refresh,_wpnonce='invalid'))[0]==403
+    assert page(staff,post,refresh)[0]==200
     single = form(single_html, confirm)
     assert page(staff, post, dict(single, booking_nonce="invalid"))[0] == 403
     assert page(support, post, single)[0] == 403
