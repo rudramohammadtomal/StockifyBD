@@ -1,7 +1,9 @@
-# Current project status
+# StockifyBD project status
 
-WC-001 through WC-007 are READY_FOR_REVIEW on stacked private GitHub branches. WC-007 is implemented at `929d3a7` on `feat/WC-007-checkout-retries` from WC-006 `e710ee6`. The customer can order products with no defined quantity. Last-unit enforcement applies to counted products and variations with backorders disabled. Native COD checkout starts On hold with cash due on delivery.
+WC-001 through WC-008 are READY_FOR_REVIEW. The final WC-008 implementation, screenshots and test evidence at `9224677` are on the private branch `feat/WC-008-staff-orders`, based on WC-007 `50973e9`. Start WC-009 from the head of that branch in your own clone and record your claim in [the task board](TASKS.md). [Draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6).
 
-The local two-worker HPOS run accepted both independent source-to-order purchases, exactly one final-unit purchase per counted item, and one order on duplicate submission. Repeated cancellation restored counted inventory once and left undefined quantities blank. Dhaka and outside-Dhaka shipping remain configurable at the WC-006 defaults of ৳70 and ৳130. [Test log](TEST_LOG.md), [handover and receipt](handover/20261204-WC-007-cod-stock.md), [draft PR #5](https://github.com/rudramohammadtomal/StockifyBD/pull/5).
+The staff order desk was exercised through WordPress admin on HPOS, including manual phone COD, supplier verification for an uncounted item, confirmation, packing, role denials, private notes and retry behavior. Local reporting access omits customer delivery information. The storefront now uses the owner's orange and navy Stockify branding.
 
-Independent review and representative staging remain open. Next ticket is WC-008 for staff confirmation, manual orders and operations. Production releases require separate authorization. Online payments remain deferred.
+The local demo contains all 9,698 supplied catalog rows, including 294 variations. The final comparison checked source IDs, prices, stock, SKU, parent/variation choices, categories, tags, brands and image order with zero differences. The 6,585 original image links that returned HTTP 404 are listed in the private import folder. Their associated products each still had a usable primary image. Seven simple products arrived without any image URL and 113 variations arrived without a separate image. No production release. See [handover and restart instructions](handover/20261204-WC-008-staff-catalog.md) and [test log](TEST_LOG.md).
+
+Next ticket is WC-009 for the courier contract inventory and mock adapter. Independent review and representative staging remain required. Online payments remain deferred.

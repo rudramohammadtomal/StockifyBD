@@ -43,3 +43,7 @@ Guest COD now supports Bangladesh address fields and 64 bilingual district optio
 ### WC-007
 
 Source-to-order items display “Available to order” and can accept multiple independent orders without a quantity. Counted items and variations follow Woo's stock limit. Repeated COD submissions are guarded per checkout. Accepted COD orders enter On hold, and the receipt tells the customer to pay on delivery.
+
+### WC-008
+
+The new Order desk supports manual phone/Facebook COD orders, district-based delivery, supplier verification, staff confirmation, packing and private notes. Existing WooCommerce order and payment statuses retain their financial meaning. The storefront uses the owner's Stockify logo, navy and orange colors and matching browser icon.

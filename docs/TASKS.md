@@ -11,7 +11,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-005 | 1/P0 | Catalog data, SKU/brand search and filters | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-005-catalog-search |
 | WC-006 | 1/P0 | Bangladesh address, delivery rates and native COD checkout | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-006-bd-checkout |
 | WC-007 | 1/P0 | Checkout stock concurrency, duplicate prevention, order confirmation | WC-006 | READY_FOR_REVIEW | Codex / feat/WC-007-checkout-retries |
-| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | TODO | — |
+| WC-008 | 1/P0 | Admin roles, order view, manual orders, operations | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-008-staff-orders |
 | WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | TODO | — |
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | TODO | — |
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | TODO | — |
@@ -98,3 +98,7 @@ WC-006: TEST-20261204-001 and docs/handover/20261204-WC-006-bd-checkout.md.
 WC-007 claimed by Codex 2026-12-04T10:56:23.8895116Z, base e710ee6. Concurrent COD, stock lifecycle and confirmation.
 
 WC-007 evidence: TEST-20261204-002, implementation 929d3a7, [handover](handover/20261204-WC-007-cod-stock.md) and [private draft PR #5](https://github.com/rudramohammadtomal/StockifyBD/pull/5).
+
+WC-008 claimed by Codex 2026-12-04T11:12:02.5327815Z, base 50973e9. Staff order operations and owner-authorized local catalog import.
+
+WC-008 evidence: TEST-20261204-003 and docs/handover/20261204-WC-008-staff-catalog.md. Verified commit `9224677` and the handover are shared on `origin/feat/WC-008-staff-orders` in [draft PR #6](https://github.com/rudramohammadtomal/StockifyBD/pull/6). WC-009 is available for the next teammate to claim.

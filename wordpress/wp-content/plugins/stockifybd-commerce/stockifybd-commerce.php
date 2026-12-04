@@ -2,7 +2,7 @@
 /**
  * Plugin Name: StockifyBD Commerce
  * Description: Classic WooCommerce cart and checkout defaults for the StockifyBD COD store.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce
  * Text Domain: stockifybd-commerce
@@ -35,3 +35,7 @@ add_filter('woocommerce_available_payment_gateways', static function (array $gat
 require_once __DIR__ . '/catalog.php';
 require_once __DIR__ . '/bd-checkout.php';
 require_once __DIR__ . '/cod-attempt.php';
+
+require_once __DIR__ . '/staff-orders.php';
+require_once __DIR__ . '/staff-screen.php';
+register_activation_hook(__FILE__, 'StockifyBD\Commerce\Staff\install_roles');
