@@ -8,7 +8,7 @@ fs.mkdirSync(dest, { recursive: true });
 const chrome = spawn(path.join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'), [
   '--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-pipe',
   '--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-  '--user-data-dir=' + path.join(root, '.local/wc004-preview')
+  '--user-data-dir=' + (process.argv.includes('--confirmation') && process.env.SBD_LAB_SITE ? path.join(path.dirname(process.env.SBD_LAB_SITE), 'receipt-preview') : path.join(root, '.local/wc004-preview'))
 ], {windowsHide:true, stdio:['ignore','ignore','ignore','pipe','pipe']});
 let seq = 0, buffer = '';
 const pending = new Map();
@@ -38,6 +38,23 @@ async function verify() {
     const reply = await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
     if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
     return reply.result.value;
+  }
+  if (process.argv.includes('--confirmation')) {
+    const fixture = JSON.parse(fs.readFileSync(0,'utf8'));
+    if (new URL(fixture.url).origin !== 'http://127.0.0.1:8896') throw Error('Expected fixture origin');
+    await send('Network.enable');
+    await send('Network.setCookies',{cookies:fixture.cookies});
+    await send('Emulation.setDeviceMetricsOverride',{width:1200,height:960,deviceScaleFactor:1,mobile:false});
+    await send('Page.navigate',{url:fixture.url});
+    for(let i=0;i<160;i++) {
+      if(await value('document.readyState==="complete" && document.body.innerText.includes("Please pay the order total in cash")')) break;
+      await pause(125);
+    }
+    if(!await value('!!document.querySelector(".woocommerce-order-overview") && document.body.innerText.includes("Please pay the order total in cash")')) throw Error('COD confirmation missing');
+    const box=await value('(()=>{const b=document.querySelector(".woocommerce-order-overview").getBoundingClientRect();return {x:0,y:0,width:innerWidth,height:b.bottom+30,scale:1}})()');
+    const image=await send('Page.captureScreenshot',{format:'png',clip:box});
+    fs.writeFileSync(path.join(dest,'wc007-confirmation.png'),Buffer.from(image.data,'base64'));
+    return;
   }
   const base='http://127.0.0.1:8895/';
   for (const [device,width,height] of [['desktop',1440,960],['mobile',390,844]]) {

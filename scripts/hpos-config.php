@@ -1,5 +1,5 @@
 <?php
-if (PHP_SAPI !== 'cli' || !getenv('SBD_LAB_DB_PASSWORD')) exit(1);
+if (!in_array(PHP_SAPI, ['cli','cli-server'], true) || !getenv('SBD_LAB_DB_PASSWORD')) exit(1);
 define('DB_NAME', 'stockifybd_hpos_fixture');
 define('DB_USER', 'fixture');
 define('DB_PASSWORD', getenv('SBD_LAB_DB_PASSWORD'));

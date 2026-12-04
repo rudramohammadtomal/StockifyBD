@@ -1,3 +1,4 @@
+param([switch]$CheckoutRace)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -62,6 +63,13 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
+    if ($CheckoutRace) {
+        Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
+        Run-Wp eval-file "$root/tests/cod-reservation-expiry.php"
+        Copy-Item tests/cod-race-barrier.php "$site/wp-content/mu-plugins/"
+        python tests/cod-race.py
+        if ($LASTEXITCODE) { throw 'Concurrent guest checkout tests failed' }
+    }
 } finally {
     if ($instance -and !$instance.HasExited) {
         $env:MYSQL_PWD=$rootPassword

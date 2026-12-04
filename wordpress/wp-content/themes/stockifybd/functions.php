@@ -27,17 +27,26 @@ function collection_links(string $taxonomy, int $limit = 8): void {
     }
 }
 
+// Uncounted stock is sourced to order. Keep Woo's explicit unavailable/backorder states.
+add_filter('woocommerce_get_availability_text', static function ($text, $product) {
+    if (!$product->managing_stock() && $product->get_stock_status() === 'instock' && $product->is_purchasable()) {
+        return __('Available to order', 'stockifybd');
+    }
+    return $text;
+}, 10, 2);
+
 add_action('woocommerce_after_shop_loop_item_title', static function () {
     global $product;
     if (!$product instanceof \WC_Product || !$product->is_in_stock()) return;
     // Positive availability is shown only when Woo reports the item can be purchased.
     if ($product->is_purchasable() && !$product->is_on_backorder()) {
-        echo '<span class="availability">' . esc_html__('In stock', 'stockifybd') . '</span>';
+        $label = $product->managing_stock() ? __('In stock', 'stockifybd') : __('Available to order', 'stockifybd');
+        echo '<span class="availability">' . esc_html($label) . '</span>';
     }
 }, 12);
 add_action('woocommerce_single_product_summary', static function () {
     global $product;
-    if ($product instanceof \WC_Product && $product->is_type('simple') && $product->is_in_stock() && !$product->is_on_backorder() && wc_get_stock_html($product) === '') {
+    if ($product instanceof \WC_Product && $product->is_type('simple') && $product->is_purchasable() && $product->managing_stock() && $product->is_in_stock() && !$product->is_on_backorder() && wc_get_stock_html($product) === '') {
         echo '<p class="availability">' . esc_html__('In stock', 'stockifybd') . '</p>';
     }
 }, 11);
