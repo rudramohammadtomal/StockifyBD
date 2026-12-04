@@ -33,3 +33,5 @@ WC-003 / Codex / 2026-12-02 UTC. Created confirmed private origin, tracked all t
 WC-004 / Codex / 2026-12-02. Built a distinct editable home and shop archive, responsive navigation, category/brand browsing and product detail presentation. Seeded only synthetic demo catalog terms and the homepage, with existing media. Recorded desktop and mobile evidence. Scoped branch based on d53a0c4; next WC-005.
 
 WC-005 / Codex / 2026-12-02 UTC. Claimed on 188dca3, built product search and filters in the commerce plugin, linked the theme, seeded only synthetic records, verified English/Bangla results and generated four full-page previews. Review on the WC-004 base. No paid or schema impact.
+
+2026-12-04 / WC-006 / Codex: configured local native shipping zones, added bilingual checkout fields and phone normalization, verified real guest order submissions using only synthetic data, and captured desktop/mobile checkout views. No gateway integration, schema migration, or subscription. See TEST-20261204-001.

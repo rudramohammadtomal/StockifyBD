@@ -35,3 +35,7 @@ The homepage now has editable WordPress content and featured media. Shoppers can
 ### WC-005
 
 Shoppers can search by SKU, model, brand or localized alias and narrow results by category, brand, availability and BDT price. Single hits stay on the results page. New model and alias fields are editable in WooCommerce.
+
+### WC-006
+
+Guest COD now supports Bangladesh address fields and 64 bilingual district options. Local delivery starts at ৳70 for Dhaka district and ৳130 for the remaining districts. Both native WooCommerce shipping rates are editable.
