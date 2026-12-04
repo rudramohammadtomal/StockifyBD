@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -65,6 +65,14 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
+    if ($Courier) {
+        Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
+        Run-Wp plugin activate stockifybd-courier
+        & $php tests/courier-mode.php
+        if ($LASTEXITCODE) { throw 'Courier environment checks failed' }
+        python tests/courier-mock.py
+        if ($LASTEXITCODE) { throw 'Mock courier checks failed' }
+    }
     if ($Staff) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"

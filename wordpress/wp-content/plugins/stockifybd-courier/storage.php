@@ -14,7 +14,7 @@ function tables(): array {
 function install_schema(): void {
     global $wpdb;
     require_mock_mode();
-    if ((int)get_option(VERSION_OPTION, 0) > VERSION || defined('FQDBDIR')) {
+    if (!in_array((string)get_option(VERSION_OPTION, 0), ['0', (string)VERSION], true) || defined('FQDBDIR')) {
         throw new \RuntimeException('Cannot install this schema on this version or database.');
     }
     [$shipments, $events] = tables();
@@ -60,12 +60,16 @@ function install_schema(): void {
             }
         }
     }
+    // dbDelta can return after partial DDL. Publish the version only once all v1 fields are usable.
+    write_query($wpdb->query("SELECT id,order_id,parcel_seq,invoice,profile,state,cod_amount,currency,consignment,tracking_code,raw_status,created_utc,observed_utc FROM $shipments LIMIT 0"));
+    write_query($wpdb->query("SELECT shipment_id,event_id,source,raw_status,event_utc,received_utc FROM $events LIMIT 0"));
     update_option(VERSION_OPTION, VERSION, false);
+    require_schema();
 }
 
 function require_schema(): void {
     require_mock_mode();
-    if ((int)get_option(VERSION_OPTION) !== VERSION) {
+    if ((string)get_option(VERSION_OPTION) !== (string)VERSION) {
         throw new \RuntimeException('Install the supported mock courier schema first.');
     }
 }

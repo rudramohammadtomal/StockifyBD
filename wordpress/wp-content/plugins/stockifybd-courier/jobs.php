@@ -6,12 +6,21 @@ defined('ABSPATH') || exit;
 const JOB = 'stockifybd_process_mock_shipment';
 const GROUP = 'stockifybd-courier-mock';
 
+function cod_snapshot(string $total): string {
+    if (!preg_match('/\A(\d{1,18})(?:\.(\d{1,8}))?\z/', $total, $parts)) {
+        throw new \RuntimeException('Unsupported BDT total.');
+    }
+    $integer = ltrim($parts[1], '0');
+    return ($integer === '' ? '0' : $integer) . '.' . str_pad($parts[2] ?? '', 8, '0');
+}
+
 function eligible_fixture(int $order_id): \WC_Order {
+    if (!function_exists('wc_get_order')) throw new \RuntimeException('WooCommerce is unavailable.');
     $order = wc_get_order($order_id);
     if (!$order instanceof \WC_Order || $order->get_type() !== 'shop_order' ||
         $order->get_meta('_sbd_courier_fixture') !== 'yes' || $order->get_meta('_sbd_ops_stage') !== 'packed' ||
         !$order->has_status('on-hold') || $order->get_payment_method() !== 'cod' || $order->get_currency() !== 'BDT' ||
-        $order->get_date_paid() || !preg_match('/^\d{1,18}(?:\.\d{1,8})?$/D', (string)$order->get_total())) {
+        $order->get_date_paid()) {
         throw new \RuntimeException('A packed, unpaid synthetic BDT COD order is required.');
     }
     return $order;
@@ -22,6 +31,7 @@ function queue_mock(int $order_id, string $profile): int {
     require_schema();
     new MockCourierProvider($profile);
     $order = eligible_fixture($order_id);
+    $amount = cod_snapshot((string)$order->get_total());
     if (!did_action('action_scheduler_init') || !function_exists('as_enqueue_async_action')) {
         throw new \RuntimeException('WooCommerce Action Scheduler is unavailable.');
     }
@@ -30,9 +40,9 @@ function queue_mock(int $order_id, string $profile): int {
     write_query($wpdb->query($wpdb->prepare("INSERT INTO $table
         (order_id,parcel_seq,invoice,profile,state,cod_amount,currency,created_utc)
         VALUES (%d,1,%s,%s,'queued',%s,'BDT',%s) ON DUPLICATE KEY UPDATE id=id",
-        $order_id, $invoice, $profile, $order->get_total(), gmdate('Y-m-d H:i:s'))));
+        $order_id, $invoice, $profile, $amount, gmdate('Y-m-d H:i:s'))));
     $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE order_id=%d AND parcel_seq=1 AND invoice=%s", $order_id, $invoice));
-    if (!$row || $row->profile !== $profile || wc_format_decimal($order->get_total(),8) !== $row->cod_amount) {
+    if (!$row || $row->profile !== $profile || $amount !== $row->cod_amount) {
         throw new \RuntimeException('Existing mock intent conflicts with this request.');
     }
     $args = [(int)$row->id];
@@ -55,7 +65,7 @@ function process_mock(int $id): void {
         if (!$row) throw new \RuntimeException('Unknown mock shipment.');
         if ($row->state === 'queued') {
             $order = eligible_fixture((int)$row->order_id);
-            if (wc_format_decimal($order->get_total(), 8) !== $row->cod_amount) {
+            if (cod_snapshot((string)$order->get_total()) !== $row->cod_amount) {
                 throw new \RuntimeException('Order total changed since the mock was queued.');
             }
             $provider = new MockCourierProvider($row->profile);
