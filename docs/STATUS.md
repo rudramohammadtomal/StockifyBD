@@ -2,6 +2,8 @@
 
 WC-001 through WC-011 and WC-029 are merged on `main` at `5b8cfe0`. The exact integrated source passed the local store, COD, staff, courier and private tracking checks. GitHub shows the six rollback pull requests closed and zero pull requests open. Start WC-012 from `main`. Live courier bookings remain disabled, online gateways are deferred and production acceptance is pending. See the [integration audit and verification commands](handover/20261204-existing-branch-integration.md) and TEST-20261204-008.
 
+WC-012 is READY_FOR_REVIEW on `feat/WC-012-mock-tracking-sync` from the integrated main. Mock history, status-only updates, worker limits and private/staff access passed. See [WC-012 handover](handover/20261204-WC-012-mock-tracking-sync.md). WC-013 needs the verified merchant contract.
+
 ## Earlier ticket checkpoints
 
 WC-001 through WC-008 and the WC-029 storefront follow-up are on the local review branch `feat/WC-029-mobile-shop`. The owner assigned review to Codex. The recorded pre-merge status is READY_FOR_REVIEW. See [review evidence and run instructions](handover/20261204-WC-029-mobile-storefront.md) and [the test log](TEST_LOG.md).

@@ -61,3 +61,5 @@ WC-011 verification checkpoint. The archived WC-010 upgrade and two-worker guest
 WC-011 final review. The standalone tracking and staff regressions exited 0. Saved browser captures at f381b1a, recorded evidence and advanced the queue to WC-012. See TEST-20261204-007.
 
 4 December 2026 · Existing branch integration. Codex audited PRs #1–#12 against their original Git parents, checked the 12 remote feature tips, tested the combined tree and merged the original histories into main at 5b8cfe0. Closed the six pending rollback PRs on the owner's instruction after verifying the remote merge. No new branch, feature, deployment or live courier booking. Future tickets start from main. Full mapping and test evidence are in the integration handover.
+
+WC-012 / Codex. Implemented and self-reviewed c0d20d1 from main c094b75. Separate carrier scans and store observations, retained previous facts on failures, added bounded mock account polling and staff diagnostics. See TEST-20261204-009 and the WC-012 handover.

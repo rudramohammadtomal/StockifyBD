@@ -19,3 +19,5 @@ Existing history watermarks come from saved carrier events. Existing verified st
 ## Reproduce
 
 Run `./scripts/test-hpos.ps1 -Polling` for the archived v3 migration, Action Scheduler path, duplicate and out-of-order reads, concurrency, terminal protection and failure budgets. Run `./scripts/test-hpos.ps1 -Courier`, `./scripts/test-hpos.ps1 -Tracking` and `./scripts/test-hpos.ps1 -Bookings` for regressions. Run the latter two separately because they share loopback ports. WC-013 requires a verified merchant contract and separate permission for external access.
+
+Implementation c0d20d1 passed self-review and the polling, private HTTP and staff regression suites. The courier regression also passed. See TEST-20261204-009. The [private branch](https://github.com/rudramohammadtomal/StockifyBD/tree/feat/WC-012-mock-tracking-sync) is ready for review.

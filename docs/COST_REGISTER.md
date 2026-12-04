@@ -55,3 +55,5 @@ WC-009 uses the existing WooCommerce Action Scheduler, WordPress CLI, MariaDB an
 WC-010 uses the project plugins, WooCommerce Action Scheduler and local fixture tools. Added software, subscription and parcel charges are zero. The carrier ledger is a mock database table.
 
 WC-011 uses project-owned PHP, CSS and JavaScript, WooCommerce core and the existing MariaDB instance. Added software, subscription and mock shipment cost are zero. Guest access uses one expiring credential row per participating order. Viewing a parcel creates no attachments or per-view files.
+
+WC-012 uses the bundled Action Scheduler, existing MariaDB and project-owned PHP. No added service, subscription or parcel fee. Each parcel retains up to 500 event rows and displays up to 50. Poll batches are bounded and create no filesystem artifacts per event.

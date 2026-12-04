@@ -67,3 +67,7 @@ Customers can track a saved mock shipment on StockifyBD in English or Bangla. Gu
 ### Existing branch integration
 
 Integrated WC-001 through WC-011 and WC-029 on main after local testing. New development resumes from main. See the [integration audit](handover/20261204-existing-branch-integration.md).
+
+### WC-012
+
+Private order tracking now ingests repeated full-history mock responses and records changed status-only observations. Customers see the last verified result during a failed check. Staff can inspect the mock worker and request a bounded refresh.

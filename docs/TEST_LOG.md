@@ -136,3 +136,9 @@ Verified 12 remote feature tips, including all six new GitHub merge commits on W
 - GitHub confirmed main contained all 12 feature heads, the revert PRs were closed without merging and no PRs remained open. These tests exercised local stores and mock transports. Hosting configuration, merchant API access and production deployment remain separate.
 
 The [integration handover](handover/20261204-existing-branch-integration.md) includes commands and the PR mapping.
+
+## TEST-20261204-009 / WC-012
+
+The pre-change ./scripts/test-hpos.ps1 -Tracking baseline exited 0. The WC-012 source passed ./scripts/test-hpos.ps1 -Courier, -Polling, -Tracking and -Bookings in separate disposable MariaDB/HPOS fixtures. PHP 8.3.37, WordPress 7.1.5, WooCommerce 11.3.1, MariaDB 11.4.9. The final polling, private HTTP and staff runs each exited 0. PHP syntax passed throughout the change. The new polling fixture installed real v3 code before migration and verified existing access digests, carrier receipts, history watermarks, observations and repeated schema installs.
+
+A real Action Scheduler job applied duplicate and unordered mixed-ID history, and a current status with receipt time. The busy account lock test used a second process. Two independent poll invocations then produced one eligible read per parcel with no duplicate rows. Other cases covered account Retry-After, failure backoff, preserved stale content, unknown review, a late scan, conflicting IDs and atomic rollback, wrong invoice, oversized snapshot, active/held limits, the five-parcel batch, terminal conflict and closure. HTTP checks observed zero jobs from an unauthorized view and a single wake from two authorized views. Staff form checks covered role and nonce denial and a permitted refresh. Booking regression retained 11 expected invoices. No provider traffic or changes to Woo payment or inventory were involved.
