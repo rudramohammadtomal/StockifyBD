@@ -65,3 +65,5 @@ WC-030 uses project-owned theme styles, the system font and WooCommerce's bundle
 WC-014 uses the existing WooCommerce HPOS store, MariaDB and project-owned courier plugin. Two local InnoDB tables hold revisions and payout line identities. One booking row also stores its item manifest. No service fee, subscription, new runtime dependency or file per financial transaction.
 
 WC-031 uses the existing WordPress HTML sanitization and parser. No new paid service, frontend library, media file or catalog migration.
+
+WC-016 adds project-owned PHP and a post template to the existing WordPress/WooCommerce installation. No additional package, service, paid account, AI API, tracking pixel or per-product file is required. Native metadata, small database options and existing Media Library images supply the feature.

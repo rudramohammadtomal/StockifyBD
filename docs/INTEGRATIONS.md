@@ -73,3 +73,5 @@ WC-011 tracking reads the WC-009/010 mock ledger on the merchant origin. Refresh
 WC-012 mock reads support bounded full-history batches and status-only changes. Merchant contracts, webhook authentication, rate guarantees and account credentials are still unverified. See the [WC-012 handover](handover/20261204-WC-012-mock-tracking-sync.md) for explicit samples and operator commands.
 
 WC-014 uses explicit local mock tracking samples for refusal, return and partial delivery. Collection statements and payout lines are entered by finance staff. The fixture fees are examples. No live payout API or tariff has been verified. Batch/line references identify one signed allocation to a consignment. Multiple real instalments, shared fees and merchant accounting rules need the verified provider contract before automation.
+
+WC-016 renders search and sharing information locally with WordPress and WooCommerce. Manufacturer links are optional outbound navigation for readers. Audits do not contact a manufacturer, Google, an AI provider or the courier. Google validation and Search Console submission require a separate decision for an approved public site.
