@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
 
 // These identifiers belong to the local mock contract. A merchant adapter needs its own mapping.
 const MOCK_TERMINAL = ['delivered','partial_delivered','cancelled','returned'];
-const MOCK_ACTIVE = ['pending','in_review','hold','in_transit','delivered_approval_pending','partial_delivered_approval_pending','cancelled_approval_pending'];
+const MOCK_ACTIVE = ['refused','pending','in_review','hold','in_transit','delivered_approval_pending','partial_delivered_approval_pending','cancelled_approval_pending'];
 const MOCK_HUBS = ['dhaka','chattogram'];
 const MAX_SNAPSHOT_EVENTS = 100;
 const MAX_PARCEL_EVENTS = 500;

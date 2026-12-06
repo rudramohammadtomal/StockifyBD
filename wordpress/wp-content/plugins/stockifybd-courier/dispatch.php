@@ -66,6 +66,7 @@ function process_mock(int $id): void {
     try {
         $order = eligible_fixture((int)$row->order_id);
         if (cod_snapshot((string)$order->get_total()) !== $row->cod_amount) throw new \RuntimeException('Order total changed since the mock was queued.');
+        if ($row->booked_items !== null && $row->booked_items !== wp_json_encode(booked_lines($order))) throw new \RuntimeException('Order lines changed after booking approval.');
         if ($row->payload_hash !== '' && !hash_equals($row->payload_hash,payload_hash($order))) throw new \RuntimeException('Delivery details changed.');
     } catch (\RuntimeException $error) {
         write_query($wpdb->query($wpdb->prepare("UPDATE $table SET state='skipped',outcome_code='eligibility_changed' WHERE id=%d AND state='queued'", $id)));

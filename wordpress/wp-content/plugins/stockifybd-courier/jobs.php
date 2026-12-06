@@ -23,7 +23,18 @@ function eligible_fixture(int $order_id): \WC_Order {
         $order->get_date_paid()) {
         throw new \RuntimeException('A packed, unpaid synthetic BDT COD order is required.');
     }
+    if (!function_exists('StockifyBD\\Commerce\\Staff\\needs_supply_check')) throw new \RuntimeException('Enable the matching StockifyBD commerce plugin before dispatch.');
+    if (\StockifyBD\Commerce\Staff\needs_supply_check($order)) throw new \RuntimeException('Verify supplier availability for the current order lines before dispatch.');
     return $order;
+}
+
+function booked_lines(\WC_Order $order): array {
+    $lines=[];
+    foreach ($order->get_items() as $id=>$item) {
+        $lines[$id]=['product'=>$item->get_product_id(),'variation'=>$item->get_variation_id(),'ordered'=>(int)$item->get_quantity()];
+    }
+    ksort($lines,SORT_NUMERIC);
+    return $lines;
 }
 
 function destination(\WC_Order $order): array {
@@ -62,9 +73,9 @@ function queue_mock(int $order_id, string $profile, string $approved_hash = '', 
     [$table] = tables();
     $invoice = sprintf('MOCK-%d-%d-1', get_current_blog_id(), $order_id);
     write_query($wpdb->query($wpdb->prepare("INSERT INTO $table
-        (order_id,parcel_seq,invoice,profile,state,cod_amount,currency,created_utc,payload_hash,actor_id,scenario)
-        VALUES (%d,1,%s,%s,'queued',%s,'BDT',%s,%s,%d,%s) ON DUPLICATE KEY UPDATE id=id",
-        $order_id, $invoice, $profile, $amount, gmdate('Y-m-d H:i:s'), $approved_hash, $actor, $scenario)));
+        (order_id,parcel_seq,invoice,profile,state,cod_amount,currency,created_utc,payload_hash,actor_id,scenario,booked_items)
+        VALUES (%d,1,%s,%s,'queued',%s,'BDT',%s,%s,%d,%s,%s) ON DUPLICATE KEY UPDATE id=id",
+        $order_id, $invoice, $profile, $amount, gmdate('Y-m-d H:i:s'), $approved_hash, $actor, $scenario, wp_json_encode(booked_lines($order)))));
     // The intent is already durable. Serialize scheduler lookup and insertion even on Woo's hybrid store.
     write_query($wpdb->query('START TRANSACTION'));
     try {

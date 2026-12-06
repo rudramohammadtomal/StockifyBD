@@ -101,6 +101,7 @@ function detail_screen(int $id): void {
     }
     if ($order->has_status('on-hold') && !$order->get_date_paid()) {
         $action=['received'=>'confirm','confirmed'=>'pack'][$step] ?? '';
+        if ($needs_source && needs_supply_check($order)) $action = 'confirm';
         if ($action && current_user_can('sbd_orders_'.$action)) {
             form_start($action,$id);
             if ($action==='confirm' && $needs_source) echo '<label><input required type="checkbox" name="sourced"> Supplier availability verified for all source-to-order items</label>';

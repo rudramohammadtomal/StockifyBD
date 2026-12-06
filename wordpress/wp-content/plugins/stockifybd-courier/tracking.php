@@ -57,6 +57,7 @@ function delivery_status(string $value): string {
         'partial_delivered'=>label('Partially delivered','আংশিক ডেলিভারি'),
         'cancelled'=>label('Cancelled','বাতিল'),
         'hold'=>label('On hold','স্থগিত'),
+        'refused'=>label('Delivery refused','গ্রাহক পার্সেল গ্রহণ করেননি'),
         'returned'=>label('Returned','ফেরত এসেছে'),
         default=>label('Courier status needs review','কুরিয়ারের অবস্থা যাচাই করা হচ্ছে'),
     };

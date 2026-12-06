@@ -3,14 +3,14 @@ namespace StockifyBD\Commerce\Staff;
 
 defined('ABSPATH') || exit;
 
-const CAPS = ['view','details','manual','confirm','pack','notes','book'];
+const CAPS = ['view','details','manual','confirm','pack','notes','book','reconcile'];
 function install_roles(): void {
     $roles = [
         'sbd_fulfillment' => ['Fulfillment agent',['view','details','confirm','pack','notes','book']],
         'sbd_support' => ['Customer support',['view','details','manual','notes']],
         'sbd_inventory' => ['Inventory staff',[]],
         'sbd_content' => ['Marketing and content',[]],
-        'sbd_finance' => ['Finance and reconciliation',['view']],
+        'sbd_finance' => ['Finance and reconciliation',['view','reconcile']],
         'sbd_reporting' => ['Read-only reporting',['view']],
     ];
     foreach ($roles as $slug => [$name,$grants]) {
@@ -24,10 +24,10 @@ function install_roles(): void {
         $role = get_role($slug);
         if ($role) foreach (CAPS as $cap) $role->add_cap('sbd_orders_' . $cap);
     }
-    update_option('sbd_staff_version',2,false);
+    update_option('sbd_staff_version',3,false);
 }
 add_action('admin_init', static function () {
-    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 2) install_roles();
+    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 3) install_roles();
 });
 add_filter('woocommerce_prevent_admin_access', static function ($prevent) {
     return $prevent && !current_user_can('sbd_orders_view') && !current_user_can('edit_products');
@@ -49,6 +49,21 @@ add_action('woocommerce_checkout_create_order_line_item', static function ($item
     $p = $values['data'];
     $item->add_meta_data('_sbd_source_to_order', !$p->managing_stock() && $p->get_stock_status()==='instock' ? 'yes' : 'no',true);
 },10,3);
+
+function source_signature(\WC_Order $order): string {
+    $lines = [];
+    foreach ($order->get_items() as $id=>$item) {
+        if (sourced($item)) $lines[$id] = [$item->get_product_id(),$item->get_variation_id(),(string)$item->get_quantity()];
+    }
+    if (!$lines) return '';
+    ksort($lines,SORT_NUMERIC);
+    return hash('sha256',wp_json_encode($lines));
+}
+
+function needs_supply_check(\WC_Order $order): bool {
+    $signature = source_signature($order);
+    return $signature !== '' && $signature !== $order->get_meta('_sbd_verified_supply');
+}
 
 function load_order(int $id): \WC_Order {
     $order = wc_get_order($id);
@@ -77,10 +92,17 @@ function transition(int $id, string $action, bool $source_checked, string $note 
         throw new \DomainException('This unpaid on-hold order is required for the selected step.');
     }
     [$from,$to] = $steps[$action];
-    if (stage($order) === $to) return;
-    if (stage($order) !== $from) throw new \DomainException('Complete the preceding step first.');
+    $reconfirm = $action==='confirm' && needs_supply_check($order) && in_array(stage($order),['confirmed','packed'],true);
+    if ($action==='pack' && needs_supply_check($order)) throw new \DomainException('Confirm supplier availability for the current items before packing.');
+    if (stage($order) === $to && !$reconfirm) return;
+    if (stage($order) !== $from && !$reconfirm) throw new \DomainException('Complete the preceding step first.');
     if ($action==='confirm' && !$source_checked && array_filter($order->get_items(),__NAMESPACE__ . '\\sourced')) {
         throw new \DomainException('Verify supplier availability before confirming this order.');
+    }
+    if ($action==='confirm') $order->update_meta_data('_sbd_verified_supply',source_signature($order));
+    if ($reconfirm) {
+        $order->delete_meta_data('_sbd_packed_actor');
+        $order->delete_meta_data('_sbd_packed_utc');
     }
     $order->update_meta_data('_sbd_ops_stage',$to);
     $order->update_meta_data('_sbd_' . $to . '_actor',get_current_user_id());

@@ -17,7 +17,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | READY_FOR_REVIEW | Codex / feat/WC-012-mock-tracking-sync |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
-| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | TODO | — |
+| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | IN_PROGRESS | Codex / feat/WC-015-store-pages |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
 | WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | TODO | — |
 | WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |
@@ -127,3 +127,5 @@ WC-012 claimed by Codex at 2026-12-04T15:33:30.7650572Z from main c094b75 on fea
 WC-015 claimed by Codex at 2026-12-04T15:48:05.9270943Z on feat/WC-015-store-pages from WC-012 c541018. Owner-requested policy pages, true 404, orange and white styling and measured first-visit improvements.
 
 WC-030 claimed by Codex at 2026-12-06T10:10:41+00:00 from e128f76 on the existing storefront review branch. Keep the tested base and avoid adding another branch before integration.
+
+WC-014 claimed by Codex at 2026-12-06T10:44:10+00:00 on the existing WC-015 branch, base c03671c. Owner selected COD reconciliation, delivered and refused mock orders, the full launch catalog and staff verification of sourced items before dispatch.

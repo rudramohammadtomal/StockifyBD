@@ -3,7 +3,7 @@ namespace StockifyBD\Courier;
 
 defined('ABSPATH') || exit;
 
-const VERSION = 4;
+const VERSION = 5;
 const VERSION_OPTION = 'stockifybd_courier_schema';
 
 function tables(): array {
@@ -15,7 +15,7 @@ function install_schema(): void {
     global $wpdb;
     require_mock_mode();
     $previous = (string)get_option(VERSION_OPTION, 0);
-    if (!in_array($previous, ['0', '1', '2', '3', (string)VERSION], true) || defined('FQDBDIR')) {
+    if (!in_array($previous, ['0', '1', '2', '3', '4', (string)VERSION], true) || defined('FQDBDIR')) {
         throw new \RuntimeException('Cannot install this schema on this version or database.');
     }
     [$shipments, $events] = tables();
@@ -35,6 +35,7 @@ function install_schema(): void {
         tracking_code varchar(96) DEFAULT NULL,
         raw_status varchar(40) DEFAULT NULL,
         actor_id bigint unsigned NOT NULL DEFAULT 0,
+        booked_items longtext DEFAULT NULL,
         payload_hash char(64) NOT NULL DEFAULT '',
         scenario varchar(16) NOT NULL DEFAULT 'accepted',
         attempted_utc datetime DEFAULT NULL,
@@ -105,7 +106,9 @@ function install_schema(): void {
     write_query($wpdb->query("SELECT invoice,evidence,consignment,tracking_code,calls FROM $receipts LIMIT 0"));
     write_query($wpdb->query("SELECT status_utc,terminal_since,poll_due,poll_failures,poll_attempts,poll_errors,poll_problem,poll_sample FROM $shipments FORCE INDEX (due_shipments) LIMIT 0"));
     write_query($wpdb->query("SELECT hub,next_hub FROM $events LIMIT 0"));
-    if ($previous !== (string)VERSION) {
+    write_query($wpdb->query("SELECT booked_items FROM $shipments LIMIT 0"));
+    Finance\install($collation);
+    if ((int)$previous < 4) {
         write_query($wpdb->query("INSERT INTO $events (shipment_id,event_id,source,raw_status,event_utc,received_utc)
             SELECT id,'obs:0000000000000000','observation',raw_status,observed_utc,observed_utc FROM $shipments
             WHERE state='mock_booked' AND profile='status' AND observed_utc IS NOT NULL AND raw_status IS NOT NULL
