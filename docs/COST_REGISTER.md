@@ -71,3 +71,5 @@ WC-016 adds project-owned PHP and a post template to the existing WordPress/WooC
 WC-017 uses WordPress/WooCommerce hooks, WP-CLI and the catalog importer’s existing Pillow dependency. No optimizer service, storage subscription, worker schedule or per-request disk cache. Hosting quota, filesystem headroom and any cost of future capacity remain unverified.
 
 WC-018 uses WooCommerce, WordPress and the local PHP image extension. No new subscription, third-party storage, queue or mandatory plugin. Evidence increases database and backup size, with one bounded photo per case.
+
+WC-019 uses PHP, WordPress, WooCommerce and two indexed InnoDB tables. No paid library, analytics provider, remote request or subscription. Hosting storage, backups and periodic expiry cleanup use the existing host.

@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -88,6 +88,15 @@ try {
             python tests/staff-bookings.py
             if ($LASTEXITCODE) { throw 'WC-010 staff booking checks failed' }
         }
+    }
+    if ($Marketing) {
+        Copy-Item wordpress/wp-content/plugins/stockifybd-marketing "$site/wp-content/plugins/" -Recurse
+        Copy-Item tests/marketing-settings.php "$site/wp-content/mu-plugins/"
+        Run-Wp plugin activate stockifybd-marketing
+        Run-Wp stockifybd marketing install
+        Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
+        python tests/marketing-consent.py
+        if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
     }
     if ($Claims) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')

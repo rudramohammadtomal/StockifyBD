@@ -212,3 +212,7 @@ The local HPOS media suite and catalog comparison exited 0. The first importer r
 ## TEST-20261207-002 · WC-018
 
 The combined offline claims and finance run and the final standalone claims run both exited 0. Delivered payout BDT 1,000.50 and refused debit BDT 130.00 appeared in the finance view. Defect replacement, unopened return, stale/duplicate handling, photo permissions, erasure and unchanged sourced stock passed. [WC-018 handover](handover/WC-018-returns-and-finance.md) contains commands, versions and evidence limits.
+
+## TEST-20261207-003 · WC-019
+
+Plain HPOS baseline and three offline marketing runs exited 0. The final run also verified the 44-pixel minimum button height at both widths. The mock used unpaid guest COD orders. Coverage included withdrawal during an active lease, disabled mode, campaign attribution, stable deduplication, privacy export and erasure, restore checksums and two viewport captures. No live destination was configured. [WC-019 handover](handover/WC-019-consent-and-attribution.md).

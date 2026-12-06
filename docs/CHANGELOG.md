@@ -101,3 +101,5 @@ WC-032 adds a six-result search dropdown, cart quantity and device preference, s
 WC-017 limits product photo derivatives to three Woo sizes, prevents storefront thumbnail generation, adds a read-only file budget report and hardens duplicate image imports under concurrency.
 
 WC-018 adds private item-level return, warranty and complaint requests under Woo order details, a support inspection workflow and a read-only operational finance screen. Commerce plugin 0.10.0.
+
+WC-019 adds optional campaign measurement on the cookie policy, first/last approved campaign labels and a mock event queue with consent withdrawal and expiry. The default storefront keeps measurement off.

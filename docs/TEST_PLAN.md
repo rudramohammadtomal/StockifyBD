@@ -34,3 +34,5 @@ All P0 requirements and relevant critical tests pass on representative staging. 
 Run `./scripts/test-hpos.ps1 -Finance` for delivered/refused/partial mock COD reconciliation, evidence-matching, concurrent replay, stale and unauthorized changes, supply checks and return inspection. The lab uses two local HTTP workers and disposable MariaDB and should run separately from the staff HTTP fixtures.
 
 Run `./scripts/test-hpos.ps1 -Claims -Finance` for case ownership, photo and note privacy, inspection and policy windows, refund references, erasure, sourced stock and signed COD totals. Use `-Claims` on its own to verify the case and finance views without the optional courier plugin.
+
+Run `./scripts/test-hpos.ps1 -Marketing` to verify opt-in and denial, private page exclusion, first/last touch, native guest COD, deduplication, concurrent claims, backoff, lease expiry, erasure, a two-table restore and desktop/mobile consent screens. Requires the local pinned MariaDB/WordPress lab and the Chrome executable used by the storefront tests.

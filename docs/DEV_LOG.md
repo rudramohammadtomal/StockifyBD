@@ -103,3 +103,7 @@ Used the current WC-032 branch from 4f600bf to preserve pending integration. Mea
 ## WC-018 · Private service cases and order finance
 
 Built item claims and staff review inside the existing commerce plugin. Used Woo order and refund APIs, synchronized claim writes and erasure, and reused the WC-014 ledger for finance. Tested ownership, staff access and the confirmed return policy in disposable stores. See [WC-018 handover](handover/WC-018-returns-and-finance.md).
+
+## WC-019 · Optional campaign measurement
+
+Continued from db8bb25 on the existing local storefront branch. Added a separate marketing plugin and reused the cookie policy page and the classic COD checkout. The mock has an explicit enable switch, a registered campaign allowlist, bounded retention and a revocable event queue. Tested customer choices, restore and worker recovery with synthetic orders. [WC-019 handover](handover/WC-019-consent-and-attribution.md).

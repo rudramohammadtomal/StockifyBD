@@ -33,8 +33,8 @@ def request(opener, url, data=None, pair=None):
     return opener.open(urllib.request.Request(url, body, headers), timeout=45).read().decode()
 
 
-def prepare(cart, checkout, rate):
-    op, jar = client()
+def prepare(cart, checkout, rate, shopper=None):
+    op, jar = shopper if shopper is not None else client()
     request(op, BASE+'/?'+urllib.parse.urlencode(cart))
     page = request(op, checkout)
     if 'name="stockifybd_cod_attempt"' not in page:

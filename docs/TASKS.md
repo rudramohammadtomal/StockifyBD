@@ -22,7 +22,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | READY_FOR_REVIEW | Codex / feat/WC-016-search-discovery · TEST-20261206-005 |
 | WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
-| WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | TODO | — |
+| WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | TODO | — |
 | WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | TODO | — |
 | WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | TODO | — |
@@ -143,3 +143,7 @@ WC-017 claimed by Codex at 2026-12-06T18:33:20.833942+00:00 from 4f600bf on the 
 WC-018 claimed by Codex at 2026-12-06T18:40:28.157928+00:00 from 0152fd4 on the existing storefront branch. Scope: private item-level claims, staff inspection and outcomes, role-separated operational finance views, and offline HPOS verification.
 
 WC-018 verified locally from base 0152fd4. See [WC-018 handover](handover/WC-018-returns-and-finance.md) and TEST-20261207-002. Local integration review pending.
+
+WC-019 claimed 2026-12-06T18:53:42.991949+00:00 on the existing storefront branch from db8bb25. Scope covers local opt-in and revocation, first/last campaign attribution, a durable mock event queue, HPOS tests and handover.
+
+WC-019 local verification recorded in TEST-20261207-003 and the [WC-019 handover](handover/WC-019-consent-and-attribution.md). The mock is off by default. WC-020 remains open.

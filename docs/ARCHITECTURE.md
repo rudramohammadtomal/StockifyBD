@@ -34,7 +34,7 @@ Status: initial direction only. Complete during WC-001 through WC-003. Master gu
 | Shipment booking | TBD | Courier adapter + durable intent | TBD |
 | Tracking access/timeline | TBD | Plugin-owned sanitized cache | TBD |
 | Payout reconciliation | Courier plugin, mock finance reviews | Staff statement matched to booked consignment and unique payout batch/line | HPOS-safe, integer BDT paisa, append-only corrections |
-| Marketing event outbox | TBD | Consent + Woo milestone | TBD |
+| Marketing event outbox | StockifyBD Marketing 0.1.0 | Optional browser grant + successful classic COD checkout | Unique order/event occurrence, expiring worker lease, FK erasure and synthetic restore. See [WC-019 handover](handover/WC-019-consent-and-attribution.md). |
 | SEO metadata | TBD | One selected provider | TBD |
 | Media/inode audit | StockifyBD Commerce WP-CLI | Core metadata and offline file counts | [WC-017 baseline and commands](handover/20261207-WC-017-media-budget.md) |
 
