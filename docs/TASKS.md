@@ -33,6 +33,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
+| WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | IN_PROGRESS | Codex / feat/WC-015-store-pages |
 
 ## Acceptance details
 
@@ -124,3 +125,5 @@ Integration checkpoint, 4 December 2026. WC-001 through WC-011 and WC-029 are DO
 
 WC-012 claimed by Codex at 2026-12-04T15:33:30.7650572Z from main c094b75 on feat/WC-012-mock-tracking-sync. Mock ingestion, bounded polling, status observations and replay checks.
 WC-015 claimed by Codex at 2026-12-04T15:48:05.9270943Z on feat/WC-015-store-pages from WC-012 c541018. Owner-requested policy pages, true 404, orange and white styling and measured first-visit improvements.
+
+WC-030 claimed by Codex at 2026-12-06T10:10:41+00:00 from e128f76 on the existing storefront review branch. Keep the tested base and avoid adding another branch before integration.

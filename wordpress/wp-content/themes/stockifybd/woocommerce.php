@@ -1,7 +1,7 @@
 <?php
 get_header();
 if (is_product()) :
-    woocommerce_breadcrumb(); ?>
+    woocommerce_breadcrumb(['wrap_before'=>'<nav class="woocommerce-breadcrumb product-path" aria-label="Product navigation">', 'before'=>'<span class="path-step">','after'=>'</span>','delimiter'=>'']); ?>
     <div class="product-detail"><?php woocommerce_content(); ?></div>
 <?php else :
     $shop = is_shop() && !is_search();

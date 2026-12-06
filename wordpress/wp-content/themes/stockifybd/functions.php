@@ -10,6 +10,13 @@ add_action('after_setup_theme', static function () {
 });
 add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('stockifybd', get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . '/style.css'));
+    // A touch device can enlarge photos on demand. Avoid fetching a full-size hover lens on page load.
+    if (function_exists('is_product') && is_product()) {
+        wp_add_inline_script('wc-single-product',
+            "if (window.wc_single_product_params && window.matchMedia('(hover: none)').matches) { window.wc_single_product_params.zoom_enabled = false; }",
+            'before'
+        );
+    }
     if (function_exists('is_shop') && (is_shop() || is_product_taxonomy() || is_post_type_archive('product') || (is_search() && get_query_var('post_type') === 'product'))) {
         wp_enqueue_script('stockifybd-filters',get_theme_file_uri('/assets/catalog-filters.js'),[],filemtime(get_theme_file_path('/assets/catalog-filters.js')),true);
     }
@@ -56,3 +63,82 @@ add_action('woocommerce_shop_loop_item_title', static function () {
         printf('<span class="card-brand">%s</span>', esc_html($brands[0]->name));
     }
 }, 5);
+
+// Keep Woo's editable product data and purchase forms, including variation handling.
+add_action('wp', static function () {
+    if (!function_exists('is_product') || !is_product()) return;
+    remove_action('woocommerce_before_single_product_summary', 'woocommerce_show_product_sale_flash', 10);
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10);
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_price', 10);
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20);
+    add_action('woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 35);
+
+    add_action('woocommerce_before_single_product_summary', static function () {
+        global $product;
+        echo '<header class="product-heading">';
+        woocommerce_show_product_sale_flash();
+        $model = $product->get_meta('_stockifybd_model');
+        if (is_string($model) && $model !== '') {
+            echo '<p class="product-model">' . esc_html__('Model', 'stockifybd') . ' ' . esc_html($model) . '</p>';
+        }
+        woocommerce_template_single_title();
+        woocommerce_template_single_price();
+        woocommerce_template_single_rating();
+        echo '</header>';
+    }, 8);
+});
+
+// The product name immediately follows this path. All parent categories stay navigable.
+add_filter('woocommerce_get_breadcrumb', static function ($crumbs) {
+    if (!is_product() || count($crumbs) < 2 || untrailingslashit($crumbs[0][1]) !== untrailingslashit(home_url())) return $crumbs;
+    $shop = wc_get_page_id('shop');
+    if ($shop > 0 && get_post_status($shop) === 'publish') {
+        $shop_url = get_permalink($shop);
+        if ($crumbs[1][1] === $shop_url) {
+            array_shift($crumbs);
+        } else {
+            $crumbs[0] = [__('Shop', 'stockifybd'), $shop_url];
+        }
+    }
+    return $crumbs;
+});
+
+add_filter('woocommerce_gallery_image_html_attachment_image_params', static function ($attrs, $id, $size, $main) {
+    if (!is_product()) return $attrs;
+    if ($main) {
+        $attrs['loading'] = 'eager';
+        $attrs['fetchpriority'] = 'high';
+    } else {
+        $attrs['loading'] = 'lazy';
+    }
+    $width = (int) ($attrs['data-large_image_width'] ?? 0);
+    $height = (int) ($attrs['data-large_image_height'] ?? 0);
+    $mobile_size = $width && $width <= $height ? 'clamp(11rem, 62vw, 19rem)' : 'calc(100vw - 1.75rem)';
+    $attrs['sizes'] = '(max-width: 760px) ' . $mobile_size . ', (max-width: 1440px) 44vw, 38rem';
+    return $attrs;
+}, 10, 4);
+
+add_filter('wc_add_to_cart_message_html', static function ($message) {
+    if (get_option('woocommerce_cart_redirect_after_add') === 'yes' || wc_get_page_id('checkout') < 1) return $message;
+    return $message . ' <a class="notice-checkout" href="' . esc_url(wc_get_checkout_url()) . '">' .
+        esc_html__('Checkout', 'stockifybd') . '</a>';
+});
+
+add_action('woocommerce_before_quantity_input_field', static function () {
+    if (is_product()) echo '<span class="quantity-caption" aria-hidden="true">' . esc_html__('Qty', 'stockifybd') . '</span>';
+});
+
+add_action('woocommerce_single_product_summary', static function () {
+    if (!function_exists('StockifyBD\\Commerce\\Pages\\page_links')) return;
+    ob_start();
+    \StockifyBD\Commerce\Pages\page_links(['delivery-and-payment','returns-and-refunds']);
+    $links = trim(ob_get_clean());
+    if ($links === '') return;
+    global $product;
+    echo '<details class="purchase-help"><summary>' . esc_html__('Delivery and returns', 'stockifybd') . '</summary>';
+    if ($product->is_type('simple') && !$product->managing_stock() && $product->get_stock_status() === 'instock' && $product->is_purchasable()) {
+        echo '<p>' . esc_html__('For items sourced to order, we confirm availability before dispatch.', 'stockifybd') . '</p>';
+    }
+    echo '<p>' . esc_html__('Choose your district at checkout to see the delivery charge.', 'stockifybd') . '</p>' . $links . '</details>';
+}, 34);
