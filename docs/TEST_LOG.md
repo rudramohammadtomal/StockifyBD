@@ -200,3 +200,5 @@ Checked the StockifyBD commerce plugin 0.8.0, WordPress 7.1.5, WooCommerce 11.3.
 ## TEST-20261206-006 · WC-032
 
 The read-only catalog audit and browser shopping suite passed on port 8895. The first browser run queried the document body mid-navigation; the rerun waited for the document and passed. See the [audit and reproduction commands](handover/WC-032-shopping.md).
+
+WC-032 checkpoint: full preview-prefix comparison 6,506 before and 2 after. Signed-in dashboard and category visibility passed on both viewports. Remaining stock-race outcomes will follow.
