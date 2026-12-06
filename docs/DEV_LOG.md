@@ -67,3 +67,7 @@ WC-012 / Codex. Implemented and self-reviewed c0d20d1 from main c094b75. Separat
 ## 2026-12-04 · WC-015
 
 Implemented seven bilingual editor-owned pages, checkout and footer links, a branded 404 with category/search recovery and four static web-server errors. Fixed unrecognized paths returning the homepage on the local plain-permalink site. Compared the retailers’ policies and recorded where the owner chose different terms. Removed the public Dashicons dependency and optional attribution, sized the hero for its rendered width and enabled local PHP script compilation caching with anonymous warm-up. The current preview process continued serving throughout. Local mobile, desktop, HTTP and disposable HPOS evidence is in TEST-20261204-010.
+
+## 2026-12-06 · WC-030
+
+Reviewed the existing Woo templates and measured the AirPods demo product before changing the theme. Kept Woo's price, rating, stock, quantity, notices and variation rendering. Changed their placement, simplified the checkout header and reused the existing bilingual policy links. Verified optional zoom on touch and hover and inspected desktop, mobile and checkout screenshots. The storefront launcher's first start briefly timed out before serving the baseline. The local demo then completed the checks. No vendor, database schema or order handling changes.

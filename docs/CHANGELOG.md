@@ -75,3 +75,7 @@ Private order tracking now ingests repeated full-history mock responses and reco
 ### WC-015
 
 Added bilingual About, Terms, Returns, Cookies, Delivery and payment, Contact and Shopping FAQ pages; a searchable 404 and four hosting fallback pages. Updated the storefront to orange and white and reduced first-visit asset transfer. The return policy covers unopened change-of-mind returns and verified manufacturing defects within seven days.
+
+### WC-030
+
+Product identity and price precede the gallery on phones. Quantity and Add to cart stay together, with expandable delivery information. A successful add links directly to guest checkout and checkout links back to the cart. The theme uses system type and the native Woo gallery, variations and forms.

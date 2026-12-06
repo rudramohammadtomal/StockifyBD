@@ -59,3 +59,5 @@ WC-011 uses project-owned PHP, CSS and JavaScript, WooCommerce core and the exis
 WC-012 uses the bundled Action Scheduler, existing MariaDB and project-owned PHP. No added service, subscription or parcel fee. Each parcel retains up to 500 event rows and displays up to 50. Poll batches are bounded and create no filesystem artifacts per event.
 
 WC-015 uses the existing WooCommerce/WordPress runtime, bundled optional PHP OPcache and project-owned assets. Four small self-contained HTML error files cover server failures. No image derivatives were generated and no service fee or subscription was introduced. The upstream nginx Windows build (two-clause BSD license) was used only in an isolated local test and is excluded from Git and the storefront.
+
+WC-030 uses project-owned theme styles, the system font and WooCommerce's bundled gallery and checkout. The changes add no runtime package, paid service, external asset request or subscription.
