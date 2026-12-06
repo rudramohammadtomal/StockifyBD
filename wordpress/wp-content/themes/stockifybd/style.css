@@ -365,3 +365,5 @@ h1,h2,h3{line-height:1.13}
 .account-actions a:after{content:"›";position:absolute;right:.7rem;top:35%;color:var(--accent)}.account-actions small{color:var(--muted);line-height:1.4}.account-actions a:active{background:#f9e1d2}
 .woocommerce-account .woocommerce form.login,.woocommerce-account .woocommerce form.register{padding:1.25rem;border:1px solid var(--line);border-radius:1rem;margin:1rem 0;max-width:36rem}.guest-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 @media(max-width:760px){.cart-word{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.account-actions{grid-template-columns:1fr}.woocommerce-account .woocommerce-MyAccount-navigation ul{display:flex;flex-wrap:wrap;gap:.15rem;margin-bottom:1.2rem}.woocommerce-account .woocommerce-MyAccount-navigation a{border:1px solid var(--line);padding:.55rem .65rem}.shop-nav summary{font-size:.9rem}}
+
+.suggestions a>span{min-width:0;overflow-wrap:anywhere}.suggestions small{flex:none}.suggestions .all-results{position:sticky;bottom:0;background:white}

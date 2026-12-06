@@ -35,9 +35,12 @@ function suggest(\WP_REST_Request $request): \WP_REST_Response {
     foreach ($ids as $id) {
         $p=wc_get_product($id);
         if (!$p) continue;
+        $variable=$p->is_type('variable');
+        $amount=$variable ? $p->get_variation_price('min',true) : ($p->get_price()!=='' ? wc_get_price_to_display($p) : '');
+        $price=$amount==='' ? '' : ($variable ? __('From ','stockifybd-commerce') : '').html_entity_decode(wp_strip_all_tags(wc_price($amount)),ENT_QUOTES|ENT_HTML5,'UTF-8');
         $items[]=['name'=>wp_strip_all_tags($p->get_name()),'url'=>$p->get_permalink(),
             'image'=>wp_get_attachment_image_url($p->get_image_id(),'woocommerce_gallery_thumbnail') ?: '',
-            'price'=>html_entity_decode(wp_strip_all_tags($p->get_price_html()),ENT_QUOTES|ENT_HTML5,'UTF-8')];
+            'price'=>$price];
     }
     $response=new \WP_REST_Response($items);
     $response->header('Cache-Control','private, no-store');

@@ -91,3 +91,5 @@ Worked from integrated main 8be717c on feat/WC-016-search-discovery. Verified in
 ## WC-032 · 6 December 2026
 
 Documented the seven owner requests and implemented live search, native cart counts and device preference, per-history-entry scroll position, account controls, configurable Browse links, readable local URLs and audit-driven search previews. Working base 9777912; no production change.
+
+WC-032 mobile screenshot review exposed Woo sale-price screen-reader copy in a suggestion row. Suggestions now use the actual current display price, with a From label for variable products. The full-results link stays visible during list scrolling.
