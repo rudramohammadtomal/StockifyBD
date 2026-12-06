@@ -202,3 +202,5 @@ Checked the StockifyBD commerce plugin 0.8.0, WordPress 7.1.5, WooCommerce 11.3.
 The read-only catalog audit and browser shopping suite passed on port 8895. The first browser run queried the document body mid-navigation; the rerun waited for the document and passed. See the [audit and reproduction commands](handover/WC-032-shopping.md).
 
 WC-032 checkpoint: full preview-prefix comparison 6,506 before and 2 after. Signed-in dashboard and category visibility passed on both viewports. Remaining stock-race outcomes will follow.
+
+WC-032 final verification, 7 December 2026. The combined -Shopping -CheckoutRace fixture exited 0. Counted last-item and variation races each produced one on-hold order. Duplicate submissions produced one order and one stock deduction. Two sourced orders remained valid with undefined stock. Cancellations restored counted stock exactly once. The final --shopping browser run also exited 0 after the mobile sale-price correction at d9dc203. Actual screenshots are linked in the handover. Rechecked /shop/ on the local demo, HTTP 200.

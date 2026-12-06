@@ -35,8 +35,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
-
-| WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | IN_PROGRESS | Codex / feat/WC-032-shopping-experience |
+| WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 
 ## Acceptance details
 

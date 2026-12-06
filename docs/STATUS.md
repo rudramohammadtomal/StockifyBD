@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-032 is READY_FOR_REVIEW on the local feat/WC-032-shopping-experience branch, based on WC-016 at 9777912. The browser shopping checks and disposable account, COD and stock-concurrency tests passed. See the [shopping handover, screenshots and catalog audit](handover/WC-032-shopping.md).
+
 WC-016 is READY_FOR_REVIEW on feat/WC-016-search-discovery, based on the verified main integration at 8be717c. The commerce plugin now owns search and sharing settings, uses WooCommerce structured data and filters the native sitemap. The local catalog and isolated public-mode tests are documented in the [WC-016 handover](handover/20261206-WC-016-search-discovery.md). Public release decisions and editorial improvements to individual listings remain open.
 
 WC-012, WC-014, WC-015, WC-030 and WC-031 are integrated on main. The five-ticket candidate was retested as a unit. [December 6 merge evidence](handover/20261206-main-integration.md). Earlier status paragraphs below describe pre-merge checkpoints.
@@ -27,5 +29,3 @@ WC-009 is READY_FOR_REVIEW on `feat/WC-009-mock-courier`, based on WC-029 at `ac
 WC-010 is READY_FOR_REVIEW on `feat/WC-010-staff-bookings`, based on WC-009 at `111470f`. The final staff HTTP and migration run passed at `5acb11f`. Single and bulk submissions preserve each parcel invoice, and an uncertain response only triggers a receipt lookup. See the [staff booking handover](handover/20261204-WC-010-staff-bookings.md) and TEST-20261204-006.
 
 WC-011 is READY_FOR_REVIEW on `feat/WC-011-private-tracking`, based on WC-010 at `3209110`. The private guest and account tracking suite passed with the implementation at `0e0341b`. See the [handover and screenshots](handover/20261204-WC-011-private-tracking.md) and TEST-20261204-007. WC-012 is next for tracking ingestion and polling. Live bookings are disabled, online gateways are deferred, and hosting cache verification and deployment are pending.
-
-WC-032 shopping experience is on feat/WC-032-shopping-experience from WC-016 9777912. See [the shopping handover and full catalog audit](handover/WC-032-shopping.md).

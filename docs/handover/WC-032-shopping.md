@@ -25,4 +25,6 @@ The site is deliberately noindex on loopback. Public impressions, leads, AI ment
 
 [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [OpenAI crawler controls](https://platform.openai.com/docs/bots) · [Applebot](https://support.apple.com/en-us/119829)
 
-Local checkpoint: the full catalog comparison measured 2 repeated normalized default preview prefixes after the change, down from 6,506. Signed-in customer dashboard screenshots passed at desktop and mobile sizes, including an administrator-selected populated Browse category. HPOS guest COD creation passed. The concurrent stock regression is completing separately.
+Local checkpoint: the full catalog comparison measured 2 repeated normalized default preview prefixes after the change, down from 6,506. Signed-in customer dashboard screenshots passed at desktop and mobile sizes, including an administrator-selected populated Browse category. HPOS guest COD creation passed. Two-worker tests passed for the final counted unit, duplicate submission, variation stock and uncounted sourced products. Cancellation restored counted inventory once. Both sourced orders stayed on hold with no quantity assigned. The fixture and post-fix browser check each exited 0.
+
+[Desktop search](wc032-search-desktop.png) · [Mobile search](wc032-search-mobile.png) · [Desktop customer dashboard](wc032-dashboard-desktop.png) · [Mobile customer dashboard](wc032-dashboard-mobile.png) · [Mobile cart](wc032-cart-mobile.png)
