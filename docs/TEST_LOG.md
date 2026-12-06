@@ -204,3 +204,7 @@ The read-only catalog audit and browser shopping suite passed on port 8895. The 
 WC-032 checkpoint: full preview-prefix comparison 6,506 before and 2 after. Signed-in dashboard and category visibility passed on both viewports. Remaining stock-race outcomes will follow.
 
 WC-032 final verification, 7 December 2026. The combined -Shopping -CheckoutRace fixture exited 0. Counted last-item and variation races each produced one on-hold order. Duplicate submissions produced one order and one stock deduction. Two sourced orders remained valid with undefined stock. Cancellations restored counted stock exactly once. The final --shopping browser run also exited 0 after the mobile sale-price correction at d9dc203. Actual screenshots are linked in the handover. Rechecked /shop/ on the local demo, HTTP 200.
+
+## TEST-20261207-001 · WC-017
+
+The local HPOS media suite and catalog comparison exited 0. The first importer regression failed because system Python lacked Pillow. The installed bundled Python with Pillow 13 reproduced a concurrent duplicate write on Windows. Six runs after the fix passed using generated image bytes and mocked HTTP. The responsive product check passed at 320, 390, 768 and 1440 px. The CLI confirmed its 95% stop exit code, audit read-only output and a shard dry run. [Exact commands, measurements and test limits](handover/20261207-WC-017-media-budget.md).

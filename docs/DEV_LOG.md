@@ -95,3 +95,7 @@ Documented the seven owner requests and implemented live search, native cart cou
 WC-032 mobile screenshot review exposed Woo sale-price screen-reader copy in a suggestion row. Suggestions now use the actual current display price, with a From label for variable products. The full-results link stays visible during list scrolling.
 
 WC-032 final review, 7 December 2026. Recorded final test results and local review screenshots. WC-032 is ready for review. No production deployment or remote branch update.
+
+## WC-017 · 7 December 2026
+
+Used the current WC-032 branch from 4f600bf to preserve pending integration. Measured the catalog and added media controls to commerce plugin 0.9.0. The offline worker test reproduced a Windows PermissionError during concurrent publication to the same digest. Fixed the downloader and verified six repeated races. No live import, catalog regeneration or external cleanup.

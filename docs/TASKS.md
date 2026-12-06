@@ -20,7 +20,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | DONE | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
 | WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | READY_FOR_REVIEW | Codex / feat/WC-016-search-discovery · TEST-20261206-005 |
-| WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |
+| WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | TODO | — |
 | WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | TODO | — |
 | WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | TODO | — |
@@ -137,3 +137,5 @@ WC-031 claimed by Codex at 2026-12-06T11:01:28+00:00 on the existing storefront 
 WC-016 claimed by Codex at 2026-12-06T12:47:42.741119+00:00 from main 8be717c on feat/WC-016-search-discovery. Scope covers search metadata, Woo structured data, sitemap exclusions, redirects, diagnostics and merchant guidance.
 
 WC-032 claimed 2026-12-06T13:09:04.067333+00:00 by Codex on feat/WC-032-shopping-experience from WC-016 at 9777912. Deliver six live product suggestions plus all results, session-scoped cart and quantity badge, per-history-entry scroll restoration, responsive account actions, catalog SEO/GEO audit, an editable Browse menu with Shop by default, and readable storefront URLs. Verify performance and show real local screens.
+
+WC-017 claimed by Codex at 2026-12-06T18:33:20.833942+00:00 from 4f600bf on the current storefront branch. Kept the existing branch while integration is pending. Scope covers file inventory, upload budgets, attachment reuse and media display regression.

@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-017 is READY_FOR_REVIEW on the existing local storefront branch. The WordPress webroot contains 31,375 filesystem entries, including 20,659 in uploads. Product image generation, concurrent import reuse, quota checks and dry-run cleanup passed local verification. The hosting quota is unknown. See the [WC-017 handover](handover/20261207-WC-017-media-budget.md).
+
 WC-032 is READY_FOR_REVIEW on the local feat/WC-032-shopping-experience branch, based on WC-016 at 9777912. The browser shopping checks and disposable account, COD and stock-concurrency tests passed. See the [shopping handover, screenshots and catalog audit](handover/WC-032-shopping.md).
 
 WC-016 is READY_FOR_REVIEW on feat/WC-016-search-discovery, based on the verified main integration at 8be717c. The commerce plugin now owns search and sharing settings, uses WooCommerce structured data and filters the native sitemap. The local catalog and isolated public-mode tests are documented in the [WC-016 handover](handover/20261206-WC-016-search-discovery.md). Public release decisions and editorial improvements to individual listings remain open.

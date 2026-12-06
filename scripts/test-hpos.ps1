@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -94,6 +94,7 @@ try {
         python tests/cod-finance.py
         if ($LASTEXITCODE) { throw 'Mock COD reconciliation tests failed' }
     }
+    if ($Media) { Run-Wp eval-file "$root/tests/media-fixture.php" }
     if ($Shopping) {
         node tests/storefront-preview.cjs --account-proof
         if ($LASTEXITCODE) { throw 'Account and Browse checks failed' }

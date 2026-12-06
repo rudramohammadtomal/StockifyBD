@@ -67,3 +67,5 @@ WC-014 uses the existing WooCommerce HPOS store, MariaDB and project-owned couri
 WC-031 uses the existing WordPress HTML sanitization and parser. No new paid service, frontend library, media file or catalog migration.
 
 WC-016 adds project-owned PHP and a post template to the existing WordPress/WooCommerce installation. No additional package, service, paid account, AI API, tracking pixel or per-product file is required. Native metadata, small database options and existing Media Library images supply the feature.
+
+WC-017 uses WordPress/WooCommerce hooks, WP-CLI and the catalog importer’s existing Pillow dependency. No optimizer service, storage subscription, worker schedule or per-request disk cache. Hosting quota, filesystem headroom and any cost of future capacity remain unverified.

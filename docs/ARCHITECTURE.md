@@ -36,7 +36,7 @@ Status: initial direction only. Complete during WC-001 through WC-003. Master gu
 | Payout reconciliation | Courier plugin, mock finance reviews | Staff statement matched to booked consignment and unique payout batch/line | HPOS-safe, integer BDT paisa, append-only corrections |
 | Marketing event outbox | TBD | Consent + Woo milestone | TBD |
 | SEO metadata | TBD | One selected provider | TBD |
-| Media/inode audit | TBD | WP attachment metadata + filesystem counts | TBD |
+| Media/inode audit | StockifyBD Commerce WP-CLI | Core metadata and offline file counts | [WC-017 baseline and commands](handover/20261207-WC-017-media-budget.md) |
 
 Document table names (dynamic prefix), schema version, unique constraints/indexes, migration safety, status mapping and failure/recovery paths here or link code/ADR. No fabricated schema claims. Proposed schema in master guide, not implemented.
 
