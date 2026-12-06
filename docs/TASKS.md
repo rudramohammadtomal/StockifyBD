@@ -19,7 +19,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | DONE | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
-| WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | TODO | — |
+| WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | IN_PROGRESS | Codex / feat/WC-016-search-discovery |
 | WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |
 | WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | TODO | — |
 | WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | TODO | — |
@@ -132,3 +132,5 @@ WC-030 claimed by Codex at 2026-12-06T10:10:41+00:00 from e128f76 on the existin
 WC-014 claimed by Codex at 2026-12-06T10:44:10+00:00 on the existing WC-015 branch, base c03671c. Owner selected COD reconciliation, delivered and refused mock orders, the full launch catalog and staff verification of sourced items before dispatch.
 
 WC-031 claimed by Codex at 2026-12-06T11:01:28+00:00 on the existing storefront branch from 9ca013e. Render pasted HTML from product descriptions without changing stored catalog content.
+
+WC-016 claimed by Codex at 2026-12-06T12:47:42.741119+00:00 from main 8be717c on feat/WC-016-search-discovery. Scope covers search metadata, Woo structured data, sitemap exclusions, redirects, diagnostics and merchant guidance.
