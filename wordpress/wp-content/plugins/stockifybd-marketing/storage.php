@@ -3,6 +3,7 @@ namespace StockifyBD\Marketing;
 defined('ABSPATH') || exit;
 
 const VERSION = 1;
+const NOTICE = 2;
 const MAX_TRIES = 4;
 const RETENTION = 7 * DAY_IN_SECONDS;
 
@@ -103,7 +104,7 @@ function record_placed(array $result,int $id): array {
             FROM $grants g WHERE g.grant_id=%s AND g.expires>%d AND g.created_at<=%d AND g.notice=%d
             ON DUPLICATE KEY UPDATE event_id=$events.event_id",
             wp_generate_uuid4(),$id,$order->get_total(),$order->get_item_count(),$created->getTimestamp(),
-            $created->getTimestamp()+RETENTION,$now,$grant,$now,$created->getTimestamp(),VERSION));
+            $created->getTimestamp()+RETENTION,$now,$grant,$now,$created->getTimestamp(),NOTICE));
         if ($written===false) update_option('sbd_marketing_last_write_error',gmdate('Y-m-d'),false);
     } catch (\Throwable $error) {
         // The optional local measurement must never interrupt the Woo payment-result response.

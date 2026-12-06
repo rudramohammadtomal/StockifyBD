@@ -2,7 +2,7 @@
 /**
  * Plugin Name: StockifyBD Marketing
  * Description: First-party consent, campaign attribution and a local mock event outbox.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce, stockifybd-commerce
  * License: GPL-2.0-or-later
@@ -11,6 +11,7 @@ namespace StockifyBD\Marketing;
 
 defined('ABSPATH') || exit;
 require_once __DIR__.'/storage.php';
+require_once __DIR__.'/confirmed-purchase.php';
 
 add_action('before_woocommerce_init', static function () {
     if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
@@ -31,7 +32,7 @@ function active_grant(): bool {
     $key = grant_key();
     if (!$key || !ready() || privacy_signal()) return false;
     [$grants] = tables();
-    return (bool)$wpdb->get_var($wpdb->prepare("SELECT 1 FROM $grants WHERE grant_id=%s AND notice=%d AND expires>%d",$key,VERSION,time()));
+    return (bool)$wpdb->get_var($wpdb->prepare("SELECT 1 FROM $grants WHERE grant_id=%s AND notice=%d AND expires>%d",$key,NOTICE,time()));
 }
 
 function preference_cookie(string $token,int $expires): void {
@@ -60,8 +61,8 @@ function policy_form(string $content): string {
         'কার্ট ব্যবহার করতে প্রচারণার পরিমাপে সম্মতি দেওয়ার প্রয়োজন নেই। নিচে আপনার পছন্দ বদলাতে পারবেন।'
     ],$content);
     $on=active_grant();
-    $html='<section id="campaign-choice"><h2>Campaign measurement</h2><p>Optional. Allow StockifyBD to remember the first and latest recognized campaign for up to seven days on this browser. When you place a cash-on-delivery order, the local test records the order reference, quantity, total and campaign labels. Withdrawing removes these records.</p>';
-    $html.='<details lang="bn"><summary>বাংলায় পড়ুন</summary><p>এটি ঐচ্ছিক। অনুমতি দিলে এই ব্রাউজারে সাত দিন পর্যন্ত প্রথম ও শেষ স্বীকৃত প্রচারণার নাম মনে রাখা হবে। ক্যাশ অন ডেলিভারি অর্ডার করলে পরীক্ষামূলক ব্যবস্থায় অর্ডার নম্বর, পণ্যের সংখ্যা, মোট মূল্য ও প্রচারণার নাম রাখা হবে। অনুমতি ফিরিয়ে নিলে এই তথ্য মুছে যাবে।</p></details>';
+    $html='<section id="campaign-choice"><h2>Campaign measurement</h2><p>Optional. Allow StockifyBD to remember the first and latest recognized campaign for up to seven days on this browser. When you place a cash-on-delivery order, the local test records the order reference, quantity, total and campaign labels. If staff confirm availability, the test records one purchase with product IDs, quantities and the confirmed total. Withdrawing removes these records.</p>';
+    $html.='<details lang="bn"><summary>বাংলায় পড়ুন</summary><p>এটি ঐচ্ছিক। অনুমতি দিলে এই ব্রাউজারে সাত দিন পর্যন্ত প্রথম ও শেষ স্বীকৃত প্রচারণার নাম মনে রাখা হবে। ক্যাশ অন ডেলিভারি অর্ডার করলে পরীক্ষামূলক ব্যবস্থায় অর্ডার নম্বর, পণ্যের সংখ্যা, মোট মূল্য ও প্রচারণার নাম রাখা হবে। কর্মীরা পণ্য সরবরাহ নিশ্চিত করলে পণ্যের আইডি, সংখ্যা ও মোট মূল্যসহ একবার ক্রয় নথিভুক্ত হবে। অনুমতি ফিরিয়ে নিলে এই তথ্য মুছে যাবে।</p></details>';
     $html.='<p>Current choice: <strong>'.($on?'On':'Off').'</strong></p>';
     if (privacy_signal()) $html.='<p>Your browser has requested that measurement stay off.</p>';
     $html.='<form method="post" action="'.esc_url(get_permalink(cookie_page())).'">'.wp_nonce_field('sbd_campaign_choice','sbd_campaign_nonce',false,false);
@@ -89,7 +90,7 @@ function visitor(): void {
                 $token=bin2hex(random_bytes(32));
                 $now=time();
                 [$grants]=tables();
-                if (!$wpdb->insert($grants,['grant_id'=>hash('sha256',$token),'created_at'=>$now,'expires'=>$now+RETENTION,'notice'=>VERSION])) {
+                if (!$wpdb->insert($grants,['grant_id'=>hash('sha256',$token),'created_at'=>$now,'expires'=>$now+RETENTION,'notice'=>NOTICE])) {
                     wp_die('Unable to save this choice. Measurement is off.','',['response'=>503]);
                 }
                 preference_cookie($token,$now+RETENTION);
@@ -120,7 +121,7 @@ function visitor(): void {
     if (!defined('SBD_CAMPAIGNS') || !is_array(SBD_CAMPAIGNS) || !in_array($touch,SBD_CAMPAIGNS,true)) return;
     [$grants]=tables();
     $wpdb->query($wpdb->prepare("UPDATE $grants SET first_touch=IF(first_touch='',%s,first_touch),last_touch=%s
-        WHERE grant_id=%s AND expires>%d AND notice=%d AND last_touch<>%s",$touch,$touch,$key,time(),VERSION,$touch));
+        WHERE grant_id=%s AND expires>%d AND notice=%d AND last_touch<>%s",$touch,$touch,$key,time(),NOTICE,$touch));
 }
 // Woo AJAX can complete checkout before template_redirect runs.
 add_action('wp_loaded',static function () {
@@ -145,6 +146,8 @@ add_filter('woocommerce_privacy_export_order_personal_data',static function (arr
     [, $events]=tables();
     $payload=$wpdb->get_var($wpdb->prepare("SELECT payload FROM $events WHERE order_id=%d AND event_name='OrderPlaced' AND expires>%d",$order->get_id(),time()));
     if ($payload) $data[]=['name'=>'Optional campaign measurement for this order','value'=>$payload];
+    $purchase=$wpdb->get_var($wpdb->prepare("SELECT payload FROM $events WHERE order_id=%d AND event_name='Purchase' AND expires>%d",$order->get_id(),time()));
+    if ($purchase) $data[]=['name'=>'Optional confirmed purchase measurement','value'=>$purchase];
     return $data;
 },10,2);
 

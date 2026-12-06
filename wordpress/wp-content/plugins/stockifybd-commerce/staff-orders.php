@@ -109,6 +109,7 @@ function transition(int $id, string $action, bool $source_checked, string $note 
     $order->update_meta_data('_sbd_' . $to . '_utc',gmdate('c'));
     $order->update_meta_data('_sbd_assignee',get_current_user_id());
     $order->save();
+    if ($action==='confirm' && !$reconfirm) do_action('stockifybd_first_cod_confirmation',$order);
     $order->add_order_note('Staff marked the order ' . $to . '.',false,true,['_sbd_note_actor'=>get_current_user_id()]);
 }
 

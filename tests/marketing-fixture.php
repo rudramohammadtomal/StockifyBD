@@ -43,6 +43,33 @@ switch ($phase) {
         if ($job) update_option('sbd_mkt_fixture_job',(array)$job,false);
         echo $job?'1':'0';
         break;
+    case 'purchase':
+        $order_id=(int)$wpdb->get_var("SELECT order_id FROM $events WHERE event_name='OrderPlaced'");
+        $order=wc_get_order($order_id);
+        wp_set_current_user(1);
+        try {
+            \StockifyBD\Commerce\Staff\transition($order_id,'confirm',false);
+            WP_CLI::error('Unverified supply passed');
+        } catch (DomainException $e) { check_marketing(str_contains($e->getMessage(),'supplier'),'Wrong confirmation failure'); }
+        $rows=static fn()=>$wpdb->get_results("SELECT event_id,payload FROM $events WHERE event_name='Purchase'");
+        check_marketing(!$rows(),'Purchase before availability');
+        \StockifyBD\Commerce\Staff\transition($order_id,'confirm',true);
+        $first=$rows();
+        check_marketing(count($first)===1,'Expected one confirmed purchase');
+        $payload=json_decode($first[0]->payload,true);
+        $lines=array_values($order->get_items());
+        check_marketing($payload['value']==1070 && $payload['currency']==='BDT' &&
+            $payload['contents']===[['id'=>(string)$lines[0]->get_product_id(),'quantity'=>1]],'Wrong order contents or value');
+        \StockifyBD\Commerce\Staff\transition($order_id,'confirm',true);
+        \StockifyBD\Commerce\Staff\transition($order_id,'pack',false);
+        $order=wc_get_order($order_id);
+        check_marketing(!$order->get_date_paid(),'Confirmation marked COD paid');
+        do_action('stockifybd_first_cod_confirmation',$order);
+        $order->update_meta_data('_sbd_fixture_delivery','delivered');
+        $order->save();
+        check_marketing($rows()===$first || $rows()==$first,'Repeated fulfillment duplicated the event');
+        echo 'PASS sourced product confirmation, BDT value and catalog ID, repeat, packing and later order save';
+        break;
     case 'retry':
         $first=(object)get_option('sbd_mkt_fixture_job');
         check_marketing($first->event_id===get_option('sbd_mkt_fixture_id') && M\finish_mock($first,'temporary') && !M\claim(),'Backoff failed');

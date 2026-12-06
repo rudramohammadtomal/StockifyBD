@@ -102,6 +102,7 @@ try:
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         assert sorted(pool.map(phase,['claim','claim']))==['0','1']
     print(phase('retry'),flush=True)
+    print(phase('purchase'),flush=True)
     assert 'Current choice: <strong>Off' in choice(shopper,'off')
     assert json.loads(phase('counts'))==[0,0]
     choice(shopper,'allow')
