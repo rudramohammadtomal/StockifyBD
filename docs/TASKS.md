@@ -15,10 +15,10 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-009 | 2/P0 | Courier contract inventory, mock adapter, durable schema/jobs | WC-007 | DONE | Codex / feat/WC-009-mock-courier |
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | DONE | Codex / feat/WC-010-staff-bookings |
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
-| WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | READY_FOR_REVIEW | Codex / feat/WC-012-mock-tracking-sync |
+| WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | DONE | Codex / feat/WC-012-mock-tracking-sync |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
-| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
-| WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
+| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
+| WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | DONE | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
 | WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | TODO | — |
 | WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |
 | WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | TODO | — |
@@ -33,8 +33,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
-| WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
-| WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages |
+| WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
+| WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
 
 ## Acceptance details
 

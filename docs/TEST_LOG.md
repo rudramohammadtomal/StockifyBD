@@ -174,3 +174,13 @@ Local disposable MariaDB, Woo HPOS, mock-only courier and synthetic BDT data. De
 ## TEST-20261206-003 · WC-031
 
 On the loopback WordPress demo, run `& .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file tests/product-formatting.php`. Ten read-only checks cover the previous literal-tag display, English/Bangla emphasis and lists through both Woo descriptions, a double-encoded variation, an intentional code example, comparison signs, a numeric-entity table, link attributes, an external image and a pasted document. The test temporarily removes the display filter in its own process to reproduce the baseline. PHP lint passed for the plugin and fixture. An anonymous GET of the KZ AZ09 Pro product returned HTTP 200 and the parsed description contained headings, list items and strong emphasis with no corresponding literal tags in its visible text.
+
+## TEST-20261206-004 · Integrated main candidate
+
+The two pending feature tips were nested. Tested the combined tip 9ff9d8b with WordPress, WooCommerce, the custom plugins and theme. Each HPOS invocation used its own disposable loopback MariaDB and blocked external HTTP and mail. From the repository root:
+
+- Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1` with each flag group separately: `-Finance -Pages`, `-Polling`, `-Courier`, `-Staff -Bookings -CheckoutRace`, and `-Tracking`. All exited 0. Coverage includes delivered and refused settlements, replayed corrections, source confirmation, private guest and account access, booking ambiguity, last-unit contention, cancellation and restocking.
+- Run `node tests/storefront-preview.cjs` separately with `--product-review`, `--checkout`, `--pages`, `--catalog` and `--brand` against the existing loopback demo. Set SBD_VARIABLE_URL to its Xiaomi Sound Play variable product. All returned 0.
+- Run `& .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file tests/product-formatting.php` and `python tests/store-errors.py .local/wc015-nginx/nginx-1.30.8/nginx.exe`. The ten formatting checks and four real HTTP error statuses passed.
+- `python tests/verify-local-catalog.py` compared 9,404 products and 294 variations, finding zero differences against the import. Of those records, 9,688 have undefined stock and 120 had no source photo link. The first restricted read could not open SQLite; rerunning with local database access succeeded.
+- `git diff --check origin/main..9ff9d8b` returned 0. This is local synthetic transaction evidence. Production hosting, real courier activity and real payouts were outside the run.

@@ -87,3 +87,7 @@ Finance staff can record collection and payout evidence for delivered, refused o
 ### WC-031
 
 The storefront renders headings, lists, tables, emphasis and links pasted into product descriptions as text. Existing catalog entries benefit immediately when viewed.
+
+## 2026-12-06 · Main integration
+
+Merged mock tracking updates, COD reconciliation, editable store policies and error pages, mobile product and checkout improvements, and pasted product formatting.

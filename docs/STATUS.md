@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-012, WC-014, WC-015, WC-030 and WC-031 are integrated on main. The five-ticket candidate was retested as a unit. [December 6 merge evidence](handover/20261206-main-integration.md). Earlier status paragraphs below describe pre-merge checkpoints.
+
 WC-031 is READY_FOR_REVIEW. Short, full and variation descriptions support pasted formatting in the local storefront. The KZ AZ09 Pro product rendered real headings, bold text and lists. See the [product formatting handover](handover/20261206-WC-031-pasted-product-formatting.md).
 
 WC-014 is READY_FOR_REVIEW on the existing WC-015 branch. Finance staff matched delivered and refused mock consignments to signed payout evidence, tested partial delivery and preserved Woo inventory and unpaid order state. The owner selected the full launch catalog with staff supply verification. See the [WC-014 handover](handover/20261206-WC-014-mock-cod-reconciliation.md).
