@@ -8,23 +8,17 @@ $availability = [''=>'Any availability','instock'=>'Available to order','outofst
 $search = get_search_query(false);
 $sort = field('orderby');
 if (!$expanded) : ?>
-<form class="catalog-form quick-search" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+<form class="catalog-form quick-search" data-suggest="<?php echo esc_url(rest_url('stockifybd/v1/suggestions')); ?>" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
     <input type="hidden" name="post_type" value="product">
     <?php if (is_shop() || is_product_taxonomy() || is_search()) :
         foreach ($selection as $name=>$value) : ?>
         <input type="hidden" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr($value); ?>">
     <?php endforeach; if ($sort !== '') : ?><input type="hidden" name="orderby" value="<?php echo esc_attr($sort); ?>"><?php endif; endif; ?>
     <label class="search-box"><span class="screen-reader-text">Search products by SKU, model or brand</span>
-    <input type="search" name="s" maxlength="120" list="catalog-names" value="<?php echo esc_attr($search); ?>" placeholder="Search products, brands or SKUs"></label>
+    <input type="search" name="s" maxlength="120" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sbd-suggestions" autocomplete="off" value="<?php echo esc_attr($search); ?>" placeholder="Search products, brands or SKUs"></label>
     <button type="submit" aria-label="Search products"><span class="search-icon" aria-hidden="true"></span></button>
-    <datalist id="catalog-names"><?php
-    foreach (wc_get_products(['limit'=>6,'status'=>'publish','visibility'=>'visible','orderby'=>'date']) as $p) {
-        if (get_post_field('post_password',$p->get_id()) !== '') continue;
-        foreach ([$p->get_name(),$p->get_sku(),$p->get_meta('_stockifybd_model')] as $text) {
-            if ($text !== '') printf('<option value="%s"></option>', esc_attr($text));
-        }
-    }
-    ?></datalist>
+    <div class="suggestions" id="sbd-suggestions" role="listbox" aria-label="Product suggestions" hidden></div>
+    <span role="status" class="screen-reader-text"></span>
 </form>
 <?php return; endif;
 $labels = [];

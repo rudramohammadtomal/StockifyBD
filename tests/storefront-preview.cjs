@@ -39,6 +39,8 @@ async function verify() {
     if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
     return reply.result.value;
   }
+  if (process.argv.includes('--account-proof')) return require('./shopping-account.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--shopping')) return require('./shopping-preview.cjs')({send,value,pause,dest});
   if (process.argv.includes('--pages') || process.argv.includes('--performance')) {
     return require('./store-pages-preview.cjs')({send,value,pause,dest});
   }

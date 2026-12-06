@@ -45,3 +45,5 @@ require_once __DIR__ . '/staff-screen.php';
 register_activation_hook(__FILE__, 'StockifyBD\Commerce\Staff\install_roles');
 
 require_once __DIR__ . '/seo.php';
+
+require_once __DIR__ . '/shopping.php';

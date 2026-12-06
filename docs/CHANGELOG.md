@@ -95,3 +95,5 @@ Merged mock tracking updates, COD reconciliation, editable store policies and er
 ## 2026-12-06 · WC-016
 
 Added search and sharing controls for products, articles, pages, categories and brands. Product offers respect source-to-order inventory. Native sitemaps exclude private and duplicate URLs. Old slugs redirect directly to current content. Editors can link product manuals, review a bounded SEO report and enable a daily batch check.
+
+WC-032 adds a six-result search dropdown, cart quantity and device preference, scroll restoration, a redesigned account dashboard, editable Browse navigation and product-specific discovery previews.

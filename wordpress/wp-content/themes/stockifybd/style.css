@@ -338,3 +338,30 @@ h1,h2,h3{line-height:1.13}
 @media (prefers-contrast: more) {
     .product-detail .purchase-help, .product-detail .quantity .qty { border-color: currentColor; }
 }
+
+/* Browse, search and customer account */
+.browse-menu{position:relative;display:inline-block}
+.browse-menu summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .5rem;font-weight:650}
+.browse-menu summary::-webkit-details-marker{display:none}
+.browse-menu summary:after{content:"";height:.42rem;width:.42rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-.25rem}
+.browse-menu[open] summary:after{transform:rotate(225deg);margin-top:.25rem}
+.browse-links,.suggestions{position:absolute;z-index:20;top:100%;left:0;background:#fff;border:1px solid var(--line);border-radius:.75rem;box-shadow:0 7px 22px #47240d20;padding:.3rem;margin:0;color:var(--ink)}
+.browse-links{min-width:11rem;max-height:55vh;overflow:auto}.browse-links ul{padding:0;margin:0;list-style:none}
+.browse-links a,.shop-nav .browse-links a{display:flex;justify-content:flex-start;align-items:center;padding:.4rem .7rem;min-height:42px;text-decoration:none;color:var(--ink)}
+.browse-links a:hover,.suggestions a:hover,.suggestions [aria-selected=true]{background:var(--wash)}
+.hero-browse{margin-top:.75rem}.hero-browse summary{background:var(--accent);color:white;border-radius:.6rem;padding:.55rem 1.2rem}
+.feature:has(.hero-browse[open]){overflow:visible;z-index:3;position:relative}
+.suggestions{right:0;max-height:min(25rem,52vh);overflow:auto}.suggestions[hidden]{display:none}
+.suggestions a{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.4rem .55rem;border-radius:.4rem;text-decoration:none;color:var(--ink);line-height:1.25;font-size:.93rem}
+.suggestions img{object-fit:contain;flex:none}.suggestions small{margin-left:auto;color:var(--muted);white-space:nowrap}.suggestions .all-results{font-weight:650;color:var(--accent);border-top:1px solid var(--line)}
+.cart-quantity{display:inline-grid;place-items:center;min-width:1.3rem;height:1.3rem;padding:0 .2rem;background:#fff;color:var(--accent);border-radius:100px;font-size:.78rem;line-height:1;font-variant-numeric:tabular-nums}
+.bag-icon{position:relative;display:inline-block;border:1.6px solid currentColor;width:15px;height:14px;border-radius:2px;margin-top:3px}.bag-icon:before{content:"";position:absolute;left:3px;top:-6px;width:6px;height:6px;border:1.5px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
+.remember-cart{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.woocommerce-account .content{max-width:66rem}.woocommerce-account .woocommerce-MyAccount-navigation ul{padding:0;margin:0;list-style:none}
+.woocommerce-account .woocommerce-MyAccount-navigation a,.guest-actions a{display:block;padding:.7rem .9rem;border-radius:.6rem;text-decoration:none;min-height:44px;color:var(--ink)}
+.woocommerce-account .is-active>a,.guest-actions a,.account-actions a:hover{background:var(--wash);color:var(--accent)}
+.account-overview h2{margin:0;letter-spacing:-.03em}.account-overview>p,.account-intro{color:var(--muted)}
+.account-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.account-actions a{position:relative;display:grid;gap:.3rem;align-content:center;padding:1rem 1.7rem 1rem 1rem;min-height:86px;border:1px solid var(--line);border-radius:.85rem;text-decoration:none;color:var(--ink)}
+.account-actions a:after{content:"›";position:absolute;right:.7rem;top:35%;color:var(--accent)}.account-actions small{color:var(--muted);line-height:1.4}.account-actions a:active{background:#f9e1d2}
+.woocommerce-account .woocommerce form.login,.woocommerce-account .woocommerce form.register{padding:1.25rem;border:1px solid var(--line);border-radius:1rem;margin:1rem 0;max-width:36rem}.guest-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+@media(max-width:760px){.cart-word{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.account-actions{grid-template-columns:1fr}.woocommerce-account .woocommerce-MyAccount-navigation ul{display:flex;flex-wrap:wrap;gap:.15rem;margin-bottom:1.2rem}.woocommerce-account .woocommerce-MyAccount-navigation a{border:1px solid var(--line);padding:.55rem .65rem}.shop-nav summary{font-size:.9rem}}

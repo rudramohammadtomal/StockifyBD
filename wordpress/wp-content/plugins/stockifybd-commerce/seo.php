@@ -118,6 +118,11 @@ function description($object): string {
     elseif ($object instanceof \WP_Post) $copy = $object->post_excerpt ?: $object->post_content;
     else $copy = '';
     $copy = plain($copy);
+    if ($object instanceof \WP_Post && $object->post_type==='product') {
+        $name=plain($object->post_title);
+        $copy=preg_replace('/^product specifications?\s*:\s*/iu','',$copy);
+        if ($copy && $name && mb_stripos($copy,$name)!==0) $copy=$name.' — '.$copy;
+    }
     if ($copy === '' && $object instanceof \WP_Term) $copy = sprintf(__('Browse %s products at %s.','stockifybd-commerce'),$object->name,get_bloginfo('name'));
     if ($copy === '' && $object instanceof \WP_Post) $copy = plain(get_the_title($object));
     return wp_html_excerpt($copy,170,'…');

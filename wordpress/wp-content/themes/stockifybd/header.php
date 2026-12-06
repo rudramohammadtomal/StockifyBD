@@ -8,11 +8,11 @@
 <?php if ($checkout_header) : ?>
 <nav aria-label="Cart"><a class="return-to-cart" href="<?php echo esc_url(wc_get_cart_url()); ?>"><span aria-hidden="true">←</span> Back to cart</a></nav>
 <?php elseif (function_exists('wc_get_page_permalink')) : ?>
-<nav class="shop-nav" aria-label="Browse"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>" <?php if (is_shop()) echo 'aria-current="page"'; ?>>Shop</a><?php do_action('stockifybd_tracking_navigation'); ?></nav>
+<nav class="shop-nav" aria-label="Browse"><?php \StockifyBD\Theme\browse_menu(); ?><?php do_action('stockifybd_tracking_navigation'); ?></nav>
 <?php do_action('stockifybd_catalog_form', false); ?>
 <nav class="utilities" aria-label="Customer">
 <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" aria-label="My account"><span class="account-icon" aria-hidden="true"></span><span class="account-text">My account</span></a>
-<a class="cart-link" href="<?php echo esc_url(wc_get_cart_url()); ?>">Cart</a>
+<a class="cart-link" data-count="<?php echo esc_url(\WC_AJAX::get_endpoint('sbd_cart_quantity')); ?>" href="<?php echo esc_url(wc_get_cart_url()); ?>"><span class="bag-icon" aria-hidden="true"></span><span class="cart-word">Cart</span><?php echo \StockifyBD\Commerce\Shopping\badge(); ?></a>
 </nav><?php endif; ?></div>
 <?php if (!$checkout_header && has_nav_menu('primary')) : ?><nav class="collections" aria-label="Store navigation"><div class="bar"><?php wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>1]); ?></div></nav><?php endif; ?>
 </header><main id="main" class="content">

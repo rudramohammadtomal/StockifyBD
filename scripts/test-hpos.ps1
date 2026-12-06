@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -93,6 +93,10 @@ try {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
         python tests/cod-finance.py
         if ($LASTEXITCODE) { throw 'Mock COD reconciliation tests failed' }
+    }
+    if ($Shopping) {
+        node tests/storefront-preview.cjs --account-proof
+        if ($LASTEXITCODE) { throw 'Account and Browse checks failed' }
     }
     if ($Seo) {
         python tests/seo-discovery.py

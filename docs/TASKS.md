@@ -36,6 +36,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
 
+| WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | IN_PROGRESS | Codex / feat/WC-032-shopping-experience |
+
 ## Acceptance details
 
 - **WC-001:** Actual paths, Git status, branch/base commit, PHP/DB/WP/Woo capabilities, version decision, host/disk/inode evidence or clearly missing access; no live changes. Populate README commands/environment, architecture and cost register.
@@ -134,3 +136,5 @@ WC-014 claimed by Codex at 2026-12-06T10:44:10+00:00 on the existing WC-015 bran
 WC-031 claimed by Codex at 2026-12-06T11:01:28+00:00 on the existing storefront branch from 9ca013e. Render pasted HTML from product descriptions without changing stored catalog content.
 
 WC-016 claimed by Codex at 2026-12-06T12:47:42.741119+00:00 from main 8be717c on feat/WC-016-search-discovery. Scope covers search metadata, Woo structured data, sitemap exclusions, redirects, diagnostics and merchant guidance.
+
+WC-032 claimed 2026-12-06T13:09:04.067333+00:00 by Codex on feat/WC-032-shopping-experience from WC-016 at 9777912. Deliver six live product suggestions plus all results, session-scoped cart and quantity badge, per-history-entry scroll restoration, responsive account actions, catalog SEO/GEO audit, an editable Browse menu with Shop by default, and readable storefront URLs. Verify performance and show real local screens.
