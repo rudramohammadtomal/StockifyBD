@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-016 is READY_FOR_REVIEW on feat/WC-016-search-discovery, based on the verified main integration at 8be717c. The commerce plugin now owns search and sharing settings, uses WooCommerce structured data and filters the native sitemap. The local catalog and isolated public-mode tests are documented in the [WC-016 handover](handover/20261206-WC-016-search-discovery.md). Public release decisions and editorial improvements to individual listings remain open.
+
 WC-012, WC-014, WC-015, WC-030 and WC-031 are integrated on main. The five-ticket candidate was retested as a unit. [December 6 merge evidence](handover/20261206-main-integration.md). Earlier status paragraphs below describe pre-merge checkpoints.
 
 WC-031 is READY_FOR_REVIEW. Short, full and variation descriptions support pasted formatting in the local storefront. The KZ AZ09 Pro product rendered real headings, bold text and lists. See the [product formatting handover](handover/20261206-WC-031-pasted-product-formatting.md).

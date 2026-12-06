@@ -54,8 +54,12 @@ try:
         assert 'noindex' in res.headers['X-Robots-Tag'] and res.headers['Referrer-Policy']=='no-referrer'
         assert "default-src 'none'" in res.headers['Content-Security-Policy']
     assert 'T-MOCK-' not in public and all(url.startswith(base+'/') for url in re.findall('(?:src|href)="([^"]+)"',public) if url.startswith('http'))
-    sitemap = page(guest,base+'/?sitemap=posts&sitemap-subtype=page&paged=1')[1]
-    assert '<urlset' in sitemap and route not in sitemap, 'Expected page sitemap XML without the tracking route'
+    status,sitemap,_ = page(guest,base+'/?sitemap=posts&sitemap-subtype=page&paged=1')
+    assert status == 404 and '<urlset' not in sitemap, 'Local environments must not publish sitemap XML'
+    # Inspect the actual core provider with the courier active, keeping the loopback HTTP site private.
+    entries = json.loads(wp('eval','echo wp_json_encode((new WP_Sitemaps_Posts())->get_url_list(1,"page"));'))
+    assert entries and all(route not in entry['loc'] and ids['receipt'] != entry['loc'] for entry in entries)
+    print('PASS local sitemap disabled and native page provider excludes private tracking and receipt',flush=True)
     receipt = page(guest,ids['receipt'])[1]
     assert 'Get private tracking link' in receipt, 'Guest receipt action missing'
     form = next(f for f in re.findall(r'<form\b[^>]*>.*?</form>',receipt,re.S) if 'value="issue"' in f)

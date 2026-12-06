@@ -83,3 +83,7 @@ Added WooCommerce display filters for full, short and variation descriptions. Th
 ## 2026-12-06 · WC-012/014/015/030/031 integration
 
 Fetched the private remote and reviewed ancestry, the combined changes and the local regression results. Main at c094b75 could fast-forward to 9ff9d8b, which contains c541018. No open pull requests required resolution. Recorded TEST-20261206-004 and advanced the five pending tickets to DONE.
+
+## 2026-12-06 · WC-016
+
+Worked from integrated main 8be717c on feat/WC-016-search-discovery. Verified installed providers and captured the missing archive canonical and social metadata on the local catalog. Added the discovery implementation at 3c72cf2. Follow-up a92be80 avoids retaining arbitrary 404 keys in a persistent WordPress option cache and gives the isolated SEO test its own loopback port. A privacy check found the original Woo block cart and checkout alongside the assigned classic pages. Covered both in the page rules and sitemap. Added an editorial workflow and a bounded optional WP-Cron check. See TEST-20261206-005 and the dated handover.

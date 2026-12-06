@@ -91,3 +91,7 @@ The storefront renders headings, lists, tables, emphasis and links pasted into p
 ## 2026-12-06 · Main integration
 
 Merged mock tracking updates, COD reconciliation, editable store policies and error pages, mobile product and checkout improvements, and pasted product formatting.
+
+## 2026-12-06 · WC-016
+
+Added search and sharing controls for products, articles, pages, categories and brands. Product offers respect source-to-order inventory. Native sitemaps exclude private and duplicate URLs. Old slugs redirect directly to current content. Editors can link product manuals, review a bounded SEO report and enable a daily batch check.
