@@ -24,7 +24,8 @@ function render_pasted(string $html): string {
         if ($protected || !str_contains($chunk,'&')) continue;
         // A full pasted document can contain a head or stylesheet. Keep only its display content.
         $hidden='~'.$left.'(head|style|script|iframe)\\b(?:(?!'.$right.').)*'.$right.'.*?'.$left.'/\\1\\s*'.$right.'~is';
-        $chunk=preg_replace($hidden,'',$chunk) ?? $chunk;
+        $metadata='~'.$left.'(?:!doctype\\s+html\\b(?:(?!'.$right.').)*|!--.*?--)'.$right.'~is';
+        $chunk=preg_replace([$metadata,$hidden],'',$chunk) ?? $chunk;
         $chunk=preg_replace_callback($pattern,static function ($m) {
             static $allowed=null;
             if ($allowed===null) {

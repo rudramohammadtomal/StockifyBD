@@ -34,7 +34,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
-| WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | IN_PROGRESS | Codex / feat/WC-015-store-pages |
+| WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages |
 
 ## Acceptance details
 

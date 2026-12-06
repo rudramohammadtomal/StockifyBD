@@ -75,3 +75,7 @@ Reviewed the existing Woo templates and measured the AirPods demo product before
 ## 2026-12-06 · WC-014
 
 The owner selected COD reconciliation and a full-catalog launch. Added a finance-only screen linked from the Order desk, exact BDT calculations and separate statement and payout evidence. Captured booked quantities and bound supply confirmation to the sourced items. Mock tracking can now distinguish delivery refused from returned. See TEST-20261206-002 and the WC-014 handover.
+
+## 2026-12-06 · WC-031
+
+Added WooCommerce display filters for full, short and variation descriptions. They recognize literal tag entities, including double-encoded and numeric forms. WordPress sanitizes converted tags and attributes. Product records and the catalog import were left intact. Confirmed the formatting on the imported KZ AZ09 Pro ear hooks page.

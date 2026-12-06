@@ -31,6 +31,6 @@ $link=P\render_pasted('&lt;a href=&quot;/shop/&quot; data-editor-note=&quot;priv
 check_format(str_contains($link,'href="/shop/"') && !str_contains($link,'data-editor-note'),'allowed link and attribute filtering');
 $img=P\render_pasted('&lt;img src=&quot;https://example.invalid/photo.png&quot; alt=&quot;Fixture&quot;&gt;');
 check_format(!str_contains($img,'<img'),'external pasted image did not introduce a request');
-$document='&lt;html&gt;&lt;head&gt;&lt;title&gt;Editor metadata&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;Specifications&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;';
+$document='&lt;!DOCTYPE html&gt;&lt;!-- copied document --&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;Editor metadata&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;Specifications&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;';
 check_format(P\render_pasted($document)==='<h2>Specifications</h2>','pasted document renders its body without a duplicate page title');
 wp_reset_postdata();

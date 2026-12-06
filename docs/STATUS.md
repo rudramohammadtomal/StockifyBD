@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-031 is READY_FOR_REVIEW. Short, full and variation descriptions support pasted formatting in the local storefront. The KZ AZ09 Pro product rendered real headings, bold text and lists. See the [product formatting handover](handover/20261206-WC-031-pasted-product-formatting.md).
+
 WC-014 is READY_FOR_REVIEW on the existing WC-015 branch. Finance staff matched delivered and refused mock consignments to signed payout evidence, tested partial delivery and preserved Woo inventory and unpaid order state. The owner selected the full launch catalog with staff supply verification. See the [WC-014 handover](handover/20261206-WC-014-mock-cod-reconciliation.md).
 
 WC-030 is READY_FOR_REVIEW on the existing WC-015 branch. The mobile product and guest checkout changes at `887b793` passed the 320, 390, 768 and 1440 px product checks and the local COD and catalog regressions. The [December 6 progress report and handover](handover/20261206-WC-030-mobile-storefront.md) covers completed features, local mock evidence and launch decisions.

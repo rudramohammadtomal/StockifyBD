@@ -83,3 +83,7 @@ Product identity and price precede the gallery on phones. Quantity and Add to ca
 ### WC-014
 
 Finance staff can record collection and payout evidence for delivered, refused or partially delivered mock COD parcels. The screen flags mismatched cash, fees or net payouts, tracks units awaiting inspection and retains each correction. A changed source-to-order line must be verified before dispatch.
+
+### WC-031
+
+The storefront renders headings, lists, tables, emphasis and links pasted into product descriptions as text. Existing catalog entries benefit immediately when viewed.
