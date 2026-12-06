@@ -98,6 +98,10 @@ if ($phase === 'pretty') {
     $t=get_term($ids['brand']); $old_term=get_term_link($t);
     wp_update_term($t->term_id,$t->taxonomy,['slug'=>'current-brand']);
     $destination = get_post($ids['old']);
+    $missing = '/unregistered-fixture-url';
+    expect_search(S\alias_destination($missing) === '', 'Unexpected missing alias');
+    $negative = wp_cache_get('notoptions','options');
+    expect_search(!isset($negative[S\alias_option($missing)]),'A random miss populated the negative option cache');
     $manual = home_url('/earlier-guide/');
     expect_search(S\remember_alias($manual,$destination),'Manual redirect rejected');
     expect_search(!S\remember_alias(home_url('/track-order/'),$destination),'Reserved old URL accepted');

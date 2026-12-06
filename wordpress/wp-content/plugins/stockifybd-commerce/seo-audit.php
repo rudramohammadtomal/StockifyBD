@@ -51,7 +51,8 @@ function audit_batch(string $type,int $limit,int $offset): array {
     $stale = 0;
     foreach ($aliases as $key) {
         $alias = get_option($key);
-        if (!alias_destination($alias['path'])) $stale++;
+        // An editor can remove a mapping between the sampled key list and this read.
+        if ($alias && !alias_destination((string)($alias['path'] ?? ''))) $stale++;
     }
     $recent = [];
     for ($days=0;$days<7;$days++) {

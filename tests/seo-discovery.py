@@ -1,6 +1,7 @@
 """Run actual search, sitemap and redirect requests only on the marked disposable HPOS fixture."""
 import json
 import os
+import socket
 import subprocess
 import time
 import urllib.error
@@ -17,7 +18,10 @@ assert site.parent.parent == root / '.local' and site.parent.name.startswith('hp
 assert (site.parent/'fixture-marker').read_text().strip() == 'stockifybd-wc002-offline-v1'
 assert not (site/'wp-content/plugins/stockifybd-courier').exists()
 php = root/'.local/wc-lab/php/php.exe'
-base = 'http://127.0.0.1:8896'
+with socket.socket() as listener:
+    listener.bind(('127.0.0.1',0))
+    address = '127.0.0.1:'+str(listener.getsockname()[1])
+base = 'http://'+address
 
 def wp(*args):
     result = subprocess.run([php,root/'.local/wp-cli.phar','--path='+str(site),*args],capture_output=True,encoding='utf-8')
@@ -47,7 +51,7 @@ class Head(HTMLParser):
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args): return None
 def fetch(url,redirects=True):
-    assert urllib.parse.urlsplit(url)[:2] == ('http','127.0.0.1:8896'), url
+    assert urllib.parse.urlsplit(url)[:2] == ('http',address), url
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),*([] if redirects else [NoRedirect()]))
     try: response = opener.open(url,timeout=20)
     except urllib.error.HTTPError as error: response = error
@@ -57,7 +61,7 @@ def fetch(url,redirects=True):
 @contextmanager
 def server(public):
     env=dict(os.environ,SBD_SEARCH_PUBLIC_FIXTURE='yes' if public else 'no')
-    with subprocess.Popen([php,'-S','127.0.0.1:8896','-t',site,site/'index.php'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as process:
+    with subprocess.Popen([php,'-S',address,'-t',site,site/'index.php'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as process:
         try:
             time.sleep(.6)
             assert process.poll() is None, 'Fixture port occupied'
@@ -77,16 +81,18 @@ def check_headers(url,public=True):
     assert noindex != public and ('noindex' in headers.get('X-Robots-Tag','')) != public,(url,head.meta.get('robots'),headers.get('X-Robots-Tag'))
     return head,body
 
-urls = wp('eval-file','tests/seo-fixture.php','seed')
 # The lab normally forbids indexing. Only this disposable server process can simulate public visibility.
 config = site/'wp-config.php'
 original = config.read_text()
 marker = "define('WP_ENVIRONMENT_TYPE', 'local');"
 assert original.count(marker)==1 and "define('WP_HTTP_BLOCK_EXTERNAL', true);" in original
-config.write_text(original.replace(marker,"define('WP_ENVIRONMENT_TYPE', PHP_SAPI === 'cli-server' && getenv('SBD_SEARCH_PUBLIC_FIXTURE') === 'yes' ? 'production' : 'local');"))
+assert original.count("define('WP_HOME', 'http://127.0.0.1:8896');")==1
+local_config=original.replace("define('WP_HOME', 'http://127.0.0.1:8896');","define('WP_HOME', '"+base+"');")
+config.write_text(local_config.replace(marker,"define('WP_ENVIRONMENT_TYPE', PHP_SAPI === 'cli-server' && getenv('SBD_SEARCH_PUBLIC_FIXTURE') === 'yes' ? 'production' : 'local');"))
 guard=site/'wp-content/mu-plugins/seo-fixture-offline.php'
 guard.write_text("<?php add_filter('pre_http_request',static fn()=>new WP_Error('fixture_offline'),PHP_INT_MAX); add_filter('pre_wp_mail','__return_false',PHP_INT_MAX); add_filter('action_scheduler_allow_async_request_runner','__return_false');")
 try:
+    urls = wp('eval-file','tests/seo-fixture.php','seed')
     with server(False):
         head,_=check_headers(urls['sourced'],False)
         assert head.canonical == [urls['sourced']]

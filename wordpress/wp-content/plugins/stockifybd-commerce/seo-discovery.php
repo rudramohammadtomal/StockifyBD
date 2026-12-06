@@ -109,8 +109,12 @@ add_action('edited_term',static function ($id,$tt,$taxonomy) {
 
 function alias_destination(string $key): string {
     if ($key === '') return '';
-    $record = get_option(alias_option($key));
-    if (!$record || ($record['path'] ?? '') !== $key) return '';
+    // get_option() caches every missing key. Keep random 404 URLs out of persistent negative caches.
+    global $wpdb;
+    $stored = $wpdb->get_var($wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",alias_option($key)));
+    if (!is_string($stored)) return '';
+    $record = maybe_unserialize($stored);
+    if (!is_array($record) || ($record['path'] ?? '') !== $key || !is_string($record['target'] ?? null)) return '';
     $object = target($record['target']);
     if (!listed($object) || meta($object,'canonical')) return '';
     $url = object_url($object);
