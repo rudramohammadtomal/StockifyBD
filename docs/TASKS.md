@@ -34,6 +34,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
+| WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | IN_PROGRESS | Codex / feat/WC-015-store-pages |
 
 ## Acceptance details
 
@@ -129,3 +130,5 @@ WC-015 claimed by Codex at 2026-12-04T15:48:05.9270943Z on feat/WC-015-store-pag
 WC-030 claimed by Codex at 2026-12-06T10:10:41+00:00 from e128f76 on the existing storefront review branch. Keep the tested base and avoid adding another branch before integration.
 
 WC-014 claimed by Codex at 2026-12-06T10:44:10+00:00 on the existing WC-015 branch, base c03671c. Owner selected COD reconciliation, delivered and refused mock orders, the full launch catalog and staff verification of sourced items before dispatch.
+
+WC-031 claimed by Codex at 2026-12-06T11:01:28+00:00 on the existing storefront branch from 9ca013e. Render pasted HTML from product descriptions without changing stored catalog content.
