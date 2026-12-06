@@ -71,3 +71,7 @@ Implemented seven bilingual editor-owned pages, checkout and footer links, a bra
 ## 2026-12-06 · WC-030
 
 Reviewed the existing Woo templates and measured the AirPods demo product before changing the theme. Kept Woo's price, rating, stock, quantity, notices and variation rendering. Changed their placement, simplified the checkout header and reused the existing bilingual policy links. Verified optional zoom on touch and hover and inspected desktop, mobile and checkout screenshots. The storefront launcher's first start briefly timed out before serving the baseline. The local demo then completed the checks. No vendor, database schema or order handling changes.
+
+## 2026-12-06 · WC-014
+
+The owner selected COD reconciliation and a full-catalog launch. Added a finance-only screen linked from the Order desk, exact BDT calculations and separate statement and payout evidence. Captured booked quantities and bound supply confirmation to the sourced items. Mock tracking can now distinguish delivery refused from returned. See TEST-20261206-002 and the WC-014 handover.

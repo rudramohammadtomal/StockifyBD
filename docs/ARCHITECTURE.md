@@ -33,7 +33,7 @@ Status: initial direction only. Complete during WC-001 through WC-003. Master gu
 | Checkout and shipping | TBD | Woo + custom shipping rules | TBD |
 | Shipment booking | TBD | Courier adapter + durable intent | TBD |
 | Tracking access/timeline | TBD | Plugin-owned sanitized cache | TBD |
-| Payout reconciliation | TBD | Verified carrier records + staff review | TBD |
+| Payout reconciliation | Courier plugin, mock finance reviews | Staff statement matched to booked consignment and unique payout batch/line | HPOS-safe, integer BDT paisa, append-only corrections |
 | Marketing event outbox | TBD | Consent + Woo milestone | TBD |
 | SEO metadata | TBD | One selected provider | TBD |
 | Media/inode audit | TBD | WP attachment metadata + filesystem counts | TBD |
@@ -82,3 +82,5 @@ Order desk exposes local booking entry points. The courier plugin validates role
 The Courier plugin authorizes the virtual `/track-order/` route and selects allowlisted display fields from Woo order CRUD and the saved shipment ledger. The theme renders a standalone English or Bangla page using local assets. Schema v3 adds one InnoDB row per guest order with unique indexed token and session digests. One conditional update consumes each link. The tracking handler has no booking, lookup or scheduler call.
 
 WC-012 schema v4 adds an indexed due time, source watermark, terminal window, retry fields and optional mock hub codes. Receipt processing and polling share transactional normalization under the parcel row lock. A distinct Action Scheduler group serializes read-only mock polling for the single account. An authorized stale view can enqueue a coalesced wake.
+
+WC-014 stores immutable finance review revisions per mock consignment and permanently associates each (batch reference, payout line) pair with one shipment. Writers lock the booked shipment inside an InnoDB transaction. A stale form cannot overwrite another staff member's review, and a replay of the identical revision is harmless. New bookings freeze line IDs, product/variation IDs and quantities. Earlier bookings retain a null manifest; finance must check the original dispatch record for the first review. Unknown collections and settlements remain unknown until entered. Collection, quoted/actual fees and signed settlement use integer paisa. Reviews and inspected return counts have no Woo payment, completion, stock, refund or pickup side effects.

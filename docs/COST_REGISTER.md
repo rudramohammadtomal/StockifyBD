@@ -61,3 +61,5 @@ WC-012 uses the bundled Action Scheduler, existing MariaDB and project-owned PHP
 WC-015 uses the existing WooCommerce/WordPress runtime, bundled optional PHP OPcache and project-owned assets. Four small self-contained HTML error files cover server failures. No image derivatives were generated and no service fee or subscription was introduced. The upstream nginx Windows build (two-clause BSD license) was used only in an isolated local test and is excluded from Git and the storefront.
 
 WC-030 uses project-owned theme styles, the system font and WooCommerce's bundled gallery and checkout. The changes add no runtime package, paid service, external asset request or subscription.
+
+WC-014 uses the existing WooCommerce HPOS store, MariaDB and project-owned courier plugin. Two local InnoDB tables hold revisions and payout line identities. One booking row also stores its item manifest. No service fee, subscription, new runtime dependency or file per financial transaction.

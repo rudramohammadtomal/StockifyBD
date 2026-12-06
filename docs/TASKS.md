@@ -17,7 +17,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | READY_FOR_REVIEW | Codex / feat/WC-012-mock-tracking-sync |
 | WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
-| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | IN_PROGRESS | Codex / feat/WC-015-store-pages |
+| WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
 | WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | TODO | — |
 | WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |

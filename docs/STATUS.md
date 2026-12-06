@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-014 is READY_FOR_REVIEW on the existing WC-015 branch. Finance staff matched delivered and refused mock consignments to signed payout evidence, tested partial delivery and preserved Woo inventory and unpaid order state. The owner selected the full launch catalog with staff supply verification. See the [WC-014 handover](handover/20261206-WC-014-mock-cod-reconciliation.md).
+
 WC-030 is READY_FOR_REVIEW on the existing WC-015 branch. The mobile product and guest checkout changes at `887b793` passed the 320, 390, 768 and 1440 px product checks and the local COD and catalog regressions. The [December 6 progress report and handover](handover/20261206-WC-030-mobile-storefront.md) covers completed features, local mock evidence and launch decisions.
 
 WC-015 is READY_FOR_REVIEW on `feat/WC-015-store-pages`, based on WC-012 at `c541018`. The current local storefront uses orange and white. Seven bilingual customer pages, true missing-page responses and local web-server error fallbacks passed verification. The measured median empty-cache mobile load fell from 1.46 s to 1.07 s on loopback. See the [store pages and performance handover](handover/20261204-WC-015-store-pages.md). Publication, refund payout timing and representative hosting checks are pending.

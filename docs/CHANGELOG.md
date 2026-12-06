@@ -79,3 +79,7 @@ Added bilingual About, Terms, Returns, Cookies, Delivery and payment, Contact an
 ### WC-030
 
 Product identity and price precede the gallery on phones. Quantity and Add to cart stay together, with expandable delivery information. A successful add links directly to guest checkout and checkout links back to the cart. The theme uses system type and the native Woo gallery, variations and forms.
+
+### WC-014
+
+Finance staff can record collection and payout evidence for delivered, refused or partially delivered mock COD parcels. The screen flags mismatched cash, fees or net payouts, tracks units awaiting inspection and retains each correction. A changed source-to-order line must be verified before dispatch.

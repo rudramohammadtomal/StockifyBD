@@ -95,9 +95,12 @@ try:
     record(dict(d,collected='1.234'),400)
     assert 'Awaiting Payout' in record(d)
     settled=settlement(d,'1000.50','TEST-LINE-1')
+    code,second_form,_=page(other,review+'&parcel='+str(cases['delivered']['id']))
+    assert code==200
+    second_settlement=dict(settled,finance_nonce=token(second_form,'finance_nonce'))
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         f1=pool.submit(record,settled)
-        f2=pool.submit(record,settled,200,other,post.replace(':8896',':8897'))
+        f2=pool.submit(record,second_settlement,200,other,post.replace(':8896',':8897'))
         assert all('Matched' in f.result() for f in [f1,f2])
     record(dict(settled,fees='90.00'),409)
     print('PASS delivered: BDT 1070.50 collected - 70.00 fees = 1000.50 payout; concurrent replay, stale correction and permissions',flush=True)
