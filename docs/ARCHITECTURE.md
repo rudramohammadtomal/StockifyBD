@@ -88,3 +88,7 @@ WC-014 stores immutable finance review revisions per mock consignment and perman
 ## WC-016 search discovery
 
 The commerce plugin supplies one document canonical, robots and Open Graph policy. The WooCommerce renderer owns the structured-data graph. WordPress core owns sitemap pagination and XML rendering. Post and term metadata store merchant overrides. Redirects point to current objects by ID. The seven rotating UTC counters contain no request URLs. A bounded optional daily WP-Cron check shares its implementation with the on-demand WP-CLI audit. See [editor and operator guidance](SEARCH_DISCOVERY.md).
+
+## WC-018 service records
+
+The commerce plugin stores each service case in a non-public WordPress post linked to its Woo order. Case writes and privacy erasure share a per-order lock. One bounded, re-encoded photo is stored with the case. Woo CRUD owns orders and refunds. The finance screen reads the optional mock reconciliation ledger. See [WC-018 handover](handover/WC-018-returns-and-finance.md) for roles, retention and rollback.

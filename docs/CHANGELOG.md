@@ -99,3 +99,5 @@ Added search and sharing controls for products, articles, pages, categories and 
 WC-032 adds a six-result search dropdown, cart quantity and device preference, scroll restoration, a redesigned account dashboard, editable Browse navigation and product-specific discovery previews.
 
 WC-017 limits product photo derivatives to three Woo sizes, prevents storefront thumbnail generation, adds a read-only file budget report and hardens duplicate image imports under concurrency.
+
+WC-018 adds private item-level return, warranty and complaint requests under Woo order details, a support inspection workflow and a read-only operational finance screen. Commerce plugin 0.10.0.

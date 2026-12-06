@@ -208,3 +208,7 @@ WC-032 final verification, 7 December 2026. The combined -Shopping -CheckoutRace
 ## TEST-20261207-001 · WC-017
 
 The local HPOS media suite and catalog comparison exited 0. The first importer regression failed because system Python lacked Pillow. The installed bundled Python with Pillow 13 reproduced a concurrent duplicate write on Windows. Six runs after the fix passed using generated image bytes and mocked HTTP. The responsive product check passed at 320, 390, 768 and 1440 px. The CLI confirmed its 95% stop exit code, audit read-only output and a shard dry run. [Exact commands, measurements and test limits](handover/20261207-WC-017-media-budget.md).
+
+## TEST-20261207-002 · WC-018
+
+The combined offline claims and finance run and the final standalone claims run both exited 0. Delivered payout BDT 1,000.50 and refused debit BDT 130.00 appeared in the finance view. Defect replacement, unopened return, stale/duplicate handling, photo permissions, erasure and unchanged sourced stock passed. [WC-018 handover](handover/WC-018-returns-and-finance.md) contains commands, versions and evidence limits.

@@ -3,11 +3,11 @@ namespace StockifyBD\Commerce\Staff;
 
 defined('ABSPATH') || exit;
 
-const CAPS = ['view','details','manual','confirm','pack','notes','book','reconcile'];
+const CAPS = ['view','details','manual','confirm','pack','notes','book','reconcile','claims'];
 function install_roles(): void {
     $roles = [
         'sbd_fulfillment' => ['Fulfillment agent',['view','details','confirm','pack','notes','book']],
-        'sbd_support' => ['Customer support',['view','details','manual','notes']],
+        'sbd_support' => ['Customer support',['view','details','manual','notes','claims']],
         'sbd_inventory' => ['Inventory staff',[]],
         'sbd_content' => ['Marketing and content',[]],
         'sbd_finance' => ['Finance and reconciliation',['view','reconcile']],
@@ -24,10 +24,10 @@ function install_roles(): void {
         $role = get_role($slug);
         if ($role) foreach (CAPS as $cap) $role->add_cap('sbd_orders_' . $cap);
     }
-    update_option('sbd_staff_version',3,false);
+    update_option('sbd_staff_version',4,false);
 }
 add_action('admin_init', static function () {
-    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 3) install_roles();
+    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 4) install_roles();
 });
 add_filter('woocommerce_prevent_admin_access', static function ($prevent) {
     return $prevent && !current_user_can('sbd_orders_view') && !current_user_can('edit_products');

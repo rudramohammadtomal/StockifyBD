@@ -69,3 +69,5 @@ WC-031 uses the existing WordPress HTML sanitization and parser. No new paid ser
 WC-016 adds project-owned PHP and a post template to the existing WordPress/WooCommerce installation. No additional package, service, paid account, AI API, tracking pixel or per-product file is required. Native metadata, small database options and existing Media Library images supply the feature.
 
 WC-017 uses WordPress/WooCommerce hooks, WP-CLI and the catalog importer’s existing Pillow dependency. No optimizer service, storage subscription, worker schedule or per-request disk cache. Hosting quota, filesystem headroom and any cost of future capacity remain unverified.
+
+WC-018 uses WooCommerce, WordPress and the local PHP image extension. No new subscription, third-party storage, queue or mandatory plugin. Evidence increases database and backup size, with one bounded photo per case.

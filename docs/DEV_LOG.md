@@ -99,3 +99,7 @@ WC-032 final review, 7 December 2026. Recorded final test results and local revi
 ## WC-017 · 7 December 2026
 
 Used the current WC-032 branch from 4f600bf to preserve pending integration. Measured the catalog and added media controls to commerce plugin 0.9.0. The offline worker test reproduced a Windows PermissionError during concurrent publication to the same digest. Fixed the downloader and verified six repeated races. No live import, catalog regeneration or external cleanup.
+
+## WC-018 · Private service cases and order finance
+
+Built item claims and staff review inside the existing commerce plugin. Used Woo order and refund APIs, synchronized claim writes and erasure, and reused the WC-014 ledger for finance. Tested ownership, staff access and the confirmed return policy in disposable stores. See [WC-018 handover](handover/WC-018-returns-and-finance.md).

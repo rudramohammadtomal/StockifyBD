@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-018 is READY_FOR_REVIEW on the existing local storefront branch. Private item claims, inspection and refund or replacement outcomes, and a role-restricted COD finance view passed the offline HPOS tests. WC-019 is next. See the [WC-018 handover](handover/WC-018-returns-and-finance.md).
+
 WC-017 is READY_FOR_REVIEW on the existing local storefront branch. The WordPress webroot contains 31,375 filesystem entries, including 20,659 in uploads. Product image generation, concurrent import reuse, quota checks and dry-run cleanup passed local verification. The hosting quota is unknown. See the [WC-017 handover](handover/20261207-WC-017-media-budget.md).
 
 WC-032 is READY_FOR_REVIEW on the local feat/WC-032-shopping-experience branch, based on WC-016 at 9777912. The browser shopping checks and disposable account, COD and stock-concurrency tests passed. See the [shopping handover, screenshots and catalog audit](handover/WC-032-shopping.md).

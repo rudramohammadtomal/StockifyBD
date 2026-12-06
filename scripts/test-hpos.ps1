@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -88,6 +88,11 @@ try {
             python tests/staff-bookings.py
             if ($LASTEXITCODE) { throw 'WC-010 staff booking checks failed' }
         }
+    }
+    if ($Claims) {
+        $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
+        python tests/service-claims.py
+        if ($LASTEXITCODE) { throw 'Private service claims checks failed' }
     }
     if ($Finance) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
