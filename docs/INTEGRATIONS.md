@@ -77,3 +77,5 @@ WC-014 uses explicit local mock tracking samples for refusal, return and partial
 WC-016 renders search and sharing information locally with WordPress and WooCommerce. Manufacturer links are optional outbound navigation for readers. Audits do not contact a manufacturer, Google, an AI provider or the courier. Google validation and Search Console submission require a separate decision for an approved public site.
 
 WC-019 adds the project-owned StockifyBD Marketing mock. It stores approved first/last campaign labels and one internal OrderPlaced event for a consented native COD checkout. The fixture flag is SBD_MARKETING_MOCK. The exact source/medium/campaign allowlist is SBD_CAMPAIGNS. Meta and GA4 remain deferred. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
+
+WC-020 owner decision: count COD Purchase at the first staff confirmation of availability, including sourcing verification when required. The event is server-side and consent-gated. Placement, dispatch, delivery and settlement do not trigger another Purchase. No live provider access authorized.

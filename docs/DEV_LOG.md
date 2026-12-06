@@ -107,3 +107,5 @@ Built item claims and staff review inside the existing commerce plugin. Used Woo
 ## WC-019 · Optional campaign measurement
 
 Continued from db8bb25 on the existing local storefront branch. Added a separate marketing plugin and reused the cookie policy page and the classic COD checkout. The mock has an explicit enable switch, a registered campaign allowlist, bounded retention and a revocable event queue. Tested customer choices, restore and worker recovery with synthetic orders. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
+
+WC-020 started from adb53a8. Recorded the confirmed COD Purchase milestone before implementation. The first staff confirmation is the business occurrence. No payment or courier change.
