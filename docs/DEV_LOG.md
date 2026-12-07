@@ -135,3 +135,5 @@ WC-022/WC-025 · Ran checkout, feed and cache checks from the verified ZIP and t
 WC-024/WC-023 · Rehearsed resumable full-catalog import and point-in-time recovery on two disposable MariaDB databases. WC-033 · Replaced the six-product homepage section with the native Woo rotating selection and progressive product cards. [Homepage handover](handover/WC-033-home-collection.md).
 
 WC-016 · Wrote and applied native Woo introductions for 218 brand terms and five category terms. Preserved separate imported archives, including three pairs sharing display names. [Editorial handover](handover/WC-016-collection-descriptions.md).
+
+WC-013 · Reviewed the two owner-provided guides and added an offline request/response checker. No runtime adapter, callback registration, account access or live booking was enabled.

@@ -1,6 +1,6 @@
 # Steadfast merchant API requirements for StockifyBD
 
-Reviewed on 2026-12-04 for WC-009. The public SDK describes API v1. StockifyBD has no merchant-specific response samples or approved live access. The local provider returns StockifyBD fixture data and does not use the SDK as a dependency. [Pinned Steadfast SDK](https://github.com/steadfast-it/SteadFast-Laravel-Package/tree/6322bb0c84eea33b34cf97d734a6c181428ad97c)
+Historical SDK inventory reviewed on 2026-12-04 for WC-009. The public SDK describes API v1. The owner subsequently supplied a signed-in REST guide summary and a community-based webhook guide. [Dated contract, sample results and remaining gaps](handover/WC-013-merchant-guides.md). No account response or live access was used. The local provider returns StockifyBD fixture data and does not use the SDK as a dependency. [Pinned Steadfast SDK](https://github.com/steadfast-it/SteadFast-Laravel-Package/tree/6322bb0c84eea33b34cf97d734a6c181428ad97c)
 
 | Operation | Public evidence | Evidence required before enabling a merchant adapter |
 | --- | --- | --- |

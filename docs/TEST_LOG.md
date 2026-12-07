@@ -270,3 +270,5 @@ TEST-WC025-005 · Packaged private tracking, COD checkout concurrency and courie
 TEST-WC016-005 · The disposable -CollectionDescriptions run verified 223 native terms after dry-run, apply and repeat, including preservation of one prior Bangla merchant edit. The three manufacturer links also passed a separate HTTP check on the original local preview. TEST-WC025-006 · The packaged mock staff booking test passed on 11 distinct invoices.
 
 TEST-WC016-006 · The independent offline -Seo suite exited 0. Public-mode brand controls, sourced product offers, private and filtered routes, search metadata, native sitemap, redirects and scheduled audits passed.
+
+TEST-WC013-001 · The supplied booking example passed required-field checks. Both supplied community webhook payloads were classified as unverified. Synthetic REST checks passed including identity mismatches, history duplicates, approval-pending and return-progress cases. [Scope and command](handover/WC-013-merchant-guides.md).

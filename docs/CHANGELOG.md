@@ -119,3 +119,5 @@ Marketing 0.4.1 · Verify the advertised variation is actually selectable at its
 Commerce 0.12.0 adds an editable 100-product homepage collection, local search-interest selections and progressive product cards. The import and recovery harness now verifies the full product-only catalog in a disposable HPOS store.
 
 WC-016 · Added editable bilingual copy to every local brand archive and buying guides to five categories. No runtime dependency or schema change.
+
+WC-013 · Added an offline checker for sanitized Steadfast samples. Recurring cost added: BDT 0.

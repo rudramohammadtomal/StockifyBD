@@ -16,7 +16,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | DONE | Codex / feat/WC-010-staff-bookings |
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | DONE | Codex / feat/WC-012-mock-tracking-sync |
-| WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | BLOCKED | Merchant-specific contract and redacted samples pending · see docs/STEADFAST_API.md |
+| WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | BLOCKED | Dated REST guide checked locally; redacted account responses and actual webhook settings pending · TEST-WC013-001 |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | DONE | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
 | WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | READY_FOR_REVIEW | Codex / feat/WC-016-search-discovery · TEST-20261206-005 |
@@ -178,3 +178,7 @@ WC-016 brand archive follow-up claimed by Codex at 2026-12-07 14:36:46Z from 499
 WC-016 editorial acceptance · 218/218 brand archives and five category guides verified on the local preview. READY_FOR_REVIEW on the storefront branch. [Handover](handover/WC-016-collection-descriptions.md).
 
 WC-016 product reference follow-up claimed by Codex on feat/WC-032-shopping-experience. Verify three exact model references from manufacturers and apply them through the existing local product source field.
+
+WC-024 catalog copy follow-up from ca80733. Owner confirmed the imported service warranty and requested replacing the previous retailer name with StockifyBD. Audit all imported listing fields, preserve exact warranty text, retain private preimages and verify the full result.
+
+WC-013 offline contract follow-up claimed on feat/WC-032-shopping-experience. Compare both dated owner-supplied guides, distinguish documented REST shapes from community callback examples, and verify sample handling without contacting Steadfast.

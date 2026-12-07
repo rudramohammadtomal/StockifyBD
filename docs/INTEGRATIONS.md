@@ -83,3 +83,5 @@ WC-020 owner decision: count COD Purchase at the first staff confirmation of ava
 WC-020 adds SBD_META_MOCK for a local/staging simulation on top of SBD_MARKETING_MOCK. Browser eventID and server event_id share the same occurrence. The worker builds a CAPI-shaped envelope with synthetic source fields and classifies mock acknowledgments. [Configuration, contract references and limits](handover/WC-020-meta-mock.md).
 
 WC-021 implements local product catalog generation only. Source-after-order items use available for order, selected variations use the same ID as ViewContent, AddToCart and Purchase, and a variable landing page uses the parent group. No Meta data source or GA4 integration was connected. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+WC-013 now has the dated merchant REST guide and a separate webhook reference with community examples. Account evidence and callback enablement remain pending. [Verified documentation versus runtime evidence](handover/WC-013-merchant-guides.md).
