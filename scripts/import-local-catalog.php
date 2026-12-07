@@ -29,11 +29,12 @@ if (!$headers || !in_array('Meta: _stockifybd_catalog_id',$headers,true) || in_a
 $mapping = (new StockifyBD_Catalog_Columns())->columns($headers);
 $mapping['Brands'] = 'brand_ids';
 $mapping['GTIN, UPC, EAN, or ISBN'] = 'global_unique_id';
+require_once __DIR__.'/catalog-retailer-name.php';
 add_filter('woocommerce_product_import_process_item_data', static function($data) {
     $allowed = array_fill_keys(['p','br','strong','b','em','i','ul','ol','li','h2','h3','h4','table','thead','tbody','tr','th','td','blockquote'], []);
     foreach (['description','short_description'] as $field) {
         $text = preg_replace('~<(script|style)\b[^>]*>.*?</\1>~is','',$data[$field] ?? '');
-        $data[$field] = str_replace(['[',']'],['&#91;','&#93;'],wp_kses($text, $allowed));
+        $data[$field] = str_replace(['[',']'],['&#91;','&#93;'],stockifybd_catalog_retailer_name(wp_kses($text, $allowed)));
     }
     return $data;
 });
