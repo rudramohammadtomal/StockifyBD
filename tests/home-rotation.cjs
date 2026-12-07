@@ -41,6 +41,23 @@ module.exports = async ({send,value,pause,dest}) => {
         await value('document.querySelector(".home-blocks h2").scrollIntoView(); true');
         await pause(250);
         await shot('wc033-collection-'+device);
+        if (device==='desktop') {
+            // Interrupt one deferred request, keep the product links usable, then retry in place.
+            const last='.sbd-home-batch:last-child';
+            await send('Network.setBlockedURLs',{urls:['*wc-ajax=sbd_home_cards*']});
+            try {
+                await value('document.querySelector("'+last+'").scrollIntoView();true');
+                await wait('!!document.querySelector("'+last+' .sbd-retry")');
+                assert.ok(await value('!!document.querySelector("'+last+' a[href]")'));
+            } finally {
+                await send('Network.setBlockedURLs',{urls:[]});
+            }
+            // The previous group may also have entered the prefetch margin.
+            await value('document.querySelectorAll(".sbd-retry").forEach(button=>button.click());true');
+            await wait('!document.querySelector("'+last+'").hasAttribute("data-batch")');
+            assert.deepEqual(await ids(),current);
+            console.log('PASS interrupted card request preserved links and retry restored the selected products');
+        }
         const n=await value('document.querySelectorAll(".sbd-home-batch").length');
         for (let i=0;i<n;i++) {
             await value('document.querySelectorAll(".sbd-home-batch")['+i+'].scrollIntoView();true');
@@ -57,5 +74,20 @@ module.exports = async ({send,value,pause,dest}) => {
         previous=current;
         console.log('PASS',device,'100 distinct products, fresh reload, exact local model and three category picks, all batches, prices and native actions, no overflow');
     }
-    await send('Network.clearBrowserCookies');
+    await send('Emulation.setScriptExecutionDisabled',{value:true});
+    try {
+        await send('Page.navigate',{url:'about:blank'});
+        await send('Page.navigate',{url:home});
+        await wait('!!document.querySelector(".sbd-home-collection noscript a")');
+        const fallback=await value('document.querySelector(".sbd-home-collection noscript a").href');
+        assert.equal(new URL(fallback).origin,new URL(home).origin);
+        await send('Page.navigate',{url:fallback});
+        await wait('document.readyState==="complete" && document.querySelectorAll(".sbd-home-collection .price").length===100');
+        assert.equal(new Set(await ids()).size,100);
+        assert.equal(await value('document.querySelectorAll(".sbd-home-batch").length'),0);
+        console.log('PASS script-disabled navigation reached 100 distinct fully priced product cards');
+    } finally {
+        await send('Emulation.setScriptExecutionDisabled',{value:false});
+        await send('Network.clearBrowserCookies');
+    }
 };

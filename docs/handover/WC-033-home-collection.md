@@ -19,3 +19,5 @@ Run `scripts/update-local-home-collection.php` with local WP-CLI to replace only
 [Desktop preview](wc033-home-desktop.png) · [Mobile product grid](wc033-collection-mobile.png).
 
 On the disposable MariaDB store, `scripts/test-hpos.ps1 -HomeCollection -Pages` passed the normal COD checkout, page defaults and small-catalog cases. Products with no entered price are excluded. Explicitly free products (price zero), unmanaged stock and backorders are eligible. Hiding or selling out a product removed it from the selection, and a changed price appeared on a freshly rendered card. An initial run exposed a Woo lookup row with a zero minimum for an item with no entered price. The corrected eligibility check distinguishes that case by verifying a nonempty stored price.
+
+The browser also simulated a failed deferred request. Product links remained usable and retry filled in the same selected cards in place. With JavaScript disabled in Chrome, the homepage fallback link opened a fully rendered list of 100 distinct products with prices.

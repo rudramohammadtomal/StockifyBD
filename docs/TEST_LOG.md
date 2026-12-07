@@ -256,3 +256,5 @@ TEST-WC022-002 · Bundled -Feed -NginxCacheTest passed two isolated guests, curr
 TEST-WC024-002 / TEST-WC023-003 · Full staged product CSV imported, resumed, rerun and restored successfully. All 9,698 items and both mock orders reconciled. [Reproduction and cutoff evidence](handover/WC-024-local-catalog-migration.md).
 
 TEST-WC033-001 · Desktop/mobile visits, reloads, complete card rendering, mobile cart and no-script prices passed. [Results and timings](handover/WC-033-home-collection.md).
+
+TEST-WC033-002 · Chrome preserved product links after an interrupted batch, retry restored the selected cards, mobile cart worked and script-disabled navigation reached 100 distinct fully priced products. Exit 0. TEST-WC025-002 · Two builds of the homepage candidate produced the same SHA-256 and the package verification passed. [Bundle evidence](handover/WC-025-release-readiness.md).

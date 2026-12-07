@@ -40,3 +40,5 @@ Run `./scripts/test-hpos.ps1 -Marketing` to verify opt-in and denial, private pa
 WC-020 extends the -Marketing suite with actual Chrome event observation, the simulated CAPI receiver, matching product and variation identifiers, a real synthetic guest checkout and a delivered sample from the mock courier. The suite verifies no duplicate Purchase and no Purchase under declined consent.
 
 Run the HPOS fixture with -Feed to compare feed rows with concrete checkout and browser/server events, and run python tests/validate-local-feed.py after regenerating the full demo feed.
+
+WC-033 · On the original local preview, run `node tests/storefront-preview.cjs --home-rotation` for visits and refreshes, category picks, mobile cart, failed card requests and shopping without scripts. On the disposable HPOS lab, run `scripts/test-hpos.ps1 -HomeCollection -Pages` for a small catalog, empty versus zero prices, hidden products and fresh prices. [Acceptance evidence](handover/WC-033-home-collection.md).

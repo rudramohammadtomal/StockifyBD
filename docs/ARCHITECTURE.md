@@ -96,3 +96,5 @@ The commerce plugin stores each service case in a non-public WordPress post link
 WC-020 schema v2 keeps the event ID primary key and order/event uniqueness. Nullable order IDs allow multiple pre-order occurrences. Withdrawal still cascades from the existing consent table. WP-CLI explicitly upgrades v1. The server-only checkout event uses a grant-bound key for a Woo cart attempt. [Migration and rollback](handover/WC-020-meta-mock.md).
 
 WC-021 generates a local RSS file through WP-CLI, outside the WordPress webroot. Product data comes from Woo getters, stable catalog IDs are shared with marketing events, and the feed uses the order desk’s source-after-order rule. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+The homepage shortcode samples Woo parent product IDs without replacement. The shared short-lived cache holds only eligible IDs. Each visit chooses independently, with optional priority SKUs and category matches in the first 12. Woo supplies fresh prices and native purchase actions. Deferred batches recheck visibility and stock. [Implementation and editor settings](handover/WC-033-home-collection.md).
