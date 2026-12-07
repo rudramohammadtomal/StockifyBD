@@ -127,3 +127,5 @@ WC-024 · Imported product descriptions now use StockifyBD and retain original w
 WC-023 · Added a local encrypted backup/restore acceptance test for orders, catalog data, site files and mock courier state. The storefront runtime is unchanged.
 
 WC-024 · Added a repeatable local rollback test for retailer-name edits and documented recovery when a merchant has since edited a description.
+
+WC-023 · The offline recovery suite now verifies encrypted restoration of all imported product photos alongside the existing catalog and order recovery tests.

@@ -143,3 +143,5 @@ WC-024 · Applied the owner-approved retailer rename and verified every changed 
 WC-023 · Added an encrypted handoff to the existing disposable HPOS restore. The ordinary and encrypted paths both passed on the pushed storefront package. Live bookings stayed disabled.
 
 WC-024 · Added a disposable-fixture entry point for the real retailer-name updater and exercised rollback after a merchant edit. [Resume instructions](handover/WC-024-retailer-name.md).
+
+WC-023 · Completed encrypted drills for the imported database and independently for the complete catalog photo archive. Kept every backup, photo and test key outside Git. The private staging and independently stored backup exercise remains open.

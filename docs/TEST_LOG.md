@@ -280,3 +280,7 @@ TEST-WC023-004 · -BundleCommit fdd8291 -Recovery and -BundleCommit fdd8291 -Enc
 TEST-WC023-005 · The encrypted drill with the editorial fixture exited 0. The recovered brand description, warranty, manufacturer reference and original order state matched the snapshot. Later order and brand edits remained only on the source.
 
 TEST-WC024-004 · The packaged -RetailerRollback fixture exited 0. It rejected a damaged ledger, preserved a later merchant edit at listing 52, kept the completed 50-row batch, reversed the partial next batch and passed retry, repeat and reapply on 53 synthetic listings. [Command and observations](handover/WC-024-retailer-name.md).
+
+TEST-WC023-006 · `python tests/catalog-media-recovery.py --encrypted` exited 0. All 20,355 catalog photos matched their original import digests after authenticated recovery. Wrong key and altered envelope were rejected. [Full results and timings](handover/WC-023-offline-recovery.md).
+
+TEST-WC023-007 · `scripts/test-hpos.ps1 -BundleCommit fdd8291 -EncryptedRecovery -CatalogMigration` exited 0. Both COD orders, shipment states, the backup cutoff and all 9,698 products and variations matched, including catalog copy, prices and inventory. [Sizes, signatures and command](handover/WC-023-offline-recovery.md).

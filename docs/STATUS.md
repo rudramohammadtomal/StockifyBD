@@ -1,6 +1,6 @@
 # StockifyBD project status
 
-The private feature branch contains all five commits through [fdd8291](https://github.com/rudramohammadtomal/StockifyBD/commit/fdd8291024245d3d64dda4035e867edd05dd61ab). Its retailer-name handover matches the local file. The subsequent WC-023 encrypted fixture passed locally. [Recovery handover](handover/WC-023-offline-recovery.md).
+The private feature branch contains all five commits through [fdd8291](https://github.com/rudramohammadtomal/StockifyBD/commit/fdd8291024245d3d64dda4035e867edd05dd61ab). The retailer-name handover on GitHub was verified against the local copy at push time. Subsequent WC-023 encrypted tests recovered both synthetic COD orders, all 9,698 imported products and variations, and all 20,355 catalog photos locally. Off-site retrieval and hosting acceptance remain open. [Recovery handover](handover/WC-023-offline-recovery.md).
 
 The owner confirmed the imported six-month service warranty. All 6,776 affected listings now use StockifyBD. A disposable rollback test preserved a later merchant edit and the original copy backup. [Verification and private backup](handover/WC-024-retailer-name.md).
 
