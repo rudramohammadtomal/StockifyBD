@@ -121,3 +121,5 @@ Commerce 0.12.0 adds an editable 100-product homepage collection, local search-i
 WC-016 · Added editable bilingual copy to every local brand archive and buying guides to five categories. No runtime dependency or schema change.
 
 WC-013 · Added an offline checker for sanitized Steadfast samples. Recurring cost added: BDT 0.
+
+WC-024 · Imported product descriptions now use StockifyBD and retain original warranty wording. Product costs, prices and inventory received no edits.

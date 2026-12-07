@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The owner confirmed the imported six-month service warranty. All 6,776 affected listings now use StockifyBD. [Verification and private backup](handover/WC-024-retailer-name.md).
+
 WC-013 verified the owner-supplied REST example offline. Both webhook examples remain unverified by the merchant dashboard. Live integration is blocked on account evidence. [Contract handover](handover/WC-013-merchant-guides.md).
 
 All 218 local Woo brand archives and five priority categories have editable bilingual descriptions. Every brand URL passed the content check. [Collection evidence and previews](handover/WC-016-collection-descriptions.md).

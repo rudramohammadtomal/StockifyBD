@@ -182,3 +182,5 @@ WC-016 product reference follow-up claimed by Codex on feat/WC-032-shopping-expe
 WC-024 catalog copy follow-up from ca80733. Owner confirmed the imported service warranty and requested replacing the previous retailer name with StockifyBD. Audit all imported listing fields, preserve exact warranty text, retain private preimages and verify the full result.
 
 WC-013 offline contract follow-up claimed on feat/WC-032-shopping-experience. Compare both dated owner-supplied guides, distinguish documented REST shapes from community callback examples, and verify sample handling without contacting Steadfast.
+
+WC-024 retailer rename · READY_FOR_REVIEW. All 6,776 affected listings verified against the saved preimages. TEST-WC024-003.

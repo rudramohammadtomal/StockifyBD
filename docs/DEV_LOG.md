@@ -137,3 +137,5 @@ WC-024/WC-023 · Rehearsed resumable full-catalog import and point-in-time recov
 WC-016 · Wrote and applied native Woo introductions for 218 brand terms and five category terms. Preserved separate imported archives, including three pairs sharing display names. [Editorial handover](handover/WC-016-collection-descriptions.md).
 
 WC-013 · Reviewed the two owner-provided guides and added an offline request/response checker. No runtime adapter, callback registration, account access or live booking was enabled.
+
+WC-024 · Applied the owner-approved retailer rename and verified every changed listing. Six-month service warranties stay in the imported product copy. [Handover](handover/WC-024-retailer-name.md).

@@ -272,3 +272,5 @@ TEST-WC016-005 · The disposable -CollectionDescriptions run verified 223 native
 TEST-WC016-006 · The independent offline -Seo suite exited 0. Public-mode brand controls, sourced product offers, private and filtered routes, search metadata, native sitemap, redirects and scheduled audits passed.
 
 TEST-WC013-001 · The supplied booking example passed required-field checks. Both supplied community webhook payloads were classified as unverified. Synthetic REST checks passed including identity mismatches, history duplicates, approval-pending and return-progress cases. [Scope and command](handover/WC-013-merchant-guides.md).
+
+TEST-WC024-003 · Local retailer rename verified against every backed-up field, all 6,776 listings. All 6,496 previously detected six-month service warranties remain. Full 9,698-record catalog reconciliation passed. [Commands and backup](handover/WC-024-retailer-name.md).
