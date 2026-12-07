@@ -36,6 +36,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
 | WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC033-001 |
 
 ## Acceptance details
 
@@ -155,3 +156,15 @@ WC-020 local mock acceptance passed. See [browser, server and COD evidence](hand
 WC-021 feed scope claimed 2026-12-07T08:05:24.860686+00:00 from f06ca83 on the existing storefront branch. Local feed generation, variation/event ID parity, source-after-order availability, atomic output and validation. Live integrations disabled.
 
 WC-021 passed the full local catalog audit and the disposable -Feed suite. See [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+WC-025 follow-up claim by Codex on feat/WC-032-shopping-experience from 8515318 at 2026-12-07 12:52 UTC. Install the verified review bundle in the isolated HPOS fixture and test through normal shop and checkout entry points. Host acceptance remains open.
+
+WC-015 follow-up claim by Codex on feat/WC-032-shopping-experience from 8515318 at 2026-12-07 12:54 UTC. Apply the owner’s two-day callback decision to bilingual policy defaults and verify the local preview while preserving native page edits.
+
+WC-023 local follow-up claim by Codex on feat/WC-032-shopping-experience from 8515318 at 2026-12-07 12:56 UTC. Restore and verify the full private catalog image manifest in a separate empty directory. Host and off-site recovery remain pending.
+
+WC-021 follow-up by Codex on feat/WC-032-shopping-experience from 5486072 at 2026-12-07 12:59 UTC. Correct one observed catalog link that opens group 487 for variation 9515. Verify the full feed against the same variation matching rules as the live page renderer, using local data and mock events only.
+
+WC-022 local follow-up by Codex on feat/WC-032-shopping-experience at 2026-12-07 13:04 UTC. Verify private Woo routes and immutable content-addressed public photos through a loopback Nginx proxy. No staging host exists yet.
+
+WC-024 local follow-up by Codex on feat/WC-032-shopping-experience from 89461ae at 2026-12-07 13:07 UTC. Rehearse the prepared product-only Woo CSV import, pause/resume and restore on an isolated MariaDB store with HPOS. The demo is read-only for this exercise.

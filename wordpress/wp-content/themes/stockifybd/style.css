@@ -376,3 +376,5 @@ h1,h2,h3{line-height:1.13}
 #campaign-choice button{min-height:44px;padding:.65rem 1rem;border:1px solid var(--accent);border-radius:.6rem;color:var(--accent);background:#fff;font:inherit;font-weight:600;cursor:pointer}
 #campaign-choice button:hover{background:var(--accent);color:#fff}
 @media(max-width:32rem){#campaign-choice form{display:grid}#campaign-choice button{width:100%}}
+
+.sbd-home-collection .sbd-photo-space{display:block;aspect-ratio:1;background:#faf7f4;border-radius:.75rem}.sbd-home-collection .sbd-home-batch[data-batch] li.product{padding-bottom:4rem}

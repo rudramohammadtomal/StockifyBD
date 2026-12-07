@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection)
 $ErrorActionPreference = 'Stop'
 if ($Feed) { $Marketing=$true }
 if ($NginxCacheTest) { $CachePolicy=$true }
@@ -124,6 +124,16 @@ try {
         python tests/marketing-consent.py
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
     }
+    if ($CatalogMigration) {
+        $staging = Join-Path $lab '.local/catalog-import'
+        New-Item -ItemType Directory -Path $staging | Out-Null
+        Copy-Item -LiteralPath "$cache/catalog-import/products.csv" -Destination "$staging/products.csv"
+        foreach ($phase in 'one-batch','resume','complete-again') {
+            & $php -d memory_limit=768M "$cache/wp-cli.phar" "--path=$site" --user=fixture eval-file "$root/scripts/import-local-catalog.php" $phase
+            if ($LASTEXITCODE) { throw 'Disposable catalog import failed' }
+        }
+        Run-Wp eval-file "$root/tests/imported-catalog.php"
+    }
     if ($Recovery) {
         Run-Wp stockifybd courier install
         python tests/offline-recovery.py
@@ -145,6 +155,7 @@ try {
         python tests/cod-finance.py
         if ($LASTEXITCODE) { throw 'Mock COD reconciliation tests failed' }
     }
+    if ($HomeCollection) { Run-Wp eval-file "$root/tests/home-collection-fixture.php" }
     if ($Media) { Run-Wp eval-file "$root/tests/media-fixture.php" }
     if ($Shopping) {
         node tests/storefront-preview.cjs --account-proof

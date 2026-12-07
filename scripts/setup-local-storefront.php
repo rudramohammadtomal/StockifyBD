@@ -27,7 +27,7 @@ if (!$page) {
     $id = wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>'stockifybd-home',
         'post_title'=>'Everyday tech essentials',
         'post_excerpt'=>'Browse headphones, speakers and accessories for your everyday setup.',
-        'post_content'=>"<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Shop the collection</h2>\n<!-- /wp:heading -->\n\n<!-- wp:shortcode -->\n[products limit=\"6\" columns=\"3\" orderby=\"date\" order=\"ASC\"]\n<!-- /wp:shortcode -->",
+        'post_content'=>"<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Shop the collection</h2>\n<!-- /wp:heading -->\n\n<!-- wp:shortcode -->\n[stockifybd_home_collection skus=\"T29\" categories=\"smart-watch,smartwatches\"]\n<!-- /wp:shortcode -->",
         'meta_input'=>['_stockifybd_seeded_home'=>1]], true);
     if (is_wp_error($id)) WP_CLI::error($id->get_error_message());
     $headphones = wc_get_product(wc_get_product_id_by_sku('STOCKIFY-DEMO-101'));

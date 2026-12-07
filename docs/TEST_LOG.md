@@ -252,3 +252,7 @@ TEST-WC021-002 · Baseline 1 mismatch in 278 variation URLs. Following the fix, 
 TEST-WC023-002 · python tests/catalog-media-recovery.py exited 0. Every restored WebP matched its original import digest. Backup 206.9 s; extraction and verification 251.2 s. [Details](handover/WC-023-offline-recovery.md).
 
 TEST-WC022-002 · Bundled -Feed -NginxCacheTest passed two isolated guests, current prices/stock, private responses and HTTP 304 for a content-addressed photo. [Command and scope](handover/WC-022-cache-and-performance.md).
+
+TEST-WC024-002 / TEST-WC023-003 · Full staged product CSV imported, resumed, rerun and restored successfully. All 9,698 items and both mock orders reconciled. [Reproduction and cutoff evidence](handover/WC-024-local-catalog-migration.md).
+
+TEST-WC033-001 · Desktop/mobile visits, reloads, complete card rendering, mobile cart and no-script prices passed. [Results and timings](handover/WC-033-home-collection.md).

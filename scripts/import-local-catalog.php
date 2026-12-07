@@ -1,9 +1,14 @@
 <?php
 // WP-CLI eval-file only. Read public product fields from a privately staged CSV.
-if (!defined('WP_CLI') || !WP_CLI || wp_get_environment_type() !== 'local' || home_url() !== 'http://127.0.0.1:8895' ||
-    !defined('DB_ENGINE') || DB_ENGINE !== 'sqlite' || !file_exists(WPMU_PLUGIN_DIR . '/stockifybd-local.php')) {
-    WP_CLI::error('Local StockifyBD demo required.');
-}
+$demo=home_url()==='http://127.0.0.1:8895' && defined('DB_ENGINE') && DB_ENGINE==='sqlite';
+$fixture=DB_NAME==='stockifybd_hpos_fixture' && home_url()==='http://127.0.0.1:8896' &&
+    getenv('SBD_LAB_SITE') && realpath(ABSPATH)===realpath(getenv('SBD_LAB_SITE')) &&
+    defined('WP_HTTP_BLOCK_EXTERNAL') && WP_HTTP_BLOCK_EXTERNAL && defined('DISABLE_WP_CRON') && DISABLE_WP_CRON &&
+    is_file(dirname(untrailingslashit(ABSPATH)).'/fixture-marker') &&
+    trim(file_get_contents(dirname(untrailingslashit(ABSPATH)).'/fixture-marker'))==='stockifybd-wc002-offline-v1';
+if (!defined('WP_CLI') || !WP_CLI || wp_get_environment_type()!=='local' || (!$demo && !$fixture) ||
+    !is_file(WPMU_PLUGIN_DIR.'/stockifybd-local.php')) WP_CLI::error('Guarded local StockifyBD store required.');
+$one_batch=$fixture && ($args[0] ?? '')==='one-batch';
 $dir = dirname(untrailingslashit(ABSPATH)) . '/.local/catalog-import';
 $file = $dir . '/products.csv';
 $lock = fopen($dir . '/catalog.lock','c');
@@ -17,6 +22,10 @@ class StockifyBD_Catalog_Columns extends WC_Product_CSV_Importer_Controller {
 $fp = fopen($file, 'rb');
 $headers = fgetcsv($fp, 0, ',', '"', '');
 fclose($fp);
+if (!$headers || !in_array('Meta: _stockifybd_catalog_id',$headers,true) || in_array('Images',$headers,true) ||
+    array_filter($headers,static fn($name)=>str_starts_with($name,'Meta:') && $name!=='Meta: _stockifybd_catalog_id')) {
+    WP_CLI::error('A prepared product-only CSV is required.');
+}
 $mapping = (new StockifyBD_Catalog_Columns())->columns($headers);
 $mapping['Brands'] = 'brand_ids';
 $mapping['GTIN, UPC, EAN, or ISBN'] = 'global_unique_id';
@@ -33,7 +42,7 @@ $pos = (int)get_option($key,0);
 $size = filesize($file);
 global $wpdb;
 while ($pos < $size) {
-    $wpdb->query('START TRANSACTION');
+    if ($wpdb->query('START TRANSACTION')===false) WP_CLI::error('Could not start catalog batch.');
     try {
         wp_defer_term_counting(true);
         $importer = new WC_Product_CSV_Importer($file, ['mapping'=>$mapping,'parse'=>true,'lines'=>50,'prevent_timeouts'=>false,'start_pos'=>$pos]);
@@ -43,9 +52,10 @@ while ($pos < $size) {
             throw new RuntimeException($err ? wp_strip_all_tags($err->get_error_message()) . ' ' . wp_json_encode($err->get_error_data()) : 'Unexpected update.');
         }
         wp_defer_term_counting(false);
-        $pos = $importer->get_file_position();
-        update_option($key,$pos,false);
-        $wpdb->query('COMMIT');
+        $next=$importer->get_file_position();
+        if ($next<=$pos || !update_option($key,$next,false)) throw new RuntimeException('Catalog checkpoint did not advance.');
+        if ($wpdb->query('COMMIT')===false) throw new RuntimeException('Catalog batch commit failed.');
+        $pos=$next;
     } catch (Throwable $error) {
         $wpdb->query('ROLLBACK');
         WP_CLI::error($error->getMessage());
@@ -54,5 +64,6 @@ while ($pos < $size) {
     wp_cache_flush();
     unset($importer);
     gc_collect_cycles();
+    if ($one_batch) break;
 }
-WP_CLI::success('Staged catalog consumed.');
+WP_CLI::success($pos>=$size?'Staged catalog consumed.':'Disposable fixture paused at a committed batch.');

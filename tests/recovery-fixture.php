@@ -4,7 +4,7 @@ use StockifyBD\Courier;
 
 global $wpdb;
 $phase=$args[0] ?? '';
-$database=$phase==='seed' ? 'stockifybd_hpos_fixture' : 'stockifybd_recovery_fixture';
+$database=in_array($phase,['seed','after-backup','verify-source'],true) ? 'stockifybd_hpos_fixture' : 'stockifybd_recovery_fixture';
 if (DB_NAME!==$database || wp_get_environment_type()!=='local' || !getenv('SBD_LAB_SITE') ||
     realpath(ABSPATH)!==realpath(getenv('SBD_LAB_SITE')) || !WP_HTTP_BLOCK_EXTERNAL || !DISABLE_WP_CRON ||
     trim(file_get_contents(dirname(ABSPATH).'/fixture-marker'))!=='stockifybd-wc002-offline-v1') WP_CLI::error('Isolated fixture required.');
@@ -40,11 +40,26 @@ if ($phase==='seed') {
     if ($upload['error']) WP_CLI::error($upload['error']);
     update_option('sbd_recovery_sample',[$orders,_wp_relative_upload_path($upload['file'])],false);
     wp_schedule_single_event(time()-10,'sbd_recovery_heartbeat');
-} elseif ($phase!=='verify') WP_CLI::error('Unexpected recovery phase.');
+} elseif ($phase==='after-backup') {
+    [$orders]=get_option('sbd_recovery_sample');
+    $prior=wc_get_order($orders['booked']);
+    $items=array_values($prior->get_items());
+    $late=wc_create_order();
+    $late->set_status('on-hold');
+    $late->set_currency('BDT');
+    $late->set_payment_method('cod');
+    $late->add_product($items[0]->get_product(),1);
+    $late->calculate_totals();
+    $late->save();
+    $prior->update_meta_data('_sbd_recovery_late_edit','post-backup');
+    $prior->save();
+    echo (int)$late->get_id();
+    return;
+} elseif (!in_array($phase,['verify','verify-source'],true)) WP_CLI::error('Unexpected recovery phase.');
 
 [$orders,$upload]=get_option('sbd_recovery_sample');
 [$table,$events]=Courier\tables();
-$snapshot=['orders'=>[]];
+$snapshot=['orders'=>[], 'order_ids'=>wc_get_orders(['type'=>'shop_order','return'=>'ids','limit'=>-1,'orderby'=>'ID','order'=>'ASC'])];
 foreach ($orders as $state=>$id) {
     $order=wc_get_order($id);
     if (!$order || ! $order->has_status('on-hold') || $order->get_date_paid() || $order->get_payment_method()!=='cod' ||
@@ -55,6 +70,11 @@ foreach ($orders as $state=>$id) {
     $row['calls']=(int)$wpdb->get_var($wpdb->prepare("SELECT calls FROM {$wpdb->prefix}sbd_mock_carrier_receipts WHERE invoice=%s",$row['invoice']));
     $row['pending']=(bool)as_has_scheduled_action(Courier\JOB,[(int)$row['id']],Courier\GROUP);
     if ($row['calls']!==($state==='booked'?1:0) || $row['pending']!==($state==='queued')) WP_CLI::error('Unexpected mock receipt or queue state.');
+    $row['lines']=[];
+    foreach ($order->get_items() as $item) {
+        $row['lines'][]=[$item->get_product_id(),$item->get_variation_id(),$item->get_quantity(),$item->get_total()];
+    }
+    $row['late_edit']=$order->get_meta('_sbd_recovery_late_edit');
     $snapshot['orders'][$id]=$row;
 }
 $snapshot['events']=(int)$wpdb->get_var("SELECT COUNT(*) FROM $events");

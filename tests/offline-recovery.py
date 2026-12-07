@@ -25,7 +25,7 @@ source_db, target_db = 'stockifybd_hpos_fixture', 'stockifybd_recovery_fixture'
 
 def wp(path, *args):
     return subprocess.check_output([php, cache/'wp-cli.phar', '--path='+str(path), *args],
-                                   cwd=root, env=dict(os.environ, SBD_LAB_SITE=str(path)), text=True, timeout=120).strip()
+                                   cwd=root, env=dict(os.environ, SBD_LAB_SITE=str(path)), text=True, timeout=600).strip()
 
 def digest(path):
     with path.open('rb') as stream:
@@ -35,6 +35,8 @@ def proof(path, mode):
     return json.loads(wp(path, 'eval-file', 'tests/recovery-fixture.php', mode))
 
 assert not subprocess.check_output([bin_dir/'mariadb.exe', *sql_args, '-N', target_db, '-e','SHOW TABLES'], env=sql_env).strip()
+catalog_input = lab/'.local/catalog-import/products.csv'
+catalog = json.loads(wp(source,'eval-file','tests/imported-catalog.php')) if catalog_input.is_file() else None
 baseline = proof(source, 'seed')
 backup = lab/'backup'
 backup.mkdir()
@@ -42,12 +44,25 @@ dump = backup/'database.sql'
 with dump.open('xb') as out:
     subprocess.run([bin_dir/'mariadb-dump.exe', *sql_args, '--single-transaction', '--quick',
                     '--skip-add-drop-table','--skip-lock-tables',source_db], env=sql_env, stdout=out, check=True)
+# Model an order and an edit arriving on the source after its database snapshot.
+late_id = int(wp(source, 'eval-file', 'tests/recovery-fixture.php', 'after-backup'))
+after_cutoff = proof(source, 'verify-source')
+if set(after_cutoff['order_ids']) - set(baseline['order_ids']) != {late_id}:
+    raise RuntimeError('Expected exactly one later order on the source.')
+changed = [key for key, row in after_cutoff['orders'].items() if row != baseline['orders'][key]]
+if len(changed) != 1 or after_cutoff['orders'][changed[0]]['late_edit'] != 'post-backup':
+    raise RuntimeError('Expected one later edit to an existing source order.')
 assets = backup/'store.zip'
 manifest = {}
 with ZipFile(assets,'x',ZIP_DEFLATED) as package:
-    for rel in ('plugins/stockifybd-commerce','plugins/stockifybd-courier','themes/stockifybd','mu-plugins','uploads'):
+    project_plugins = sorted(p.relative_to(source/'wp-content').as_posix()
+                             for p in (source/'wp-content/plugins').glob('stockifybd-*') if p.is_dir())
+    for rel in [*project_plugins,'themes/stockifybd','mu-plugins','uploads']:
         base = source/'wp-content'/rel
         for file in sorted(base.rglob('*')):
+            if file == source/'wp-content/mu-plugins/marketing-settings.php':
+                # This switch belongs to the source fixture and deliberately rejects any restored DB.
+                continue
             if file.is_file():
                 name = file.relative_to(source).as_posix()
                 manifest[name] = digest(file)
@@ -88,3 +103,12 @@ wp(target,'cron','event','run','sbd_recovery_heartbeat')
 assert wp(target,'option','get','sbd_recovery_heartbeat_count')=='1'
 assert baseline==proof(target,'verify')
 print('PASS restored scheduled heartbeat ran once; booked receipt, pending shipment, media and unpaid COD amounts match the source',flush=True)
+
+if proof(source, 'verify-source') != after_cutoff:
+    raise RuntimeError('Restore or cron activity changed the source store.')
+print('PASS one post-backup order and one later order edit stayed on the source; the restore matched the cutoff and left its source untouched', flush=True)
+
+if catalog is not None:
+    if json.loads(wp(target,'eval-file','tests/imported-catalog.php')) != catalog:
+        raise RuntimeError('Full restored catalog differs from the original.')
+    print(f"PASS all {catalog['mapped']} restored products and variations matched source IDs, Woo IDs, SKU, parents, prices and stock settings",flush=True)

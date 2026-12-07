@@ -115,3 +115,5 @@ WC-022 · Commerce 0.11.0 protects personalized store responses and revalidates 
 Commerce 0.11.1 · Clarified the two-day call, cancellation, paid-return refund and optional substitute on four bilingual store pages.
 
 Marketing 0.4.1 · Verify the advertised variation is actually selectable at its feed destination. Report nonmatching listings for merchant review.
+
+Commerce 0.12.0 adds an editable 100-product homepage collection, local search-interest selections and progressive product cards. The import and recovery harness now verifies the full product-only catalog in a disposable HPOS store.

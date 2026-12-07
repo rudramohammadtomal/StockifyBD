@@ -131,3 +131,5 @@ WC-021 · Found one imported variation opening the parent group without a select
 WC-023 · Verified an independent local restore of all 20,355 product photos using the private import manifest. No uploads or archives entered Git. [Measured result](handover/WC-023-offline-recovery.md).
 
 WC-022/WC-025 · Ran checkout, feed and cache checks from the verified ZIP and tested the optional Nginx server snippet at loopback. The owner confirmed no staging site exists yet.
+
+WC-024/WC-023 · Rehearsed resumable full-catalog import and point-in-time recovery on two disposable MariaDB databases. WC-033 · Replaced the six-product homepage section with the native Woo rotating selection and progressive product cards. [Homepage handover](handover/WC-033-home-collection.md).

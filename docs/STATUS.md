@@ -1,5 +1,9 @@
 # StockifyBD project status
 
+The homepage samples up to 100 eligible products per visit. The first 12 include available Bangladesh search-interest picks. Desktop and mobile checks covered rotation, deferred prices and adding to the cart. [Homepage and screenshots](handover/WC-033-home-collection.md).
+
+The full MariaDB import and cutoff restore passed for all 9,698 imported items. [Migration evidence](handover/WC-024-local-catalog-migration.md).
+
 Candidate 89461ae passed the packaged checkout, feed, two-guest Nginx and static asset checks. No private staging host exists yet. [Local candidate and host gates](handover/WC-025-release-readiness.md).
 
 The complete local catalog photo restore passed for all 20,355 images. Host recovery testing remains pending. [Measurements](handover/WC-023-offline-recovery.md).

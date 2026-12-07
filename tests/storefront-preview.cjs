@@ -8,7 +8,7 @@ fs.mkdirSync(dest, { recursive: true });
 const chrome = spawn(path.join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'), [
   '--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-pipe',
   '--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-  '--user-data-dir=' + ((process.argv.includes('--confirmation') || process.argv.includes('--campaign-choice') || process.argv.includes('--meta-proof')) && process.env.SBD_LAB_SITE ? path.join(path.dirname(process.env.SBD_LAB_SITE), 'receipt-preview') : path.join(root, '.local/wc004-preview'))
+  '--user-data-dir=' + ((process.argv.includes('--confirmation') || process.argv.includes('--campaign-choice') || process.argv.includes('--meta-proof')) && process.env.SBD_LAB_SITE ? path.join(path.dirname(process.env.SBD_LAB_SITE), 'receipt-preview') : path.join(root, process.argv.includes('--home-rotation') ? '.local/wc033-preview' : '.local/wc004-preview'))
 ], {windowsHide:true, stdio:['ignore','ignore','ignore','pipe','pipe']});
 let seq = 0, buffer = '';
 const pending = new Map();
@@ -43,6 +43,7 @@ async function verify() {
   if (process.argv.includes('--campaign-choice')) return require('./marketing-preview.cjs')({send,value,pause,dest});
   if (process.argv.includes('--account-proof')) return require('./shopping-account.cjs')({send,value,pause,dest});
   if (process.argv.includes('--shopping')) return require('./shopping-preview.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--home-rotation')) return require('./home-rotation.cjs')({send,value,pause,dest});
   if (process.argv.includes('--pages') || process.argv.includes('--performance')) {
     return require('./store-pages-preview.cjs')({send,value,pause,dest});
   }
