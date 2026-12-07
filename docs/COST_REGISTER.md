@@ -79,3 +79,5 @@ WC-020 adds no paid service, SDK or per-event file. Optional consented page even
 WC-021 uses PHP XMLWriter, the existing Woo catalog and local disk. One current output and a small lock file persist. Allow space for a second feed during replacement. No catalog hosting, upload API or subscription is required.
 
 WC-033 uses the existing WordPress database, WooCommerce cards and local theme. Staff can update priority SKUs and categories in the homepage editor. The public Bangladesh marketplace search list was checked manually. Recurring service cost added: BDT 0.
+
+WC-023 · The local encrypted rehearsal uses OpenSSL included in Git for Windows. No additional service, subscription or hosting cost. Actual off-host storage and key custody depend on the future host and owner-approved destination.

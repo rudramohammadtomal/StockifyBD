@@ -27,3 +27,19 @@ Run `python tests/catalog-media-recovery.py`. This read-only pass reads the priv
 ## Database cutoff with the full imported catalog
 
 The combined `-CatalogMigration -Recovery` run recovered 58,643,850 SQL bytes and 75 verified files in 53.5 seconds into a second local MariaDB store. Both mock HPOS orders, courier and cash ledgers, booked receipt, pending shipment, test media and scheduled heartbeat survived. The restored heartbeat ran once. One order created after backup and a later edit to a prior order remained only on the source. All 9,698 restored catalog products and variations then matched their original Woo IDs, import identities, parent relationships, SKUs, prices and stock settings. The separate full-photo restore covers the private imported images. An encrypted off-host restore on the future staging provider remains open.
+
+## Encrypted recovery rehearsal
+
+Use the marked HPOS lab with the saved storefront package. Run from the StockifyBD root with the existing pinned PHP, WooCommerce and MariaDB tools and OpenSSL 3 from Git for Windows:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit fdd8291 -EncryptedRecovery
+```
+
+The encryption step packages the consistent database dump, store media/code ZIP and their hash manifest. OpenSSL CMS encrypts this package with AES-256-GCM for a disposable RSA-3072 recipient using OAEP and SHA-256. Only the encrypted envelope is copied to the simulated transfer directory. A separately retained ciphertext digest verifies the retrieved copy; decryption writes to temporary staging and checks the OpenSSL exit status before opening any decrypted ZIP or importing any SQL. An unrelated key and a damaged copy must both fail first.
+
+The ordinary package recovery baseline exited 0. It recovered 77 files and 178,718 SQL bytes in 80.5 seconds. The first encrypted run also exited 0. Its envelope measured 385,360 bytes and the target recovered 77 files, 178,699 SQL bytes and both synthetic COD orders in 84.8 seconds. Durations cover the timed recovery step on loopback. Both runs preserved the booked receipt, one queued shipment, unpaid COD balances and the backup cutoff. The only scheduled action deliberately run during recovery was the test heartbeat.
+
+Temporary fixture keys, dumps and envelopes live on this one computer and are removed with the disposable lab. For hosting, the backup operator needs an approved destination distinct from the store, an independently preserved decryption key and a trusted copy of the expected ciphertext digest. Keep actual credentials and environment-specific WordPress configuration in their approved recovery system. Repeat retrieval on private staging and record custody, retention, backup interval and restore time before signing off. The fixture does not create a production key, register a backup job or upload data.
+
+The editorial regression used a bilingual brand term linked to the ordered product, a manufacturer reference and an explicit six-month warranty. An edit made to the brand after the snapshot remained on the source. The recovered product retained its original brand relationship, exact text, reference and undefined stock. The test checked the target DB was still empty after the invalid envelopes were rejected. The small editorial run recovered 77 files and 179,185 SQL bytes from a 385,844-byte envelope; the timed recovery step took 90.9 seconds.

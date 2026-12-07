@@ -123,3 +123,5 @@ WC-016 · Added editable bilingual copy to every local brand archive and buying 
 WC-013 · Added an offline checker for sanitized Steadfast samples. Recurring cost added: BDT 0.
 
 WC-024 · Imported product descriptions now use StockifyBD and retain original warranty wording. Product costs, prices and inventory received no edits.
+
+WC-023 · Added a local encrypted backup/restore acceptance test for orders, catalog data, site files and mock courier state. The storefront runtime is unchanged.

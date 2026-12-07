@@ -1,4 +1,5 @@
 """Restore a disposable HPOS store into a fresh database and WordPress directory."""
+import argparse
 import hashlib
 import json
 import os
@@ -33,6 +34,10 @@ def digest(path):
 
 def proof(path, mode):
     return json.loads(wp(path, 'eval-file', 'tests/recovery-fixture.php', mode))
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--encrypted', action='store_true')
+options = parser.parse_args()
 
 assert not subprocess.check_output([bin_dir/'mariadb.exe', *sql_args, '-N', target_db, '-e','SHOW TABLES'], env=sql_env).strip()
 catalog_input = lab/'.local/catalog-import/products.csv'
@@ -71,6 +76,15 @@ assert any(n.endswith('recovery-proof.txt') for n in manifest)
 inventory = backup/'manifest.json'
 inventory.write_text(json.dumps({'dump':digest(dump),'archive':digest(assets),'files':manifest}),encoding='utf-8')
 started = time.monotonic()
+if options.encrypted:
+    from encrypted_recovery import encrypted_handoff
+    recovered = encrypted_handoff(lab, backup)
+    # The target always reads these recovered copies. The source snapshot remains intact.
+    if subprocess.check_output([bin_dir/'mariadb.exe', *sql_args, '-N', target_db, '-e','SHOW TABLES'], env=sql_env).strip():
+        raise RuntimeError('Destination changed before authenticated restore.')
+    dump = recovered/'database.sql'
+    assets = recovered/'store.zip'
+    inventory = recovered/'manifest.json'
 restored = lab/'restored'
 restored.mkdir()
 (restored/'fixture-marker').write_text(marker)
@@ -108,7 +122,9 @@ if proof(source, 'verify-source') != after_cutoff:
     raise RuntimeError('Restore or cron activity changed the source store.')
 print('PASS one post-backup order and one later order edit stayed on the source; the restore matched the cutoff and left its source untouched', flush=True)
 
+print('PASS bilingual brand, product warranty, manufacturer reference and unmanaged inventory survived at cutoff; later brand edit stayed on the source',flush=True)
+
 if catalog is not None:
     if json.loads(wp(target,'eval-file','tests/imported-catalog.php')) != catalog:
         raise RuntimeError('Full restored catalog differs from the original.')
-    print(f"PASS all {catalog['mapped']} restored products and variations matched source IDs, Woo IDs, SKU, parents, prices and stock settings",flush=True)
+    print(f"PASS all {catalog['mapped']} restored products and variations matched source IDs, Woo IDs, SKU, parents, prices, stock settings, names and both descriptions",flush=True)

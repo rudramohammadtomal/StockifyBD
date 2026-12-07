@@ -22,6 +22,7 @@ global $wpdb;
 $last=0; $children=[]; $parents=[];
 $counts=['mapped'=>0,'variations'=>0,'tracked'=>0,'uncounted'=>0];
 $hash=hash_init('sha256');
+$copy_hash=hash_init('sha256');
 $status=['1'=>'publish','-1'=>'draft','0'=>'private','2'=>'pending'];
 function equal_amount($actual,$expected): bool {
     if ($expected==='') return $actual===null || $actual==='';
@@ -56,6 +57,9 @@ do {
             $children[]=[$key,$parent_skus[$parent]??0,$p->get_parent_id()];
             ++$counts['variations'];
         }
+        // Keep the order/stock signature stable and also compare exact saved merchant copy across restore.
+        hash_update($copy_hash,json_encode([$key,$p->get_name('edit'),$p->get_short_description('edit'),
+            $p->get_description('edit')],JSON_THROW_ON_ERROR)."\n");
         ++$counts['mapped']; ++$counts[$tracked?'tracked':'uncounted'];
         hash_update($hash,wp_json_encode([$key,$last,$p->get_type(),$p->get_sku('edit'),$p->get_parent_id(),
             $p->get_status('edit'),$p->get_stock_status('edit'),$p->get_manage_stock('edit'),$p->get_stock_quantity('edit'),
@@ -68,4 +72,5 @@ foreach ($children as [$key,$parent_key,$actual]) {
     if (($parents[$parent_key]??null)!==$actual) WP_CLI::error('Variation parent differs at source ID '.$key);
 }
 $counts['signature']=hash_final($hash);
+$counts['copy_signature']=hash_final($copy_hash);
 echo wp_json_encode($counts);

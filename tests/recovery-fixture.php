@@ -10,9 +10,19 @@ if (DB_NAME!==$database || wp_get_environment_type()!=='local' || !getenv('SBD_L
     trim(file_get_contents(dirname(ABSPATH).'/fixture-marker'))!=='stockifybd-wc002-offline-v1') WP_CLI::error('Isolated fixture required.');
 Courier\require_mock_mode();
 
+$description = "StockifyBD fixture with a six-month service warranty.\n\nপরীক্ষার পণ্য।";
+$brand_copy = "Recovery brand guide.\n\nব্র্যান্ডের পরিচিতি।";
+$late_brand_copy = $brand_copy."\n\nEdited after backup.";
+$source_url = 'https://manufacturer.example.invalid/recovery-model';
+
 if ($phase==='seed') {
     wp_set_current_user((int)get_users(['role'=>'administrator','fields'=>'ID','number'=>1])[0]);
     $product=new WC_Product_Simple();
+    $brand = wp_insert_term('Recovery fixture brand','product_brand',['description'=>$brand_copy]);
+    if (is_wp_error($brand)) WP_CLI::error('Could not create recovery fixture brand.');
+    $product->set_brand_ids([(int)$brand['term_id']]);
+    $product->set_description($description);
+    $product->update_meta_data('_sbd_search_source',$source_url);
     $product->set_name('Recovery sample');
     $product->set_regular_price('129');
     $product->save();
@@ -53,6 +63,10 @@ if ($phase==='seed') {
     $late->save();
     $prior->update_meta_data('_sbd_recovery_late_edit','post-backup');
     $prior->save();
+    $brand = get_term_by('slug','recovery-fixture-brand','product_brand');
+    if (!$brand || is_wp_error(wp_update_term($brand->term_id,'product_brand',['description'=>$late_brand_copy]))) {
+        WP_CLI::error('Could not exercise the later merchant edit.');
+    }
     echo (int)$late->get_id();
     return;
 } elseif (!in_array($phase,['verify','verify-source'],true)) WP_CLI::error('Unexpected recovery phase.');
@@ -77,6 +91,20 @@ foreach ($orders as $state=>$id) {
     $row['late_edit']=$order->get_meta('_sbd_recovery_late_edit');
     $snapshot['orders'][$id]=$row;
 }
+$booked_order = wc_get_order($orders['booked']);
+$line = array_values($booked_order->get_items())[0];
+$catalog_product = $line->get_product();
+$brand_ids = $catalog_product ? $catalog_product->get_brand_ids('edit') : [];
+if (count($brand_ids)!==1) WP_CLI::error('Restored product brand relationship mismatch.');
+$brand = get_term((int)$brand_ids[0], 'product_brand', OBJECT, 'raw');
+$expected_brand_copy = $phase==='verify-source' ? $late_brand_copy : $brand_copy;
+if (!$brand || is_wp_error($brand) || $brand->slug!=='recovery-fixture-brand' ||
+    $brand->description!==$expected_brand_copy || $catalog_product->get_description('edit')!==$description ||
+    $catalog_product->get_meta('_sbd_search_source')!==$source_url || $catalog_product->get_manage_stock()) {
+    WP_CLI::error('Restored merchant copy, manufacturer source or unmanaged stock mismatch.');
+}
+$snapshot['catalog'] = [$catalog_product->get_id(),$brand->term_id,$brand->description,
+    $catalog_product->get_description('edit'),$catalog_product->get_meta('_sbd_search_source')];
 $snapshot['events']=(int)$wpdb->get_var("SELECT COUNT(*) FROM $events");
 $snapshot['media']=hash_file('sha256',wp_get_upload_dir()['basedir'].'/'.$upload);
 $snapshot['currency']=get_woocommerce_currency();

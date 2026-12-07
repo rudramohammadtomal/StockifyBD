@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The private feature branch contains all five commits through [fdd8291](https://github.com/rudramohammadtomal/StockifyBD/commit/fdd8291024245d3d64dda4035e867edd05dd61ab). Its retailer-name handover matches the local file. The subsequent WC-023 encrypted fixture passed locally. [Recovery handover](handover/WC-023-offline-recovery.md).
+
 The owner confirmed the imported six-month service warranty. All 6,776 affected listings now use StockifyBD. [Verification and private backup](handover/WC-024-retailer-name.md).
 
 WC-013 verified the owner-supplied REST example offline. Both webhook examples remain unverified by the merchant dashboard. Live integration is blocked on account evidence. [Contract handover](handover/WC-013-merchant-guides.md).

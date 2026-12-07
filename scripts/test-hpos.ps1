@@ -1,5 +1,6 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions)
 $ErrorActionPreference = 'Stop'
+if ($EncryptedRecovery) { $Recovery=$true }
 if ($Feed) { $Marketing=$true }
 if ($NginxCacheTest) { $CachePolicy=$true }
 Set-Location (Join-Path $PSScriptRoot '..')
@@ -136,7 +137,9 @@ try {
     }
     if ($Recovery) {
         Run-Wp stockifybd courier install
-        python tests/offline-recovery.py
+        $recoveryArgs = @()
+        if ($EncryptedRecovery) { $recoveryArgs += '--encrypted' }
+        python tests/offline-recovery.py @recoveryArgs
         if ($LASTEXITCODE) { throw 'Offline recovery drill failed' }
     }
     if ($CachePolicy) {

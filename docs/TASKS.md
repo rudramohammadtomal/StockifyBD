@@ -184,3 +184,5 @@ WC-024 catalog copy follow-up from ca80733. Owner confirmed the imported service
 WC-013 offline contract follow-up claimed on feat/WC-032-shopping-experience. Compare both dated owner-supplied guides, distinguish documented REST shapes from community callback examples, and verify sample handling without contacting Steadfast.
 
 WC-024 retailer rename · READY_FOR_REVIEW. All 6,776 affected listings verified against the saved preimages. TEST-WC024-003.
+
+WC-023 follow-up claimed by Codex on feat/WC-032-shopping-experience from fdd8291 at 2026-12-07 15:06:36Z. Rehearse encrypted backup and authenticated restore of disposable HPOS data. Check wrong-key and damaged inputs before restoring, with all integrations offline.

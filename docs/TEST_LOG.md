@@ -274,3 +274,7 @@ TEST-WC016-006 · The independent offline -Seo suite exited 0. Public-mode brand
 TEST-WC013-001 · The supplied booking example passed required-field checks. Both supplied community webhook payloads were classified as unverified. Synthetic REST checks passed including identity mismatches, history duplicates, approval-pending and return-progress cases. [Scope and command](handover/WC-013-merchant-guides.md).
 
 TEST-WC024-003 · Local retailer rename verified against every backed-up field, all 6,776 listings. All 6,496 previously detected six-month service warranties remain. Full 9,698-record catalog reconciliation passed. [Commands and backup](handover/WC-024-retailer-name.md).
+
+TEST-WC023-004 · -BundleCommit fdd8291 -Recovery and -BundleCommit fdd8291 -EncryptedRecovery each exited 0. The encrypted run rejected an unrelated key and a modified envelope and recovered both synthetic COD orders and 77 verified files. [Evidence](handover/WC-023-offline-recovery.md).
+
+TEST-WC023-005 · The encrypted drill with the editorial fixture exited 0. The recovered brand description, warranty, manufacturer reference and original order state matched the snapshot. Later order and brand edits remained only on the source.

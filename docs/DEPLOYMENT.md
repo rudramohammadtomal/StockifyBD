@@ -76,3 +76,5 @@ For a public Nginx origin, the optional [static catalog photo and dynamic cache 
 The local WC-024/WC-023 rehearsal verified the full product-only catalog across import, resume and restore. Repeat the cutoff and restore drill with the actual staging host before scheduling public cutover. [Local measurements](handover/WC-023-offline-recovery.md).
 
 WC-016 release content includes native term descriptions and product source fields saved in the WordPress database. Rehearse the approved content transfer and recheck the real archive URLs on staging. The runtime ZIP alone contains no catalog copy. [Editorial coverage, source records and pending imported warranty review](handover/WC-016-collection-descriptions.md).
+
+WC-023 · The encrypted recovery rehearsal uses a single envelope containing the dump, site files and manifest. Verify the independent digest, decrypt to staging, check authentication and inventory, then import into the empty isolated target. [Local reproduction and outstanding hosting checks](handover/WC-023-offline-recovery.md).
