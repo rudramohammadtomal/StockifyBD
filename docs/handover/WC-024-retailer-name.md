@@ -17,3 +17,5 @@ From the repository root run the local WP-CLI against `wordpress` and `scripts/u
 The first 50 applied rows passed exact verification before the full run started. Use the eventual verification entry below to distinguish a completed run from an intermediate checkpoint.
 
 Full apply finished. The first 50 rows were already current and a further 6,726 were updated. The independent verify pass read all 6,776 originals and matched the exact expected bytes of every affected field. All 6,496 published parent listings with the six-month warranty phrase retained it. The catalog audit found zero visible former retailer mentions. The full source verifier reported zero differences for identity, stock, pricing, taxonomy and media on all 9,698 mapped products and variations.
+
+The regenerated private feed passed tests/validate-local-feed.py with 8,253 offers, 277 variations, 7,454 sourced items, 28,249,881 bytes and zero old retailer matches. The local JBL Live Buds 3 product page returned HTTP 200 with StockifyBD and the six-month service warranty.
