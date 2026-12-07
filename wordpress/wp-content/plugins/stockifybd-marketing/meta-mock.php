@@ -15,15 +15,8 @@ function product_view(\WC_Product $product): array {
     $id=$product->get_id();
     if (!$product instanceof \WC_Product_Variable) return ['content_type'=>'product','content_ids'=>[catalog_id($id)]];
     $group=['content_type'=>'product_group','content_ids'=>[catalog_id($id)]];
-    $attributes=[];
-    foreach ($product->get_variation_attributes() as $name=>$options) {
-        $key=wc_variation_attribute_name($name);
-        $value=isset($_GET[$key]) && is_string($_GET[$key]) ? wc_clean(wp_unslash($_GET[$key])) : '';
-        if ($value==='' || !in_array($value,$options,true)) return $group;
-        $attributes[$key]=$value;
-    }
-    $variation=$attributes ? \WC_Data_Store::load('product')->find_matching_product_variation($product,$attributes) : 0;
-    if (!$variation || get_post_status($variation)!=='publish') return $group;
+    $variation=selected_variation($product,wp_unslash($_GET));
+    if (!$variation) return $group;
     return ['content_type'=>'product','content_ids'=>[catalog_id($id,$variation)]];
 }
 

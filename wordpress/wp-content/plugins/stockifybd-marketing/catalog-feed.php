@@ -87,6 +87,10 @@ function row(\WC_Product $p,array &$stats): array {
     $description=plain($p->get_description() ?: $parent->get_short_description() ?: $parent->get_description(),5000);
     if ($title==='' || $description==='') return skip($stats,'missing_copy',$id);
     $url=$p->get_permalink();
+    if ($variant) {
+        parse_str((string)wp_parse_url($url,PHP_URL_QUERY),$selectors);
+        if (Marketing\selected_variation($parent,$selectors)!==$id) return skip($stats,'variation_link_selects_other_or_group',$id);
+    }
     $image_id=(int)$p->get_image_id();
     $image=$image_id?wp_get_attachment_url($image_id):false;
     if (!\StockifyBD\Commerce\Search\same_origin($url)) return skip($stats,'invalid_product_link',$id);

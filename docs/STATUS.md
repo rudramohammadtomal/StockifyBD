@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+Marketing 0.4.1 verified all 277 exported variation links. The current feed has 8,253 offers including 7,454 sourced after ordering. [Feed evidence and merchant correction](handover/WC-021-catalog-feed.md).
+
 The two-day availability callback is visible in both languages on the four affected local preview pages. [Policy decision and verification](handover/WC-015-availability-callback.md).
 
 WC-025 produced a verified local review bundle. Staging acceptance and owner signoff remain outstanding. [Release handover and outstanding decisions](handover/WC-025-release-readiness.md).

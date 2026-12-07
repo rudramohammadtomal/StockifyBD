@@ -49,6 +49,17 @@ if ($phase==='seed') {
         $ids[$case]=$p->save();
         if ($case==='discontinued') wp_set_object_terms($p->get_id(),'Discontinued','product_tag');
     }
+    // This imported shape has no selectable options. Woo gives its child the group URL.
+    $group=new WC_Product_Variable();
+    $group->set_name('Fixture group without options');
+    $group->set_description('Fixture description');
+    $group->set_brand_ids([$brand['term_id']]);
+    $group->set_image_id($photo);
+    $group->save();
+    $child=new WC_Product_Variation();
+    $child->set_parent_id($group->get_id());
+    $child->set_regular_price('150');
+    $ids['unselected-variation']=$child->save();
     echo wp_json_encode($ids);
     return;
 }

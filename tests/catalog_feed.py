@@ -24,6 +24,8 @@ def verify(wp, site, request, browser, info, parent, variant, server_rows):
     assert (counted['availability'],counted['condition'],counted['price'],counted['sale_price'])==('in stock','refurbished','995.00 BDT','875.50 BDT')
     assert rows[str(ids['out'])]['availability']=='out of stock'
     assert all(str(i) not in rows for key,i in ids.items() if key not in ('counted','out'))
+    assert stats['skipped']['variation_link_selects_other_or_group']>=1
+    assert ids['unselected-variation'] in stats['examples']['variation_link_selects_other_or_group']
     row=rows[str(variant)]
     assert str(parent) not in rows and row['item_group_id']==str(parent)
     assert row['availability']=='available for order' and row['image_link']==source['image_link'] and row['brand']=='Fixture brand'

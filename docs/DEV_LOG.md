@@ -125,3 +125,5 @@ WC-025 · Built and verified a scoped, reproducible local release archive. No de
 Roadmap checkpoint after WC-025: WC-013 awaits dated merchant documentation and sanitized responses for the account. The public SDK inventory and existing mock cannot establish actual receipt lookup or webhook guarantees. A separate staging target and launch authorization are also outstanding. No account password or secret is needed to review a redacted contract.
 
 WC-015 · Applied the two-day availability callback to English and Bangla pages and verified four existing local previews. [Policy handover](handover/WC-015-availability-callback.md).
+
+WC-021 · Found one imported variation opening the parent group without a selection. The feed and mock storefront now share Woo variation resolution. The complete store catalog is preserved. [Evidence](handover/WC-021-catalog-feed.md).

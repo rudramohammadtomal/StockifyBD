@@ -246,3 +246,5 @@ The first build caught a Windows line-ending discrepancy. Both corrected builds 
 TEST-WC025-002 · The package smoke check uses the existing portable PHP GD extension, requiring no Pillow install. After obtaining read access to the ignored local artifact, all 50 PHP files, three JavaScript files and three PNGs passed. Exit 0.
 
 TEST-WC015-AVAILABILITY · -Pages passed on fresh MariaDB/HPOS. Four local demo previews matched the original hashes, updated, returned the new copy on HTTP and then reported already current. [Commands](handover/WC-015-availability-callback.md).
+
+TEST-WC021-002 · Baseline 1 mismatch in 278 variation URLs. Following the fix, 277/277 matched. Full XML audit and disposable -Feed suite passed, including the no-attribute regression. [Commands](handover/WC-021-catalog-feed.md).

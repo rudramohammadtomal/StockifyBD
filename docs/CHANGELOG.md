@@ -113,3 +113,5 @@ WC-021 adds the private RSS product feed and the Product campaign page template.
 WC-022 · Commerce 0.11.0 protects personalized store responses and revalidates catalog prices and availability.
 
 Commerce 0.11.1 · Clarified the two-day call, cancellation, paid-return refund and optional substitute on four bilingual store pages.
+
+Marketing 0.4.1 · Verify the advertised variation is actually selectable at its feed destination. Report nonmatching listings for merchant review.
