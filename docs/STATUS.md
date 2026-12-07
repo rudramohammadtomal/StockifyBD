@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-025 produced a verified local review bundle. Staging acceptance and owner signoff remain outstanding. [Release handover and outstanding decisions](handover/WC-025-release-readiness.md).
+
 WC-024 reconciled all 9,698 imported product and variation IDs. The local URL map is complete. Original site permalinks were absent from the export. [Migration evidence](handover/WC-024-local-catalog-migration.md).
 
 WC-023 passed its isolated backup/restore and cron rehearsal. Merchant-specific reconciliation and host recovery evidence remain open. [Recovery handover](handover/WC-023-offline-recovery.md).

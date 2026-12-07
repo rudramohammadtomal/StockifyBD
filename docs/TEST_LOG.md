@@ -238,3 +238,7 @@ The -Recovery harness exited 0. It restored 69 checked files, two unpaid orders 
 ## TEST-WC024-001 · Original export and URL mapping
 
 All 9,698 source IDs, destination IDs and stock settings reconciled. Sample local HTTP product destinations passed. One parent/variation public URL is shared. No original permalinks were supplied. [Commands and counts](handover/WC-024-local-catalog-migration.md).
+
+## TEST-WC025-001 · Offline review package
+
+The first build caught a Windows line-ending discrepancy. Both corrected builds passed file-by-file Git blob checks with identical checksums. A secondary image lint initially lacked Pillow in the default interpreter. [Review package](handover/WC-025-release-readiness.md).

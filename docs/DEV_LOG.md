@@ -119,3 +119,5 @@ WC-022: Found missing private cache controls on anonymous cart and checkout. Imp
 WC-023 · Recovered a synthetic WooCommerce store into an independent database and clean WordPress tree. Both packed orders, the pending mock shipment and the existing receipt survived. [Runbook and limits](handover/WC-023-offline-recovery.md).
 
 WC-024 · Reused the existing full catalog verifier, compared the pre-import snapshot with the current demo and generated a Woo URL map. The catalog was read only. [Handover](handover/WC-024-local-catalog-migration.md).
+
+WC-025 · Built and verified a scoped, reproducible local release archive. No deployment or provider traffic. [Launch status](handover/WC-025-release-readiness.md).

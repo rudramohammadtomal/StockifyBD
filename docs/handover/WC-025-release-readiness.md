@@ -1,0 +1,16 @@
+# WC-025 · Local release review
+
+Production signoff is pending. From the StockifyBD root run `python scripts/build-review-bundle.py 3ab3e43`. Two builds of the same source commit produced an identical 172,729-byte ZIP with 63 files. The SHA-256 checksum was `27c389d4d07c1705bcb0c3d1cf1a0ff2bf9259721a0452e18416cf1ee29299c0`. Inspect the private local artifact at `.local/releases/StockifyBD-3ab3e43ba7f2.zip`. The builder checks every archived file against its tracked Git blob. The first attempt rejected a Windows line-ending conversion. Both builds passed after selecting LF for the archive operation.
+
+The bundle contains the custom theme and commerce, courier and marketing plugins. WordPress, WooCommerce, uploads, config, keys, store data and developer tooling are provisioned separately. The package is for review and does not activate plugins, publish products or enable integrations.
+
+| Before any production decision | Evidence or action still required |
+| --- | --- |
+| Customer-facing policies | Owner approval of refund method and payout deadline when a COD replacement is unavailable; publish approved wording only. |
+| Host and operations | Private staging target and access, actual renewal cost and quotas, encrypted off-host backup and restore, verified host cron, TLS and shared-cache bypass. Rehearse rollback and reconcile newer orders. |
+| Catalog | 9,698 source rows reconciled on the demo. Source permalinks were absent. Review redirects, one shared variation URL, outstanding feed identifiers and final host URLs. |
+| Courier | WC-013 needs a dated merchant contract and sanitized samples. Verify status and receipt semantics with separate approval. Keep live bookings, callbacks and side-effect workers disabled. |
+| Staging acceptance | Repeat guest COD, staff supplier confirmation, recovery, two isolated carts, tracking, customer policies, feeds and indexed/public URL tests on the approved staging environment. |
+| Release decision | Record reviewed commit, bundle checksum, acceptance results, owner signoff and rollback owner before scheduling deployment. Online payments and external advertising integrations stay deferred. |
+
+Current branch: `feat/WC-032-shopping-experience`. Local work after WC-020: WC-021 feed 157591c; WC-022 cache/privacy 26a8872; WC-023 recovery 60b6162; WC-024 migration 3ab3e43. The branch has not been pushed or merged as part of this work. The review package and private catalogs remain on this computer.

@@ -68,3 +68,5 @@ Review the [search checklist](SEARCH_DISCOVERY.md). Check the WordPress environm
 Apply the [WC-022 cache bypass rules and acceptance checks](handover/WC-022-cache-and-performance.md) at the host before enabling a shared cache. The PHP plugin alone cannot control responses a proxy serves before WordPress runs.
 
 The [local recovery drill and rollback sequence](handover/WC-023-offline-recovery.md) cover hybrid file/database recovery and prevention of side-effect replay. Record actual hosting and merchant evidence before release.
+
+Review the [WC-025 package and acceptance record](handover/WC-025-release-readiness.md) before proposing staging work. The generated ZIP contains only the project theme and three plugins. Runtime and data are separate.
