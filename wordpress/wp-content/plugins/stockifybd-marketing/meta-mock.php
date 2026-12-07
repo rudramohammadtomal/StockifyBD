@@ -2,6 +2,7 @@
 namespace StockifyBD\Marketing;
 use StockifyBD\Commerce\Search;
 defined('ABSPATH') || exit;
+require_once __DIR__.'/catalog-id.php';
 
 const META_EVENTS=['PageView','ViewContent','Search','AddToCart','InitiateCheckout','Purchase'];
 
@@ -9,8 +10,21 @@ function meta_mock(): bool {
     return defined('SBD_META_MOCK') && SBD_META_MOCK===true && ready();
 }
 
-function catalog_item(int $product,int $variation,int $quantity): array {
-    return ['id'=>(string)($variation ?: $product),'quantity'=>$quantity];
+// A variable landing page identifies the group until the URL selects one complete variation.
+function product_view(\WC_Product $product): array {
+    $id=$product->get_id();
+    if (!$product instanceof \WC_Product_Variable) return ['content_type'=>'product','content_ids'=>[catalog_id($id)]];
+    $group=['content_type'=>'product_group','content_ids'=>[catalog_id($id)]];
+    $attributes=[];
+    foreach ($product->get_variation_attributes() as $name=>$options) {
+        $key=wc_variation_attribute_name($name);
+        $value=isset($_GET[$key]) && is_string($_GET[$key]) ? wc_clean(wp_unslash($_GET[$key])) : '';
+        if ($value==='' || !in_array($value,$options,true)) return $group;
+        $attributes[$key]=$value;
+    }
+    $variation=$attributes ? \WC_Data_Store::load('product')->find_matching_product_variation($product,$attributes) : 0;
+    if (!$variation || get_post_status($variation)!=='publish') return $group;
+    return ['content_type'=>'product','content_ids'=>[catalog_id($id,$variation)]];
 }
 
 function queue_shopping(string $name,array $data=[],string $id=''): ?array {
@@ -34,9 +48,18 @@ function eligible_page(): bool {
     $product_search=is_search() && get_query_var('post_type')==='product';
     $selectors=array_diff_key($_GET,array_flip(['utm_source','utm_medium','utm_campaign']));
     if ($product_search) unset($selectors['s']);
+    if (is_product()) {
+        $product=wc_get_product(get_queried_object_id());
+        if ($product instanceof \WC_Product_Variable) {
+            foreach (array_keys($product->get_variation_attributes()) as $name) {
+                $key=wc_variation_attribute_name($name);
+                if (isset($selectors[$key]) && is_string($selectors[$key])) unset($selectors[$key]);
+            }
+        }
+    }
     if (!Search\clean_query($selectors)) return false;
     if ($product_search) return true;
-    if (!(is_front_page() || is_shop() || is_product() || is_product_category() || is_tax('product_brand'))) return false;
+    if (!(is_front_page() || is_shop() || is_product() || is_product_category() || is_tax('product_brand') || campaign_landing())) return false;
     $object=Search\current_object();
     return !$object || Search\listed($object);
 }
@@ -47,7 +70,8 @@ add_action('template_redirect',static function () {
     add_action('wp_footer',static function () {
         $calls=[queue_shopping('PageView')];
         if (is_product()) {
-            $calls[]=queue_shopping('ViewContent',['content_type'=>'product','content_ids'=>[(string)get_queried_object_id()]]);
+            $product=wc_get_product(get_queried_object_id());
+            if ($product) $calls[]=queue_shopping('ViewContent',product_view($product));
         } elseif (is_search()) {
             // A search occurred. The query can contain private text.
             $calls[]=queue_shopping('Search');

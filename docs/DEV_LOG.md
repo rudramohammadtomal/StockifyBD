@@ -111,3 +111,5 @@ Continued from db8bb25 on the existing local storefront branch. Added a separate
 WC-020 started from adb53a8. Recorded the confirmed COD Purchase milestone before implementation. The first staff confirmation is the business occurrence. No payment or courier change.
 
 WC-020 completed the local Meta mock. Reused the existing queue, added pre-order occurrences and checked the browser events against the server envelopes. The corrected browser harness observes events before the product page executes. Local integration review is pending.
+
+WC-021 reused the store’s sourcing and Meta catalog ID rules, implemented an atomic local feed, verified real variation landing URLs and added an editable WordPress campaign template. The owner confirmed that unmarked products are new. [WC-021 handover](handover/WC-021-catalog-feed.md).

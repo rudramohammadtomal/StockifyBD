@@ -107,3 +107,5 @@ WC-019 adds optional campaign measurement on the cookie policy, first/last appro
 WC-020 adds a consented server-only mock Purchase when staff first confirm a COD order. Marketing plugin 0.2.0.
 
 WC-020 marketing plugin 0.3.0 adds opt-in mock shopping events and browser/server event matching. Purchase stays server-only at first staff confirmation. No vendor script or external transport.
+
+WC-021 adds the private RSS product feed and the Product campaign page template. Marketing plugin 0.4.0 shares ID and product-group mapping between the feed and mock events.

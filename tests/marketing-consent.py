@@ -170,6 +170,9 @@ try:
     purchase=next(row for row in server_rows if row['event_name']=='Purchase')
     added=next(row for row in server_rows if row['event_name']=='AddToCart')
     assert added['custom_data']['contents']==purchase['custom_data']['contents']==[{'id':str(variation),'quantity':1}]
+    if os.environ.get('SBD_TEST_CATALOG_FEED')=='1':
+        from catalog_feed import verify
+        verify(wp,site,race.request,person[0],info,parent,variation,server_rows)
     # A new request can be withdrawn while a worker holds its lease.
     race.request(person[0],info['product'])
     phase('lease')

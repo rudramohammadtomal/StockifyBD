@@ -40,14 +40,17 @@ function permit(string $cap): void {
 function stage(\WC_Order $order): string {
     return $order->get_meta('_sbd_ops_stage') ?: 'received';
 }
+function sourced_product(\WC_Product $product): bool {
+    return !$product->managing_stock() && $product->get_stock_status()==='instock';
+}
 function sourced($item): bool {
     if ($item->meta_exists('_sbd_source_to_order')) return $item->get_meta('_sbd_source_to_order') === 'yes';
     $p = $item->get_product();
-    return $p && !$p->managing_stock() && $p->get_stock_status() === 'instock';
+    return $p && sourced_product($p);
 }
 add_action('woocommerce_checkout_create_order_line_item', static function ($item,$key,$values) {
     $p = $values['data'];
-    $item->add_meta_data('_sbd_source_to_order', !$p->managing_stock() && $p->get_stock_status()==='instock' ? 'yes' : 'no',true);
+    $item->add_meta_data('_sbd_source_to_order', sourced_product($p) ? 'yes' : 'no',true);
 },10,3);
 
 function source_signature(\WC_Order $order): string {

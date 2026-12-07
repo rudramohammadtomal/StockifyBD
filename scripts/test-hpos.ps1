@@ -1,5 +1,6 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed)
 $ErrorActionPreference = 'Stop'
+if ($Feed) { $Marketing=$true }
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
 $cache = Join-Path $root '.local'
@@ -96,6 +97,7 @@ try {
         Run-Wp plugin activate stockifybd-marketing
         Run-Wp stockifybd marketing install
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
+        if ($Feed) { $env:SBD_TEST_CATALOG_FEED='1' }
         python tests/marketing-consent.py
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
     }
@@ -141,7 +143,7 @@ try {
         & "$bin/mariadb-admin.exe" --no-defaults '--host=127.0.0.1' "-P$port" '--user=root' shutdown
         if (!$instance.WaitForExit(10000)) { $instance.Kill(); $instance.WaitForExit() }
     }
-    foreach ($key in 'SBD_TEST_PASSWORD','MYSQL_PWD','SBD_LAB_SITE','SBD_LAB_PORT','SBD_LAB_DB_PASSWORD') { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
+    foreach ($key in 'SBD_TEST_CATALOG_FEED','SBD_TEST_PASSWORD','MYSQL_PWD','SBD_LAB_SITE','SBD_LAB_PORT','SBD_LAB_DB_PASSWORD') { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
     # Remove only the newly allocated private test directory after its owned process exits.
     $resolved = (Resolve-Path -LiteralPath $lab).Path
     if ((Split-Path $resolved -Parent) -ne $cache -or (Split-Path $resolved -Leaf) -notmatch '^hpos-[0-9a-f]{32}$') { throw 'Unexpected cleanup path' }

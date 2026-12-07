@@ -222,3 +222,7 @@ WC-020 confirmation slice at aa031e9. The offline -Marketing suite exited 0. See
 ## TEST-WC020-002 · Local browser/server event parity
 
 The initial extended run missed the browser events. Enabled the DevTools Page domain before installing the listener. The final -Marketing run exited 0. It covered parent and variation IDs, denied and renewed consent, no private-page scripts, stable IDs, retries, surfaced Purchase once through mock courier delivery, and v1 upgrade plus restore checksums. [Commands and evidence](handover/WC-020-meta-mock.md).
+
+## TEST-WC021-001 · Local feed
+
+The read-only full-catalog audit parsed 8,254 items, 278 variations and 7,455 sourced offers. The original baseline audit needed permission to read the local SQLite database and then passed. The disposable -Feed tests compared actual ViewContent, AddToCart and Purchase IDs, exercised sale prices, exclusions and interruptions, and regenerated the same file. [WC-021 handover](handover/WC-021-catalog-feed.md).

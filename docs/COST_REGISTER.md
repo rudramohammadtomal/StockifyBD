@@ -75,3 +75,5 @@ WC-018 uses WooCommerce, WordPress and the local PHP image extension. No new sub
 WC-019 uses PHP, WordPress, WooCommerce and two indexed InnoDB tables. No paid library, analytics provider, remote request or subscription. Hosting storage, backups and periodic expiry cleanup use the existing host.
 
 WC-020 adds no paid service, SDK or per-event file. Optional consented page events use the existing queue and expiry cleanup. Hosting write volume and cleanup capacity require measurement before any public rollout.
+
+WC-021 uses PHP XMLWriter, the existing Woo catalog and local disk. One current output and a small lock file persist. Allow space for a second feed during replacement. No catalog hosting, upload API or subscription is required.

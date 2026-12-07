@@ -2,7 +2,7 @@
 /**
  * Plugin Name: StockifyBD Marketing
  * Description: First-party consent, campaign attribution and a local mock event outbox.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce, stockifybd-commerce
  * License: GPL-2.0-or-later
@@ -22,6 +22,10 @@ add_action('before_woocommerce_init', static function () {
 
 function privacy_signal(): bool {
     return ($_SERVER['HTTP_SEC_GPC'] ?? '') === '1';
+}
+
+function campaign_landing(): bool {
+    return is_page() && is_page_template('campaign.php');
 }
 
 function cookie_page(): int {
@@ -107,7 +111,7 @@ function visitor(): void {
     if (!$key || !ready() || privacy_signal() || ($_SERVER['REQUEST_METHOD'] ?? '')!=='GET' ||
         !isset($_GET['utm_campaign']) || is_preview() || is_feed() || is_embed() || is_search() ||
         is_404() || is_cart() || is_checkout() || is_account_page() || is_wc_endpoint_url() ||
-        !(is_front_page() || is_shop() || is_product() || is_product_category() || is_tax('product_brand'))) return;
+        !(is_front_page() || is_shop() || is_product() || is_product_category() || is_tax('product_brand') || campaign_landing())) return;
     $object=\StockifyBD\Commerce\Search\current_object();
     if ($object && !\StockifyBD\Commerce\Search\listed($object)) return;
     $params=['utm_source','utm_medium','utm_campaign'];
