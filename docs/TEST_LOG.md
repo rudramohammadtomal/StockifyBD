@@ -230,3 +230,7 @@ The read-only full-catalog audit parsed 8,254 items, 278 variations and 7,455 so
 ## TEST-WC022-001 · Two guest sessions and catalog freshness
 
 Local -CachePolicy -Claims -Staff passed. Six mobile cold browser-cache loads across baseline and final measurements transferred the same bytes and request count. [Exact commands and measurements](handover/WC-022-cache-and-performance.md).
+
+## TEST-WC023-001 · Isolated database and files restore
+
+The -Recovery harness exited 0. It restored 69 checked files, two unpaid orders and the mock ledgers in 50.2 seconds. A named cron heartbeat ran once and the repeated ledger comparison passed. [Exact command and scope](handover/WC-023-offline-recovery.md).

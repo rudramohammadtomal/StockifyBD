@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery)
 $ErrorActionPreference = 'Stop'
 if ($Feed) { $Marketing=$true }
 Set-Location (Join-Path $PSScriptRoot '..')
@@ -43,6 +43,10 @@ try {
     $env:MYSQL_PWD = $rootPassword
     "CREATE DATABASE stockifybd_hpos_fixture; CREATE USER 'fixture'@'127.0.0.1' IDENTIFIED BY '$env:SBD_LAB_DB_PASSWORD'; GRANT ALL ON stockifybd_hpos_fixture.* TO 'fixture'@'127.0.0.1';" | & "$bin/mariadb.exe" --no-defaults '--host=127.0.0.1' "-P$port" '--user=root'
     if ($LASTEXITCODE) { throw 'Fixture database setup failed' }
+    if ($Recovery) {
+        "CREATE DATABASE stockifybd_recovery_fixture; GRANT ALL ON stockifybd_recovery_fixture.* TO 'fixture'@'127.0.0.1';" | & "$bin/mariadb.exe" --no-defaults '--host=127.0.0.1' "-P$port" '--user=root'
+        if ($LASTEXITCODE) { throw 'Could not prepare the empty recovery destination' }
+    }
     Remove-Item Env:MYSQL_PWD
     tar.exe -xf "$cache/wordpress.zip" -C $lab
     if ($LASTEXITCODE) { throw 'WordPress extraction failed' }
@@ -66,7 +70,7 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
-    if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance -or $Marketing) {
+    if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance -or $Marketing -or $Recovery) {
         Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
         Run-Wp plugin activate stockifybd-courier
         & $php tests/courier-mode.php
@@ -100,6 +104,11 @@ try {
         if ($Feed) { $env:SBD_TEST_CATALOG_FEED='1' }
         python tests/marketing-consent.py
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
+    }
+    if ($Recovery) {
+        Run-Wp stockifybd courier install
+        python tests/offline-recovery.py
+        if ($LASTEXITCODE) { throw 'Offline recovery drill failed' }
     }
     if ($CachePolicy) {
         python tests/store-cache.py

@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-023 passed its isolated backup/restore and cron rehearsal. Merchant-specific reconciliation and host recovery evidence remain open. [Recovery handover](handover/WC-023-offline-recovery.md).
+
 WC-022 passed local private-cache, price/stock freshness, staff and service checks. The hosting proxy still needs a staging acceptance run. [Cache and performance handover](handover/WC-022-cache-and-performance.md).
 
 WC-021 is READY_FOR_REVIEW locally. The private product feed contains 8,254 offers, including 7,455 sourced items and 278 variations. [WC-021 handover](handover/WC-021-catalog-feed.md). WC-022 is next.
