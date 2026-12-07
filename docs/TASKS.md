@@ -190,3 +190,5 @@ WC-023 follow-up claimed by Codex on feat/WC-032-shopping-experience from fdd829
 WC-023/WC-024 rollback follow-up claimed by Codex on feat/WC-032-shopping-experience at 2026-12-07 15:17:33Z from 61faa77. Exercise the actual copy updater on synthetic listings in a disposable database, including a later merchant edit, preservation of the original backup and safe retry.
 
 WC-024 copy rollback verified on 53 synthetic products in the offline lab. TEST-WC024-004 covers a damaged ledger, partial-batch rollback and retry. [Handover](handover/WC-024-retailer-name.md).
+
+WC-023 catalog-scale follow-up by Codex, feat/WC-032-shopping-experience from 61faa77. Run the encrypted recovery of the complete imported product database and the separate catalog photo archive on this computer. The photo drill reads the existing local manifest and owns a fresh working directory.

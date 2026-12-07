@@ -48,3 +48,5 @@ WC-016 archive content · Use python -X utf8 tests/local-brand-pages.py for the 
 WC-023 encrypted restore · Run scripts/test-hpos.ps1 -EncryptedRecovery -BundleCommit fdd8291. Wrong-key and damaged-envelope cases precede restoration into an empty HPOS database. Add -CatalogMigration for a product-only catalog-scale run. [Handover](handover/WC-023-offline-recovery.md).
 
 WC-024 copy rollback · Run scripts/test-hpos.ps1 -RetailerRollback -BundleCommit fdd8291 in its own fresh fixture. This checks a damaged protected copy, interruption at a batch boundary and a later merchant edit. The product-only migration rehearsal uses a separate fixture.
+
+WC-023 catalog photo recovery · Run `python tests/catalog-media-recovery.py --encrypted` from the project root. The test reads the private import manifest and photos, uses a temporary local key, and checks the digest of every recovered WebP against its original filename. It requires room for several archive copies, including negative authentication tests.

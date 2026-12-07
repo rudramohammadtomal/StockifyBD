@@ -1,7 +1,8 @@
-"""Exercise an encrypted handoff using only a marked, synthetic recovery fixture."""
+"""Exercise an encrypted handoff using only marked, local recovery fixtures."""
 import hashlib
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -15,11 +16,16 @@ def file_hash(path):
 
 def encrypted_handoff(lab, backup):
     cache = Path(__file__).resolve().parents[1] / '.local'
-    if (lab.parent != cache or backup != lab/'backup' or
-            (lab/'fixture-marker').read_text().strip() != 'stockifybd-wc002-offline-v1'):
-        raise RuntimeError('Encrypted recovery requires the disposable local fixture.')
+    if lab.parent != cache or backup != lab / 'backup':
+        raise RuntimeError('Encrypted recovery requires a local test directory.')
+    marker = (lab / 'fixture-marker').read_text().strip()
+    if re.fullmatch(r'hpos-[0-9a-f]{32}', lab.name) and marker == 'stockifybd-wc002-offline-v1':
+        names = ('database.sql', 'store.zip', 'manifest.json')
+    elif lab.name.startswith('wc023-media-') and marker == 'stockifybd-wc023-media-v1':
+        names = ('catalog.zip',)
+    else:
+        raise RuntimeError('Unrecognized recovery fixture.')
     openssl = shutil.which('openssl') or Path(os.environ['ProgramFiles'])/'Git/ucrt64/bin/openssl.exe'
-    names = ('database.sql', 'store.zip', 'manifest.json')
     if {entry.name for entry in backup.iterdir()} != set(names):
         raise RuntimeError('Unexpected inputs in the backup staging directory.')
 
@@ -70,7 +76,7 @@ def encrypted_handoff(lab, backup):
             with TemporaryDirectory(dir=work) as trial:
                 if decrypt(envelope,owner,Path(trial)/'untrusted').returncode == 0:
                     raise RuntimeError('Invalid recovery input unexpectedly decrypted.')
-        print('PASS wrong recovery key and damaged ciphertext rejected before any database import',flush=True)
+        print('PASS wrong recovery key and damaged ciphertext rejected before using recovered data',flush=True)
 
     recovered = lab/'authenticated-backup'
     recovered.mkdir()
@@ -84,5 +90,5 @@ def encrypted_handoff(lab, backup):
             for name in names:
                 with archive.open(name) as data, (recovered/name).open('xb') as out:
                     shutil.copyfileobj(data,out)
-    print(f'PASS restored three inputs from {received.stat().st_size:,} encrypted bytes, checked against the retained ciphertext digest',flush=True)
+    print(f'PASS restored {len(names)} archive inputs from {received.stat().st_size:,} encrypted bytes, checked against the retained ciphertext digest',flush=True)
     return recovered
