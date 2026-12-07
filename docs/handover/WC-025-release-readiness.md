@@ -14,3 +14,5 @@ The bundle contains the custom theme and commerce, courier and marketing plugins
 | Release decision | Record reviewed commit, bundle checksum, acceptance results, owner signoff and rollback owner before scheduling deployment. Online payments and external advertising integrations stay deferred. |
 
 Current branch: `feat/WC-032-shopping-experience`. Local work after WC-020: WC-021 feed 157591c; WC-022 cache/privacy 26a8872; WC-023 recovery 60b6162; WC-024 migration 3ab3e43. The branch has not been pushed or merged as part of this work. The review package and private catalogs remain on this computer.
+
+The additional package check, `python tests/review-bundle.py StockifyBD-3ab3e43ba7f2.zip`, passed PHP lint on all 50 packaged PHP files, Node syntax checks on all three JavaScript files and PHP GD decode on all three PNGs. The other seven files are static HTML and CSS covered by the Git content checks.

@@ -242,3 +242,5 @@ All 9,698 source IDs, destination IDs and stock settings reconciled. Sample loca
 ## TEST-WC025-001 · Offline review package
 
 The first build caught a Windows line-ending discrepancy. Both corrected builds passed file-by-file Git blob checks with identical checksums. A secondary image lint initially lacked Pillow in the default interpreter. [Review package](handover/WC-025-release-readiness.md).
+
+TEST-WC025-002 · The package smoke check uses the existing portable PHP GD extension, requiring no Pillow install. After obtaining read access to the ignored local artifact, all 50 PHP files, three JavaScript files and three PNGs passed. Exit 0.
