@@ -121,3 +121,5 @@ WC-023 · Recovered a synthetic WooCommerce store into an independent database a
 WC-024 · Reused the existing full catalog verifier, compared the pre-import snapshot with the current demo and generated a Woo URL map. The catalog was read only. [Handover](handover/WC-024-local-catalog-migration.md).
 
 WC-025 · Built and verified a scoped, reproducible local release archive. No deployment or provider traffic. [Launch status](handover/WC-025-release-readiness.md).
+
+Roadmap checkpoint after WC-025: WC-013 awaits dated merchant documentation and sanitized responses for the account. The public SDK inventory and existing mock cannot establish actual receipt lookup or webhook guarantees. A separate staging target and launch authorization are also outstanding. No account password or secret is needed to review a redacted contract.
