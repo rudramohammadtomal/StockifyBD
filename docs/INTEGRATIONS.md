@@ -79,3 +79,5 @@ WC-016 renders search and sharing information locally with WordPress and WooComm
 WC-019 adds the project-owned StockifyBD Marketing mock. It stores approved first/last campaign labels and one internal OrderPlaced event for a consented native COD checkout. The fixture flag is SBD_MARKETING_MOCK. The exact source/medium/campaign allowlist is SBD_CAMPAIGNS. Meta and GA4 remain deferred. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
 
 WC-020 owner decision: count COD Purchase at the first staff confirmation of availability, including sourcing verification when required. The event is server-side and consent-gated. Placement, dispatch, delivery and settlement do not trigger another Purchase. No live provider access authorized.
+
+WC-020 adds SBD_META_MOCK for a local/staging simulation on top of SBD_MARKETING_MOCK. Browser eventID and server event_id share the same occurrence. The worker builds a CAPI-shaped envelope with synthetic source fields and classifies mock acknowledgments. [Configuration, contract references and limits](handover/WC-020-meta-mock.md).

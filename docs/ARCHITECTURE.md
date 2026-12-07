@@ -92,3 +92,5 @@ The commerce plugin supplies one document canonical, robots and Open Graph polic
 ## WC-018 service records
 
 The commerce plugin stores each service case in a non-public WordPress post linked to its Woo order. Case writes and privacy erasure share a per-order lock. One bounded, re-encoded photo is stored with the case. Woo CRUD owns orders and refunds. The finance screen reads the optional mock reconciliation ledger. See [WC-018 handover](handover/WC-018-returns-and-finance.md) for roles, retention and rollback.
+
+WC-020 schema v2 keeps the event ID primary key and order/event uniqueness. Nullable order IDs allow multiple pre-order occurrences. Withdrawal still cascades from the existing consent table. WP-CLI explicitly upgrades v1. The server-only checkout event uses a grant-bound key for a Woo cart attempt. [Migration and rollback](handover/WC-020-meta-mock.md).

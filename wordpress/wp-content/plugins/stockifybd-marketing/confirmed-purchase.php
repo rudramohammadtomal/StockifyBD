@@ -12,7 +12,7 @@ function confirmed_purchase(\WC_Order $order): void {
         foreach ($order->get_items() as $item) {
             $id=$item->get_variation_id() ?: $item->get_product_id();
             if (!$id || $item->get_quantity()<1) return;
-            $contents[]=['id'=>(string)$id,'quantity'=>(int)$item->get_quantity()];
+            $contents[]=catalog_item($item->get_product_id(),$item->get_variation_id(),$item->get_quantity());
         }
         if (!$contents) return;
         $payload=wp_json_encode(['currency'=>'BDT','value'=>(float)$order->get_total(),'content_type'=>'product','contents'=>$contents],JSON_THROW_ON_ERROR);

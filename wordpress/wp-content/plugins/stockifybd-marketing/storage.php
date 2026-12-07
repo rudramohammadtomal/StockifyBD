@@ -2,8 +2,8 @@
 namespace StockifyBD\Marketing;
 defined('ABSPATH') || exit;
 
-const VERSION = 1;
-const NOTICE = 2;
+const VERSION = 2;
+const NOTICE = 3;
 const MAX_TRIES = 4;
 const RETENTION = 7 * DAY_IN_SECONDS;
 
@@ -15,6 +15,11 @@ function tables(): array {
 function mock_enabled(): bool {
     return defined('SBD_MARKETING_MOCK') && SBD_MARKETING_MOCK === true &&
         in_array(wp_get_environment_type(), ['local','staging'], true);
+}
+
+// Privacy operations also work before a v1 store runs the explicit v2 migration.
+function privacy_storage(): bool {
+    return in_array((int)get_option('sbd_marketing_schema'),[1,VERSION],true);
 }
 
 function ready(): bool {
@@ -38,7 +43,7 @@ function install(): void {
             KEY expires (expires)
         ) ENGINE=InnoDB $charset",
         "CREATE TABLE IF NOT EXISTS $events (
-            event_id char(36) NOT NULL PRIMARY KEY, order_id bigint unsigned NOT NULL,
+            event_id char(36) NOT NULL PRIMARY KEY, order_id bigint unsigned NULL,
             event_name varchar(40) NOT NULL, grant_id char(64) NOT NULL, payload text NOT NULL,
             occurred bigint unsigned NOT NULL, expires bigint unsigned NOT NULL,
             state varchar(16) NOT NULL DEFAULT 'pending', attempts smallint unsigned NOT NULL DEFAULT 0,
@@ -49,6 +54,13 @@ function install(): void {
     ];
     foreach ($sql as $statement) {
         if ($wpdb->query($statement) === false) throw new \RuntimeException('Marketing schema creation failed.');
+    }
+    // V1 only recorded order events. A nullable order_id preserves the existing unique
+    // order/event key and permits many distinct pre-order occurrences.
+    $column = $wpdb->get_row("SHOW COLUMNS FROM $events LIKE 'order_id'");
+    if (!$column) throw new \RuntimeException('Missing order context column.');
+    if ($column->Null === 'NO' && $wpdb->query("ALTER TABLE $events MODIFY order_id bigint unsigned NULL")===false) {
+        throw new \RuntimeException('Event schema upgrade failed.');
     }
     $fk = $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM information_schema.REFERENTIAL_CONSTRAINTS
         WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME=%s AND REFERENCED_TABLE_NAME=%s AND DELETE_RULE='CASCADE'", $events,$grants));
@@ -68,7 +80,7 @@ function grant_key(): string {
 
 function clear_expired(): void {
     global $wpdb;
-    if ((int)get_option('sbd_marketing_schema') !== VERSION) return;
+    if (!privacy_storage()) return;
     [$grants,$events] = tables();
     $now = time();
     foreach ([$events,$grants] as $table) $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d ORDER BY expires LIMIT 250",$now));
@@ -76,7 +88,7 @@ function clear_expired(): void {
 
 function remove_order($order): void {
     global $wpdb;
-    if ((int)get_option('sbd_marketing_schema') !== VERSION) return;
+    if (!privacy_storage()) return;
     [, $events] = tables();
     $id = $order instanceof \WC_Order ? $order->get_id() : absint($order);
     if ($id && $wpdb->delete($events,['order_id'=>$id]) === false) throw new \RuntimeException('Retry marketing event erasure.');
@@ -119,12 +131,13 @@ function claim(): ?object {
     $now=time();
     $wpdb->query($wpdb->prepare("UPDATE $events SET state='failed',lease='' WHERE state='leased' AND available<=%d AND attempts>=%d LIMIT 50",$now,MAX_TRIES));
     $due="state IN ('pending','leased') AND available<=%d AND expires>%d AND attempts<%d";
+    if (!meta_mock()) $due.=" AND event_name='OrderPlaced'";
     $id=$wpdb->get_var($wpdb->prepare("SELECT event_id FROM $events WHERE $due ORDER BY available,event_id LIMIT 1",$now,$now,MAX_TRIES));
     if (!$id) return null;
     $lease=bin2hex(random_bytes(16));
     $changed=$wpdb->query($wpdb->prepare("UPDATE $events SET lease=%s,state='leased',attempts=attempts+1,available=%d
         WHERE event_id=%s AND $due",$lease,$now+60,$id,$now,$now,MAX_TRIES));
-    return $changed===1 ? $wpdb->get_row($wpdb->prepare("SELECT event_id,lease,attempts FROM $events WHERE event_id=%s AND lease=%s",$id,$lease)) : null;
+    return $changed===1 ? $wpdb->get_row($wpdb->prepare("SELECT event_id,event_name,lease,attempts FROM $events WHERE event_id=%s AND lease=%s",$id,$lease)) : null;
 }
 
 function finish_mock(object $job,string $result): bool {

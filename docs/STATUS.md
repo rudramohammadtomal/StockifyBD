@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-020 is READY_FOR_REVIEW locally. Browser/server identity, a consented confirmed COD Purchase for a sourced variation, retry, withdrawal and mock courier delivery passed. [WC-020 handover](handover/WC-020-meta-mock.md). WC-021 is next.
+
 WC-019 is READY_FOR_REVIEW on the local storefront branch. COD checkout passed with consent off and on. Withdrawal erased linked mock events. The next ticket is WC-020 for the mock Meta adapter. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
 
 WC-018 is READY_FOR_REVIEW on the existing local storefront branch. Private item claims, inspection and refund or replacement outcomes, and a role-restricted COD finance view passed the offline HPOS tests. WC-019 is next. See the [WC-018 handover](handover/WC-018-returns-and-finance.md).
@@ -36,4 +38,4 @@ WC-010 is READY_FOR_REVIEW on `feat/WC-010-staff-bookings`, based on WC-009 at `
 
 WC-011 is READY_FOR_REVIEW on `feat/WC-011-private-tracking`, based on WC-010 at `3209110`. The private guest and account tracking suite passed with the implementation at `0e0341b`. See the [handover and screenshots](handover/20261204-WC-011-private-tracking.md) and TEST-20261204-007. WC-012 is next for tracking ingestion and polling. Live bookings are disabled, online gateways are deferred, and hosting cache verification and deployment are pending.
 
-WC-020 is IN_PROGRESS on the existing storefront branch. The confirmed COD Purchase milestone passed local tests. [Current handover](handover/WC-020-meta-mock.md).
+At the first WC-020 checkpoint, the staff milestone was in place on the existing storefront branch. The confirmed COD Purchase milestone passed local tests. [Current handover](handover/WC-020-meta-mock.md).

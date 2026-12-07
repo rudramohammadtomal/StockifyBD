@@ -5,6 +5,7 @@ if (wp_get_environment_type() !== 'local' || DB_NAME !== 'stockifybd_hpos_fixtur
     trim(file_get_contents(dirname(ABSPATH).'/fixture-marker')) !== 'stockifybd-wc002-offline-v1' ||
     !WP_HTTP_BLOCK_EXTERNAL || !DISABLE_WP_CRON) throw new RuntimeException('Disposable offline fixture required.');
 define('SBD_MARKETING_MOCK',getenv('SBD_TEST_MARKETING_OFF')!=='1');
+define('SBD_META_MOCK',getenv('SBD_TEST_META_MOCK')==='1');
 define('SBD_CAMPAIGNS',['fixture/social/first','fixture/social/latest']);
 
 // Repeat the actual checkout callback in the same request to check its durable unique occurrence.

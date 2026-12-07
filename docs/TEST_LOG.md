@@ -218,3 +218,7 @@ The combined offline claims and finance run and the final standalone claims run 
 Plain HPOS baseline and three offline marketing runs exited 0. The final run also verified the 44-pixel minimum button height at both widths. The mock used unpaid guest COD orders. Coverage included withdrawal during an active lease, disabled mode, campaign attribution, stable deduplication, privacy export and erasure, restore checksums and two viewport captures. No live destination was configured. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
 
 WC-020 confirmation slice at aa031e9. The offline -Marketing suite exited 0. See [fixture outcomes and remaining scope](handover/WC-020-meta-mock.md).
+
+## TEST-WC020-002 · Local browser/server event parity
+
+The initial extended run missed the browser events. Enabled the DevTools Page domain before installing the listener. The final -Marketing run exited 0. It covered parent and variation IDs, denied and renewed consent, no private-page scripts, stable IDs, retries, surfaced Purchase once through mock courier delivery, and v1 upgrade plus restore checksums. [Commands and evidence](handover/WC-020-meta-mock.md).

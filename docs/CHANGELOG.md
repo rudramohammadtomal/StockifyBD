@@ -105,3 +105,5 @@ WC-018 adds private item-level return, warranty and complaint requests under Woo
 WC-019 adds optional campaign measurement on the cookie policy, first/last approved campaign labels and a mock event queue with consent withdrawal and expiry. The default storefront keeps measurement off.
 
 WC-020 adds a consented server-only mock Purchase when staff first confirm a COD order. Marketing plugin 0.2.0.
+
+WC-020 marketing plugin 0.3.0 adds opt-in mock shopping events and browser/server event matching. Purchase stays server-only at first staff confirmation. No vendor script or external transport.

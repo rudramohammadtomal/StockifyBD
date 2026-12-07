@@ -19,8 +19,8 @@ root,site,php,base=race.ROOT,race.SITE,race.PHP,race.BASE
 def wp(*args):
     return subprocess.check_output([php,root/'.local/wp-cli.phar','--path='+str(site),*args],cwd=root,text=True,timeout=90).strip()
 
-def phase(name):
-    return wp('eval-file','tests/marketing-fixture.php',name)
+def phase(name,*args):
+    return wp('eval-file','tests/marketing-fixture.php',name,*args)
 
 def choice(shopper,value,origin=base):
     op,_=shopper
@@ -75,7 +75,9 @@ try:
     shopper=race.client()
     touch(shopper,'first')
     choice(shopper,'off')
-    place(shopper)
+    denied_receipt=place(shopper)
+    denied_order=re.search(r'order-received(?:/|=)(\d+)',denied_receipt)[1]
+    print(phase('no-grant',denied_order),flush=True)
     assert json.loads(phase('counts'))==[0,0]
     try:
         choice(shopper,'allow','https://example.invalid')
@@ -93,6 +95,7 @@ try:
     receipt=place(shopper)
     race.request(shopper[0],receipt)
     assert json.loads(phase('counts'))==[1,1]
+    print(phase('upgrade'),flush=True)
     print(phase('snapshot'),flush=True)
     restore_rehearsal()
     wp('plugin','deactivate','stockifybd-marketing')
@@ -121,3 +124,60 @@ try:
 finally:
     server.terminate()
     server.wait(timeout=15)
+
+# Repeat the journey with the opt-in browser/server adapter enabled only in this fixture.
+os.environ['SBD_TEST_META_MOCK']='1'
+server=subprocess.Popen([php,'-S','127.0.0.1:8896','-t',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+try:
+    time.sleep(.8)
+    assert server.poll() is None
+    person=race.client()
+    assert 'sbd-mock-pixel' not in race.request(person[0],info['product'])
+    assert json.loads(phase('counts'))==[0,0]
+    assert 'Current choice: <strong>On' in choice(person,'allow')
+    cookies=[{'name':c.name,'value':c.value,'url':base+'/','httpOnly':True}
+             for c in person[1] if c.name=='sbd_campaign_choice']
+    proof=subprocess.check_output(['node','tests/storefront-preview.cjs','--meta-proof'],
+                                 input=json.dumps({'url':info['product'],'cookies':cookies}),text=True,timeout=65,cwd=root)
+    product_calls=json.loads(next(line for line in proof.splitlines() if line.startswith('[[')))
+    assert [call[1] for call in product_calls]==['PageView','ViewContent']
+    assert product_calls[1][2]['content_ids']==[str(info['id'])]
+    html=race.request(person[0],base+'/?post_type=product&s=synthetic-private-query-zz')
+    found=re.search(r'<script id="sbd-mock-pixel">for\(const call of (\[.*?\])\)\{',html)
+    assert found and 'synthetic-private-query-zz' not in found[1]
+    search_calls=json.loads(found[1])
+    assert [call[1] for call in search_calls]==['PageView','Search']
+    assert 'sbd-mock-pixel' not in race.request(person[0],info['account'])
+    assert 'sbd-mock-pixel' not in race.request(person[0],info['product']+'&key=private-fixture')
+    parent,variation=json.loads(phase('variant'))
+    cart=race.prepare({'add-to-cart':parent,'variation_id':variation,'attribute_finish':'Plum'},info['checkout'],info['rate'],person)
+    for _ in range(2):
+        assert 'sbd-mock-pixel' not in race.request(person[0],info['checkout'])
+    order=race.submit(base,cart)
+    assert order['result']=='success'
+    assert 'sbd-mock-pixel' not in race.request(person[0],order['redirect'])
+    print(phase('purchase'),flush=True)
+    server_rows=json.loads(phase('meta-deliver'))
+    from collections import Counter
+    assert Counter(row['event_name'] for row in server_rows)=={
+        'PageView':2,'ViewContent':1,'Search':1,'AddToCart':1,'InitiateCheckout':1,'Purchase':1}
+    for _,name,data,options in product_calls+search_calls:
+        matched=[row for row in server_rows if row['event_id']==options['eventID']]
+        assert len(matched)==1 and matched[0]['event_name']==name and matched[0]['custom_data']==data
+    for row in server_rows:
+        assert row['event_source_url']=='https://store.example.invalid/' and row['user_data']=={'client_user_agent':'StockifyBD offline mock'}
+        assert 'synthetic-private-query' not in json.dumps(row)
+    purchase=next(row for row in server_rows if row['event_name']=='Purchase')
+    added=next(row for row in server_rows if row['event_name']=='AddToCart')
+    assert added['custom_data']['contents']==purchase['custom_data']['contents']==[{'id':str(variation),'quantity':1}]
+    # A new request can be withdrawn while a worker holds its lease.
+    race.request(person[0],info['product'])
+    phase('lease')
+    choice(person,'off')
+    phase('meta-withdrawn')
+    assert json.loads(phase('counts'))==[0,0]
+    print('PASS real browser Pixel and server envelope parity, private routes, cart, checkout reload, single Purchase, retry and withdrawal',flush=True)
+finally:
+    server.terminate()
+    server.wait(timeout=15)
+    os.environ.pop('SBD_TEST_META_MOCK',None)

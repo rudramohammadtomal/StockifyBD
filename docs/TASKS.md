@@ -23,7 +23,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
-| WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | IN_PROGRESS | Codex / feat/WC-032-shopping-experience |
+| WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | TODO | — |
 | WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | TODO | — |
 | WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | TODO | — |
@@ -149,3 +149,5 @@ WC-019 claimed 2026-12-06T18:53:42.991949+00:00 on the existing storefront branc
 WC-019 local verification recorded in TEST-20261207-003 and the [WC-019 handover](handover/WC-019-consent-and-attribution.md). The mock is off by default. WC-020 remains open.
 
 WC-020 claimed 2026-12-06T19:06:43.282270+00:00 from adb53a8 on the existing storefront branch. Owner approved staff confirmation of sourcing/availability as the single COD Purchase milestone. Local mock only.
+
+WC-020 local mock acceptance passed. See [browser, server and COD evidence](handover/WC-020-meta-mock.md), TEST-WC020-002. Production activation is separate.

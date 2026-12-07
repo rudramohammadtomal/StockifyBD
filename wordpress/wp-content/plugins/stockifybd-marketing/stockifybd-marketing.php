@@ -2,7 +2,7 @@
 /**
  * Plugin Name: StockifyBD Marketing
  * Description: First-party consent, campaign attribution and a local mock event outbox.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce, stockifybd-commerce
  * License: GPL-2.0-or-later
@@ -12,6 +12,7 @@ namespace StockifyBD\Marketing;
 defined('ABSPATH') || exit;
 require_once __DIR__.'/storage.php';
 require_once __DIR__.'/confirmed-purchase.php';
+require_once __DIR__.'/meta-mock.php';
 
 add_action('before_woocommerce_init', static function () {
     if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
@@ -53,7 +54,7 @@ function revoke(): bool {
 
 function policy_form(string $content): string {
     if (!is_main_query() || !in_the_loop() || !is_page() || !cookie_page() || get_the_ID() !== cookie_page() ||
-        (!ready() && !(grant_key() && (int)get_option('sbd_marketing_schema')===VERSION))) return $content;
+        (!ready() && !(grant_key() && privacy_storage()))) return $content;
     // Update only the original kit's two preview sentences; preserve merchant-edited content.
     $original=\StockifyBD\Commerce\Pages\definitions()['cookie-policy'][2][2];
     $content=str_replace([$original[1],$original[2]],[
@@ -61,8 +62,8 @@ function policy_form(string $content): string {
         'কার্ট ব্যবহার করতে প্রচারণার পরিমাপে সম্মতি দেওয়ার প্রয়োজন নেই। নিচে আপনার পছন্দ বদলাতে পারবেন।'
     ],$content);
     $on=active_grant();
-    $html='<section id="campaign-choice"><h2>Campaign measurement</h2><p>Optional. Allow StockifyBD to remember the first and latest recognized campaign for up to seven days on this browser. When you place a cash-on-delivery order, the local test records the order reference, quantity, total and campaign labels. If staff confirm availability, the test records one purchase with product IDs, quantities and the confirmed total. Withdrawing removes these records.</p>';
-    $html.='<details lang="bn"><summary>বাংলায় পড়ুন</summary><p>এটি ঐচ্ছিক। অনুমতি দিলে এই ব্রাউজারে সাত দিন পর্যন্ত প্রথম ও শেষ স্বীকৃত প্রচারণার নাম মনে রাখা হবে। ক্যাশ অন ডেলিভারি অর্ডার করলে পরীক্ষামূলক ব্যবস্থায় অর্ডার নম্বর, পণ্যের সংখ্যা, মোট মূল্য ও প্রচারণার নাম রাখা হবে। কর্মীরা পণ্য সরবরাহ নিশ্চিত করলে পণ্যের আইডি, সংখ্যা ও মোট মূল্যসহ একবার ক্রয় নথিভুক্ত হবে। অনুমতি ফিরিয়ে নিলে এই তথ্য মুছে যাবে।</p></details>';
+    $html='<section id="campaign-choice"><h2>Campaign measurement</h2><p>Optional. Allow StockifyBD to remember the first and latest recognized campaign for up to seven days on this browser. When you place a cash-on-delivery order, the local test records the order reference, quantity, total and campaign labels. The local event test can also record shop and product views, searches without the search text, items added to the basket and the start of checkout. If staff confirm availability, the test records one purchase with product IDs, quantities and the confirmed total. Withdrawing removes these records.</p>';
+    $html.='<details lang="bn"><summary>বাংলায় পড়ুন</summary><p>এটি ঐচ্ছিক। অনুমতি দিলে এই ব্রাউজারে সাত দিন পর্যন্ত প্রথম ও শেষ স্বীকৃত প্রচারণার নাম মনে রাখা হবে। ক্যাশ অন ডেলিভারি অর্ডার করলে পরীক্ষামূলক ব্যবস্থায় অর্ডার নম্বর, পণ্যের সংখ্যা, মোট মূল্য ও প্রচারণার নাম রাখা হবে। স্থানীয় পরীক্ষায় দোকান ও পণ্যের পাতা দেখা, অনুসন্ধান (শব্দ ছাড়া), কার্টে পণ্য যোগ এবং চেকআউট শুরু করার ঘটনাও রাখা হতে পারে। কর্মীরা পণ্য সরবরাহ নিশ্চিত করলে পণ্যের আইডি, সংখ্যা ও মোট মূল্যসহ একবার ক্রয় নথিভুক্ত হবে। অনুমতি ফিরিয়ে নিলে এই তথ্য মুছে যাবে।</p></details>';
     $html.='<p>Current choice: <strong>'.($on?'On':'Off').'</strong></p>';
     if (privacy_signal()) $html.='<p>Your browser has requested that measurement stay off.</p>';
     $html.='<form method="post" action="'.esc_url(get_permalink(cookie_page())).'">'.wp_nonce_field('sbd_campaign_choice','sbd_campaign_nonce',false,false);
@@ -73,7 +74,7 @@ add_filter('the_content',__NAMESPACE__.'\policy_form',25);
 
 function visitor(): void {
     global $wpdb;
-    if ((int)get_option('sbd_marketing_schema')!==VERSION) return;
+    if (!privacy_storage()) return;
     if (cookie_page() && is_page(cookie_page())) {
         nocache_headers();
         if (($_SERVER['REQUEST_METHOD'] ?? '')!=='POST' || !isset($_POST['sbd_campaign_choice'])) return;
@@ -87,6 +88,7 @@ function visitor(): void {
             if (!revoke()) wp_die('Please retry your privacy choice.','',['response'=>503]);
         } elseif ($choice === 'allow' && ready() && !privacy_signal()) {
             if (!active_grant()) {
+                if (grant_key() && !revoke()) wp_die('Please retry your privacy choice.','',['response'=>503]);
                 $token=bin2hex(random_bytes(32));
                 $now=time();
                 [$grants]=tables();
@@ -125,7 +127,7 @@ function visitor(): void {
 }
 // Woo AJAX can complete checkout before template_redirect runs.
 add_action('wp_loaded',static function () {
-    if (privacy_signal() && grant_key() && (int)get_option('sbd_marketing_schema')===VERSION) {
+    if (privacy_signal() && grant_key() && privacy_storage()) {
         nocache_headers();
         revoke();
     }
@@ -142,7 +144,7 @@ add_action('woocommerce_privacy_remove_order_personal_data',__NAMESPACE__.'\remo
 add_action('woocommerce_before_delete_order',__NAMESPACE__.'\remove_order');
 add_filter('woocommerce_privacy_export_order_personal_data',static function (array $data,\WC_Order $order) {
     global $wpdb;
-    if ((int)get_option('sbd_marketing_schema')!==VERSION) return $data;
+    if (!privacy_storage()) return $data;
     [, $events]=tables();
     $payload=$wpdb->get_var($wpdb->prepare("SELECT payload FROM $events WHERE order_id=%d AND event_name='OrderPlaced' AND expires>%d",$order->get_id(),time()));
     if ($payload) $data[]=['name'=>'Optional campaign measurement for this order','value'=>$payload];
@@ -152,7 +154,7 @@ add_filter('woocommerce_privacy_export_order_personal_data',static function (arr
 },10,2);
 
 function schedule_cleanup(): void {
-    if ((int)get_option('sbd_marketing_schema')===VERSION && !wp_next_scheduled('sbd_campaign_cleanup')) {
+    if (privacy_storage() && !wp_next_scheduled('sbd_campaign_cleanup')) {
         wp_schedule_event(time()+HOUR_IN_SECONDS,'hourly','sbd_campaign_cleanup');
     }
 }
@@ -172,7 +174,7 @@ if (defined('WP_CLI') && WP_CLI) {
         $outcome=$args[0] ?? 'success';
         if (!ready() || !in_array($outcome,['success','temporary','permanent'],true)) \WP_CLI::error('Installed mock and supported outcome required.');
         $job=claim();
-        if ($job && !finish_mock($job,$outcome)) \WP_CLI::error('Claim expired or was withdrawn.');
+        if ($job && !mock_delivery($job,$outcome)) \WP_CLI::error('Claim expired or was withdrawn.');
         \WP_CLI::success($job?'One mock outcome recorded.':'No eligible event.');
     });
 }

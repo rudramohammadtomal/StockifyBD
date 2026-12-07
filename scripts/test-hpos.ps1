@@ -65,7 +65,7 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
-    if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance) {
+    if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance -or $Marketing) {
         Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
         Run-Wp plugin activate stockifybd-courier
         & $php tests/courier-mode.php
@@ -90,6 +90,7 @@ try {
         }
     }
     if ($Marketing) {
+        Run-Wp stockifybd courier install
         Copy-Item wordpress/wp-content/plugins/stockifybd-marketing "$site/wp-content/plugins/" -Recurse
         Copy-Item tests/marketing-settings.php "$site/wp-content/mu-plugins/"
         Run-Wp plugin activate stockifybd-marketing

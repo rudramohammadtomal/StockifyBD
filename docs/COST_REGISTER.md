@@ -73,3 +73,5 @@ WC-017 uses WordPress/WooCommerce hooks, WP-CLI and the catalog importer’s exi
 WC-018 uses WooCommerce, WordPress and the local PHP image extension. No new subscription, third-party storage, queue or mandatory plugin. Evidence increases database and backup size, with one bounded photo per case.
 
 WC-019 uses PHP, WordPress, WooCommerce and two indexed InnoDB tables. No paid library, analytics provider, remote request or subscription. Hosting storage, backups and periodic expiry cleanup use the existing host.
+
+WC-020 adds no paid service, SDK or per-event file. Optional consented page events use the existing queue and expiry cleanup. Hosting write volume and cleanup capacity require measurement before any public rollout.
