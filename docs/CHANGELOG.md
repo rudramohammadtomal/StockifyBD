@@ -117,3 +117,5 @@ Commerce 0.11.1 · Clarified the two-day call, cancellation, paid-return refund 
 Marketing 0.4.1 · Verify the advertised variation is actually selectable at its feed destination. Report nonmatching listings for merchant review.
 
 Commerce 0.12.0 adds an editable 100-product homepage collection, local search-interest selections and progressive product cards. The import and recovery harness now verifies the full product-only catalog in a disposable HPOS store.
+
+WC-016 · Added editable bilingual copy to every local brand archive and buying guides to five categories. No runtime dependency or schema change.

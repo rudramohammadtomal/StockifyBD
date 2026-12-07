@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+All 218 local Woo brand archives and five priority categories have editable bilingual descriptions. Every brand URL passed the content check. [Collection evidence and previews](handover/WC-016-collection-descriptions.md).
+
 The homepage samples up to 100 eligible products per visit. The first 12 include available Bangladesh search-interest picks. Desktop and mobile checks covered rotation, deferred prices and adding to the cart. [Homepage and screenshots](handover/WC-033-home-collection.md).
 
 The full MariaDB import and cutoff restore passed for all 9,698 imported items. [Migration evidence](handover/WC-024-local-catalog-migration.md).

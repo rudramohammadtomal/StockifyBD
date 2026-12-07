@@ -43,6 +43,7 @@ async function verify() {
   if (process.argv.includes('--campaign-choice')) return require('./marketing-preview.cjs')({send,value,pause,dest});
   if (process.argv.includes('--account-proof')) return require('./shopping-account.cjs')({send,value,pause,dest});
   if (process.argv.includes('--shopping')) return require('./shopping-preview.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--category-guides')) return require('./category-guides.cjs')({send,value,pause,dest});
   if (process.argv.includes('--home-rotation')) return require('./home-rotation.cjs')({send,value,pause,dest});
   if (process.argv.includes('--pages') || process.argv.includes('--performance')) {
     return require('./store-pages-preview.cjs')({send,value,pause,dest});

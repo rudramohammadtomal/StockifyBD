@@ -133,3 +133,5 @@ WC-023 · Verified an independent local restore of all 20,355 product photos usi
 WC-022/WC-025 · Ran checkout, feed and cache checks from the verified ZIP and tested the optional Nginx server snippet at loopback. The owner confirmed no staging site exists yet.
 
 WC-024/WC-023 · Rehearsed resumable full-catalog import and point-in-time recovery on two disposable MariaDB databases. WC-033 · Replaced the six-product homepage section with the native Woo rotating selection and progressive product cards. [Homepage handover](handover/WC-033-home-collection.md).
+
+WC-016 · Wrote and applied native Woo introductions for 218 brand terms and five category terms. Preserved separate imported archives, including three pairs sharing display names. [Editorial handover](handover/WC-016-collection-descriptions.md).

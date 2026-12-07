@@ -27,7 +27,11 @@ for i,title,short,full in data:
     titles[title]+=1
     if desc: descs[desc]+=1
     else: metrics['no_description_copy']+=1
-    if len(plain(full))<200: metrics['long_description_under_200_characters']+=1
+    full_text=plain(full)
+    listing_text=plain(short)+' '+full_text
+    if re.search(r'accessories\s*vandar',listing_text): metrics['mentions_former_retailer']+=1
+    if re.search(r'6\s*months?\s*service\s*warranty',listing_text): metrics['mentions_six_month_service_warranty']+=1
+    if len(full_text)<200: metrics['long_description_under_200_characters']+=1
     image=int(meta[i].get('_thumbnail_id') or 0)
     if not image: metrics['no_primary_photo']+=1
     elif not meta[image].get('_wp_attachment_image_alt','').strip(): metrics['primary_photo_no_alt']+=1

@@ -168,3 +168,13 @@ WC-021 follow-up by Codex on feat/WC-032-shopping-experience from 5486072 at 202
 WC-022 local follow-up by Codex on feat/WC-032-shopping-experience at 2026-12-07 13:04 UTC. Verify private Woo routes and immutable content-addressed public photos through a loopback Nginx proxy. No staging host exists yet.
 
 WC-024 local follow-up by Codex on feat/WC-032-shopping-experience from 89461ae at 2026-12-07 13:07 UTC. Rehearse the prepared product-only Woo CSV import, pause/resume and restore on an isolated MariaDB store with HPOS. The demo is read-only for this exercise.
+
+WC-016 editorial follow-up claimed by Codex on feat/WC-032-shopping-experience from 4992c35 at 2026-12-07 14:34 UTC. Prepare and test a small group of editable bilingual category guides on the local preview.
+
+WC-025 local acceptance follow-up claimed by Codex on feat/WC-032-shopping-experience from 4992c35. Exercise private tracking, stock concurrency and mock courier polling from the saved runtime package in independent disposable fixtures.
+
+WC-016 brand archive follow-up claimed by Codex at 2026-12-07 14:36:46Z from 4992c35 on feat/WC-032-shopping-experience. Add descriptions to every local Woo brand, preserving existing merchant copy and checking desktop/mobile and completeness.
+
+WC-016 editorial acceptance · 218/218 brand archives and five category guides verified on the local preview. READY_FOR_REVIEW on the storefront branch. [Handover](handover/WC-016-collection-descriptions.md).
+
+WC-016 product reference follow-up claimed by Codex on feat/WC-032-shopping-experience. Verify three exact model references from manufacturers and apply them through the existing local product source field.

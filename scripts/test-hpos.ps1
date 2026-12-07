@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions)
 $ErrorActionPreference = 'Stop'
 if ($Feed) { $Marketing=$true }
 if ($NginxCacheTest) { $CachePolicy=$true }
@@ -154,6 +154,18 @@ try {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
         python tests/cod-finance.py
         if ($LASTEXITCODE) { throw 'Mock COD reconciliation tests failed' }
+    }
+    if ($CollectionDescriptions) {
+        Run-Wp eval-file "$root/tests/collection-descriptions-fixture.php" seed
+        foreach ($kind in 'brand','category') {
+            Run-Wp eval-file "$root/scripts/setup-local-collection-descriptions.php" $kind check
+        }
+        Run-Wp eval-file "$root/tests/collection-descriptions-fixture.php" empty
+        foreach ($kind in 'brand','category') {
+            Run-Wp eval-file "$root/scripts/setup-local-collection-descriptions.php" $kind apply
+            Run-Wp eval-file "$root/scripts/setup-local-collection-descriptions.php" $kind apply
+        }
+        Run-Wp eval-file "$root/tests/collection-descriptions-fixture.php" verify
     }
     if ($HomeCollection) { Run-Wp eval-file "$root/tests/home-collection-fixture.php" }
     if ($Media) { Run-Wp eval-file "$root/tests/media-fixture.php" }

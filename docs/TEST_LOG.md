@@ -262,3 +262,11 @@ TEST-WC033-002 · Chrome preserved product links after an interrupted batch, ret
 TEST-WC025-003 · Combined candidate finance test stopped at the archived schema installer after the other suites had installed the current schema. Earlier packaged staff, claims, feed and proxy assertions passed. Run the legacy upgrade in its own disposable database. [Handover](handover/WC-025-release-readiness.md).
 
 TEST-WC025-004 · Fresh packaged finance upgrade and homepage eligibility passed with exit 0. Staff and finance screens showed the correct mock delivered and refused outcomes, and repeat operations preserved ledger and stock. [Command and results](handover/WC-025-release-readiness.md).
+
+TEST-WC016-004 · The final 218 brand archives returned their saved English and Bangla descriptions, canonical and local noindex. Ten sample collections passed desktop and mobile layout and link checks. [Commands and results](handover/WC-016-collection-descriptions.md).
+
+TEST-WC025-005 · Packaged private tracking, COD checkout concurrency and courier polling passed from 6a48571 in two isolated MariaDB fixtures. [Evidence](handover/WC-025-release-readiness.md).
+
+TEST-WC016-005 · The disposable -CollectionDescriptions run verified 223 native terms after dry-run, apply and repeat, including preservation of one prior Bangla merchant edit. The three manufacturer links also passed a separate HTTP check on the original local preview. TEST-WC025-006 · The packaged mock staff booking test passed on 11 distinct invoices.
+
+TEST-WC016-006 · The independent offline -Seo suite exited 0. Public-mode brand controls, sourced product offers, private and filtered routes, search metadata, native sitemap, redirects and scheduled audits passed.
