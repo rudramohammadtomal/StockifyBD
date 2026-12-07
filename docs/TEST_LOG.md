@@ -278,3 +278,5 @@ TEST-WC024-003 · Local retailer rename verified against every backed-up field, 
 TEST-WC023-004 · -BundleCommit fdd8291 -Recovery and -BundleCommit fdd8291 -EncryptedRecovery each exited 0. The encrypted run rejected an unrelated key and a modified envelope and recovered both synthetic COD orders and 77 verified files. [Evidence](handover/WC-023-offline-recovery.md).
 
 TEST-WC023-005 · The encrypted drill with the editorial fixture exited 0. The recovered brand description, warranty, manufacturer reference and original order state matched the snapshot. Later order and brand edits remained only on the source.
+
+TEST-WC024-004 · The packaged -RetailerRollback fixture exited 0. It rejected a damaged ledger, preserved a later merchant edit at listing 52, kept the completed 50-row batch, reversed the partial next batch and passed retry, repeat and reapply on 53 synthetic listings. [Command and observations](handover/WC-024-retailer-name.md).

@@ -1,8 +1,15 @@
 <?php
 // WP-CLI only. The private copy ledger is outside WordPress and outside Git.
+$demo = defined('DB_ENGINE') && DB_ENGINE === 'sqlite' && home_url() === 'http://127.0.0.1:8895';
+$marker = dirname(ABSPATH).'/fixture-marker';
+$lab = DB_NAME === 'stockifybd_hpos_fixture' && home_url() === 'http://127.0.0.1:8896' &&
+    getenv('SBD_LAB_SITE') && realpath(ABSPATH) === realpath(getenv('SBD_LAB_SITE')) &&
+    defined('WP_HTTP_BLOCK_EXTERNAL') && WP_HTTP_BLOCK_EXTERNAL && defined('DISABLE_WP_CRON') && DISABLE_WP_CRON &&
+    is_file($marker) && trim(file_get_contents($marker)) === 'stockifybd-wc002-offline-v1';
 if (!defined('WP_CLI') || !WP_CLI || wp_get_environment_type() !== 'local' ||
-    home_url() !== 'http://127.0.0.1:8895' || !defined('DB_ENGINE') || DB_ENGINE !== 'sqlite' ||
-    !is_file(WPMU_PLUGIN_DIR.'/stockifybd-local.php')) WP_CLI::error('StockifyBD local SQLite store required.');
+    !is_file(WPMU_PLUGIN_DIR.'/stockifybd-local.php') || (!$demo && !$lab)) {
+    WP_CLI::error('The StockifyBD local preview or marked offline fixture is required.');
+}
 require_once __DIR__.'/catalog-retailer-name.php';
 $mode = $args[0] ?? 'check';
 if (!in_array($mode,['check','prepare','apply','verify','rollback'],true)) WP_CLI::error('Unknown operation.');

@@ -1,5 +1,6 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
 $ErrorActionPreference = 'Stop'
+if ($RetailerRollback -and $CatalogMigration) { throw 'Run the full import and the synthetic copy rollback in separate fixtures.' }
 if ($EncryptedRecovery) { $Recovery=$true }
 if ($Feed) { $Marketing=$true }
 if ($NginxCacheTest) { $CachePolicy=$true }
@@ -157,6 +158,10 @@ try {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
         python tests/cod-finance.py
         if ($LASTEXITCODE) { throw 'Mock COD reconciliation tests failed' }
+    }
+    if ($RetailerRollback) {
+        python tests/retailer-rollback.py
+        if ($LASTEXITCODE) { throw 'Retailer rollback drill failed' }
     }
     if ($CollectionDescriptions) {
         Run-Wp eval-file "$root/tests/collection-descriptions-fixture.php" seed

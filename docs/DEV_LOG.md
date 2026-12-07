@@ -141,3 +141,5 @@ WC-013 · Reviewed the two owner-provided guides and added an offline request/re
 WC-024 · Applied the owner-approved retailer rename and verified every changed listing. Six-month service warranties stay in the imported product copy. [Handover](handover/WC-024-retailer-name.md).
 
 WC-023 · Added an encrypted handoff to the existing disposable HPOS restore. The ordinary and encrypted paths both passed on the pushed storefront package. Live bookings stayed disabled.
+
+WC-024 · Added a disposable-fixture entry point for the real retailer-name updater and exercised rollback after a merchant edit. [Resume instructions](handover/WC-024-retailer-name.md).

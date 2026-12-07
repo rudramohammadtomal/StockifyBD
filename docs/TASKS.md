@@ -186,3 +186,7 @@ WC-013 offline contract follow-up claimed on feat/WC-032-shopping-experience. Co
 WC-024 retailer rename · READY_FOR_REVIEW. All 6,776 affected listings verified against the saved preimages. TEST-WC024-003.
 
 WC-023 follow-up claimed by Codex on feat/WC-032-shopping-experience from fdd8291 at 2026-12-07 15:06:36Z. Rehearse encrypted backup and authenticated restore of disposable HPOS data. Check wrong-key and damaged inputs before restoring, with all integrations offline.
+
+WC-023/WC-024 rollback follow-up claimed by Codex on feat/WC-032-shopping-experience at 2026-12-07 15:17:33Z from 61faa77. Exercise the actual copy updater on synthetic listings in a disposable database, including a later merchant edit, preservation of the original backup and safe retry.
+
+WC-024 copy rollback verified on 53 synthetic products in the offline lab. TEST-WC024-004 covers a damaged ledger, partial-batch rollback and retry. [Handover](handover/WC-024-retailer-name.md).

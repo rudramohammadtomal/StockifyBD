@@ -46,3 +46,5 @@ WC-033 · On the original local preview, run `node tests/storefront-preview.cjs 
 WC-016 archive content · Use python -X utf8 tests/local-brand-pages.py for the full local brand inventory, node tests/storefront-preview.cjs --category-guides for representative desktop/mobile archives and scripts/test-hpos.ps1 -CollectionDescriptions for blank fields, repeat imports and merchant edits on disposable Woo terms.
 
 WC-023 encrypted restore · Run scripts/test-hpos.ps1 -EncryptedRecovery -BundleCommit fdd8291. Wrong-key and damaged-envelope cases precede restoration into an empty HPOS database. Add -CatalogMigration for a product-only catalog-scale run. [Handover](handover/WC-023-offline-recovery.md).
+
+WC-024 copy rollback · Run scripts/test-hpos.ps1 -RetailerRollback -BundleCommit fdd8291 in its own fresh fixture. This checks a damaged protected copy, interruption at a batch boundary and a later merchant edit. The product-only migration rehearsal uses a separate fixture.

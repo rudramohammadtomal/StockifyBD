@@ -125,3 +125,5 @@ WC-013 · Added an offline checker for sanitized Steadfast samples. Recurring co
 WC-024 · Imported product descriptions now use StockifyBD and retain original warranty wording. Product costs, prices and inventory received no edits.
 
 WC-023 · Added a local encrypted backup/restore acceptance test for orders, catalog data, site files and mock courier state. The storefront runtime is unchanged.
+
+WC-024 · Added a repeatable local rollback test for retailer-name edits and documented recovery when a merchant has since edited a description.
