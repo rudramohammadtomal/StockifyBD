@@ -192,3 +192,7 @@ WC-023/WC-024 rollback follow-up claimed by Codex on feat/WC-032-shopping-experi
 WC-024 copy rollback verified on 53 synthetic products in the offline lab. TEST-WC024-004 covers a damaged ledger, partial-batch rollback and retry. [Handover](handover/WC-024-retailer-name.md).
 
 WC-023 catalog-scale follow-up by Codex, feat/WC-032-shopping-experience from 61faa77. Run the encrypted recovery of the complete imported product database and the separate catalog photo archive on this computer. The photo drill reads the existing local manifest and owns a fresh working directory.
+
+WC-025 package verification claimed by Codex at 2026-12-07 15:47Z from 10d887c on feat/WC-032-shopping-experience. Rebuild twice and validate the pushed candidate offline.
+
+WC-025 package verification passed locally on 10d887c. See TEST-WC025-007. Private staging acceptance remains blocked.

@@ -145,3 +145,5 @@ WC-023 · Added an encrypted handoff to the existing disposable HPOS restore. Th
 WC-024 · Added a disposable-fixture entry point for the real retailer-name updater and exercised rollback after a merchant edit. [Resume instructions](handover/WC-024-retailer-name.md).
 
 WC-023 · Completed encrypted drills for the imported database and independently for the complete catalog photo archive. Kept every backup, photo and test key outside Git. The private staging and independently stored backup exercise remains open.
+
+WC-025 · Verified the private GitHub recovery handover and rebuilt the exact pushed candidate. [Local release evidence](handover/WC-025-release-readiness.md).

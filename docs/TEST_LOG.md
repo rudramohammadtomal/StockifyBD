@@ -284,3 +284,5 @@ TEST-WC024-004 · The packaged -RetailerRollback fixture exited 0. It rejected a
 TEST-WC023-006 · `python tests/catalog-media-recovery.py --encrypted` exited 0. All 20,355 catalog photos matched their original import digests after authenticated recovery. Wrong key and altered envelope were rejected. [Full results and timings](handover/WC-023-offline-recovery.md).
 
 TEST-WC023-007 · `scripts/test-hpos.ps1 -BundleCommit fdd8291 -EncryptedRecovery -CatalogMigration` exited 0. Both COD orders, shipment states, the backup cutoff and all 9,698 products and variations matched, including catalog copy, prices and inventory. [Sizes, signatures and command](handover/WC-023-offline-recovery.md).
+
+TEST-WC025-007 · Two builds of the pushed 10d887c candidate matched. All 65 runtime files matched the previous recovery-tested bundle byte for byte. PHP, JavaScript and PNG checks exited 0. [Commands and digest](handover/WC-025-release-readiness.md).

@@ -36,3 +36,9 @@ The exact 6a48571 runtime passed two further offline runs of scripts/test-hpos.p
 The fresh -BundleCommit 6a48571 -Bookings fixture also passed. Staff previews required the correct role and approval, concurrent single/bulk submissions and worker exits reconciled, and all 11 mock invoices had the expected submit counts and unpaid COD state. Keep the local editorial data with the database backup for future staging. [Reproduction and content checks](WC-016-collection-descriptions.md).
 
 GitHub checkpoint fdd8291 includes all five editorial, contract and retailer-rename commits requested on 7 December. The remote WC-024 handover matched local Git blob edbcb15bf9ea3e71781e6a91cc53bc8e138d0f20. The local WC-023 encrypted recovery follow-up uses the storefront package built from this exact commit. [Recovery handover](WC-023-offline-recovery.md).
+
+## Recovery-tested candidate on GitHub
+
+The private storefront branch was verified at `10d887c16299b52edd60520a84be3d94a98b3a77` after the four recovery commits were pushed. GitHub returned the same recovery handover blob as the local commit, `0033cdac96da93696965c83c22fb27c71803128d`.
+
+TEST-WC025-007. Run `python scripts/build-review-bundle.py 10d887c` twice and then `python tests/review-bundle.py StockifyBD-10d887c16299.zip` from the repository root. Both builds exited 0 and produced the same 177,083-byte ZIP. SHA-256 was `6775ab8c8c4b01e5a71e67f77ece198ff5dbf7c94dd954402e230b44cf0e00be`. All 65 files matched their Git blobs. The archive checks passed for 51 PHP files, four JavaScript files and three PNG images. The other seven files are static assets. A separate ZIP member comparison against StockifyBD-fdd829102424.zip matched every file path and all 65 file contents byte for byte. This connects the pushed candidate to the preceding local HPOS recovery test. Actual hosting and off-site recovery acceptance still require private staging.
