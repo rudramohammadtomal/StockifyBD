@@ -64,3 +64,5 @@ Before upgrading a retained staging copy, pause mock workers and back up Woo/HPO
 ## WC-016 public-site preflight and rollback
 
 Review the [search checklist](SEARCH_DISCOVERY.md). Check the WordPress environment, Reading visibility, Woo coming-soon setting, sitemap XML and privacy rules before allowing public indexing. Keep staging access-controlled. Confirm actual pretty URLs and cache headers on the host. If rolling back, disable the optional SEO schedule before restoring the preceding plugin and theme; the previous code ignores the new metadata. Preserve old URL mappings and reconcile any slugs changed since deployment before removing the new redirect handler. No schema migration is involved.
+
+Apply the [WC-022 cache bypass rules and acceptance checks](handover/WC-022-cache-and-performance.md) at the host before enabling a shared cache. The PHP plugin alone cannot control responses a proxy serves before WordPress runs.

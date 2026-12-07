@@ -25,7 +25,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
-| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | TODO | — |
+| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC022-001 |
 | WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | TODO | — |
 | WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | TODO | — |
 | WC-025 | 5/P0 | Staging acceptance, owner approvals and launch plan | WC-014, WC-015, WC-018, WC-023 | TODO | — |

@@ -226,3 +226,7 @@ The initial extended run missed the browser events. Enabled the DevTools Page do
 ## TEST-WC021-001 · Local feed
 
 The read-only full-catalog audit parsed 8,254 items, 278 variations and 7,455 sourced offers. The original baseline audit needed permission to read the local SQLite database and then passed. The disposable -Feed tests compared actual ViewContent, AddToCart and Purchase IDs, exercised sale prices, exclusions and interruptions, and regenerated the same file. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+## TEST-WC022-001 · Two guest sessions and catalog freshness
+
+Local -CachePolicy -Claims -Staff passed. Six mobile cold browser-cache loads across baseline and final measurements transferred the same bytes and request count. [Exact commands and measurements](handover/WC-022-cache-and-performance.md).

@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy)
 $ErrorActionPreference = 'Stop'
 if ($Feed) { $Marketing=$true }
 Set-Location (Join-Path $PSScriptRoot '..')
@@ -100,6 +100,10 @@ try {
         if ($Feed) { $env:SBD_TEST_CATALOG_FEED='1' }
         python tests/marketing-consent.py
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
+    }
+    if ($CachePolicy) {
+        python tests/store-cache.py
+        if ($LASTEXITCODE) { throw 'Store cache policy checks failed' }
     }
     if ($Claims) {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')

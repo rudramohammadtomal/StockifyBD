@@ -113,3 +113,5 @@ WC-020 started from adb53a8. Recorded the confirmed COD Purchase milestone befor
 WC-020 completed the local Meta mock. Reused the existing queue, added pre-order occurrences and checked the browser events against the server envelopes. The corrected browser harness observes events before the product page executes. Local integration review is pending.
 
 WC-021 reused the store’s sourcing and Meta catalog ID rules, implemented an atomic local feed, verified real variation landing URLs and added an editable WordPress campaign template. The owner confirmed that unmarked products are new. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+WC-022: Found missing private cache controls on anonymous cart and checkout. Implemented request and Woo route policies, preserved stronger private headers, and tested two guest carts and an actual catalog edit. [Handover](handover/WC-022-cache-and-performance.md).

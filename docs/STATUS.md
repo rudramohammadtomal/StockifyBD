@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-022 passed local private-cache, price/stock freshness, staff and service checks. The hosting proxy still needs a staging acceptance run. [Cache and performance handover](handover/WC-022-cache-and-performance.md).
+
 WC-021 is READY_FOR_REVIEW locally. The private product feed contains 8,254 offers, including 7,455 sourced items and 278 variations. [WC-021 handover](handover/WC-021-catalog-feed.md). WC-022 is next.
 
 WC-020 is READY_FOR_REVIEW locally. Browser/server identity, a consented confirmed COD Purchase for a sourced variation, retry, withdrawal and mock courier delivery passed. [WC-020 handover](handover/WC-020-meta-mock.md). WC-021 is next.
