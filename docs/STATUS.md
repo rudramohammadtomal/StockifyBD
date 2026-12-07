@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+Candidate 89461ae passed the packaged checkout, feed, two-guest Nginx and static asset checks. No private staging host exists yet. [Local candidate and host gates](handover/WC-025-release-readiness.md).
+
 The complete local catalog photo restore passed for all 20,355 images. Host recovery testing remains pending. [Measurements](handover/WC-023-offline-recovery.md).
 
 Marketing 0.4.1 verified all 277 exported variation links. The current feed has 8,253 offers including 7,454 sourced after ordering. [Feed evidence and merchant correction](handover/WC-021-catalog-feed.md).

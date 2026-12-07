@@ -1,6 +1,7 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest)
 $ErrorActionPreference = 'Stop'
 if ($Feed) { $Marketing=$true }
+if ($NginxCacheTest) { $CachePolicy=$true }
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
 $cache = Join-Path $root '.local'
@@ -10,6 +11,15 @@ if (!(Test-Path "$bin/mariadbd.exe") -or !(Test-Path $php)) { throw 'Prepare the
 $lock = Get-Content scripts/offline-packages.json -Raw | ConvertFrom-Json
 foreach ($name in 'wordpress.zip','woocommerce.zip','wp-cli.phar') {
     if ((Get-FileHash "$cache/$name").Hash -ne $lock.$name) { throw "Package mismatch: $name" }
+}
+$bundlePath = $null
+if ($BundleCommit) {
+    $report = python scripts/build-review-bundle.py $BundleCommit
+    if ($LASTEXITCODE) { throw 'Review bundle failed Git verification' }
+    $bundle = $report | ConvertFrom-Json
+    $bundlePath = Join-Path "$cache/releases" $bundle.archive
+    if ((Get-FileHash -LiteralPath $bundlePath).Hash -ne $bundle.sha256) { throw 'Review bundle checksum mismatch' }
+    Write-Output "Verified $($bundle.files) packaged files from $($bundle.commit) with SHA-256 $($bundle.sha256)"
 }
 $lab = "$cache/hpos-" + [Guid]::NewGuid().ToString('N')
 New-Item -ItemType Directory $lab | Out-Null
@@ -54,8 +64,13 @@ try {
     if ($LASTEXITCODE) { throw 'Woo extraction failed' }
     Copy-Item "$cache/wc-lab/keys.php" "$lab/keys.php"
     Copy-Item scripts/hpos-config.php "$site/wp-config.php"
-    Copy-Item wordpress/wp-content/themes/stockifybd "$site/wp-content/themes/" -Recurse
-    Copy-Item wordpress/wp-content/plugins/stockifybd-commerce "$site/wp-content/plugins/" -Recurse
+    if ($bundlePath) {
+        tar.exe -xf $bundlePath -C $site
+        if ($LASTEXITCODE) { throw 'Could not install the verified bundle in the disposable store' }
+    } else {
+        Copy-Item wordpress/wp-content/themes/stockifybd "$site/wp-content/themes/" -Recurse
+        Copy-Item wordpress/wp-content/plugins/stockifybd-commerce "$site/wp-content/plugins/" -Recurse
+    }
     New-Item -ItemType Directory "$site/wp-content/mu-plugins" | Out-Null
     Copy-Item wordpress/wp-content/mu-plugins/stockifybd-local.php "$site/wp-content/mu-plugins/"
     & $php scripts/install-fixture.php $lab
@@ -71,7 +86,9 @@ try {
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
     if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance -or $Marketing -or $Recovery) {
-        Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
+        if (!$bundlePath) {
+            Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
+        }
         Run-Wp plugin activate stockifybd-courier
         & $php tests/courier-mode.php
         if ($LASTEXITCODE) { throw 'Courier environment checks failed' }
@@ -96,7 +113,9 @@ try {
     }
     if ($Marketing) {
         Run-Wp stockifybd courier install
-        Copy-Item wordpress/wp-content/plugins/stockifybd-marketing "$site/wp-content/plugins/" -Recurse
+        if (!$bundlePath) {
+            Copy-Item wordpress/wp-content/plugins/stockifybd-marketing "$site/wp-content/plugins/" -Recurse
+        }
         Copy-Item tests/marketing-settings.php "$site/wp-content/mu-plugins/"
         Run-Wp plugin activate stockifybd-marketing
         Run-Wp stockifybd marketing install
@@ -111,7 +130,9 @@ try {
         if ($LASTEXITCODE) { throw 'Offline recovery drill failed' }
     }
     if ($CachePolicy) {
-        python tests/store-cache.py
+        $cacheArgs = @()
+        if ($NginxCacheTest) { $cacheArgs = @('--nginx',$NginxCacheTest) }
+        python tests/store-cache.py @cacheArgs
         if ($LASTEXITCODE) { throw 'Store cache policy checks failed' }
     }
     if ($Claims) {

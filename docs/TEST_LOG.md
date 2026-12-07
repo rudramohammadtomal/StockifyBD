@@ -250,3 +250,5 @@ TEST-WC015-AVAILABILITY · -Pages passed on fresh MariaDB/HPOS. Four local demo 
 TEST-WC021-002 · Baseline 1 mismatch in 278 variation URLs. Following the fix, 277/277 matched. Full XML audit and disposable -Feed suite passed, including the no-attribute regression. [Commands](handover/WC-021-catalog-feed.md).
 
 TEST-WC023-002 · python tests/catalog-media-recovery.py exited 0. Every restored WebP matched its original import digest. Backup 206.9 s; extraction and verification 251.2 s. [Details](handover/WC-023-offline-recovery.md).
+
+TEST-WC022-002 · Bundled -Feed -NginxCacheTest passed two isolated guests, current prices/stock, private responses and HTTP 304 for a content-addressed photo. [Command and scope](handover/WC-022-cache-and-performance.md).

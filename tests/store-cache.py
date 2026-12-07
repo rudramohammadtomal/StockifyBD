@@ -1,4 +1,8 @@
 """HTTP cache contracts for ordinary store journeys on the disposable HPOS site."""
+import argparse
+from contextlib import nullcontext
+from pathlib import Path
+import socket
 import http.cookiejar
 import json
 import re
@@ -9,6 +13,10 @@ from html import unescape
 
 from staff_http import base, php, root, site
 
+parser=argparse.ArgumentParser()
+parser.add_argument('--nginx',type=Path,help='Optional local Nginx executable to exercise the proxy cache configuration.')
+args=parser.parse_args()
+
 def phase(name):
     return subprocess.check_output([php,root/'.local/wp-cli.phar','--path='+str(site),'eval-file','tests/cache-fixture.php',name],
                                    cwd=root,text=True,timeout=90).strip()
@@ -18,6 +26,7 @@ def visitor():
 
 def fetch(client,url):
     with client.open(url,timeout=30) as response:
+        if args.nginx: assert response.headers.get('X-Stockify-Test-Proxy')=='yes'
         return response.headers,response.read().decode()
 
 def private(headers):
@@ -30,11 +39,7 @@ def refresh(headers):
 def badge(html):
     return int(re.search(r'class="cart-quantity"[^>]*>(\d+)</span>',html)[1])
 
-info=json.loads(phase('seed'))
-server=subprocess.Popen([php,'-S','127.0.0.1:8896','-t',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-try:
-    time.sleep(.8)
-    assert server.poll() is None
+def check_store(info):
     first,second=visitor(),visitor()
     for name in ['cart','account','legacy','policy']:
         headers,_=fetch(visitor(),info[name])
@@ -73,6 +78,22 @@ try:
     refresh(headers)
     assert re.search(r'654(?:[.,]00)?',unescape(body))
     print('PASS catalog HTML and public Store API require revalidation and show edited price and sold-out status',flush=True)
+info=json.loads(phase('seed'))
+port=8896
+gateway=nullcontext()
+if args.nginx:
+    from cache_proxy import proxy, verify_photo
+    with socket.socket() as listener:
+        listener.bind(('127.0.0.1',0))
+        port=listener.getsockname()[1]
+    gateway=proxy(args.nginx.resolve(strict=True),port)
+server=subprocess.Popen([php,'-S',f'127.0.0.1:{port}','-t',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+try:
+    time.sleep(.8)
+    assert server.poll() is None
+    with gateway:
+        check_store(info)
+        if args.nginx: verify_photo()
 finally:
     server.terminate()
     server.wait(timeout=15)

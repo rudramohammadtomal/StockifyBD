@@ -70,3 +70,5 @@ Apply the [WC-022 cache bypass rules and acceptance checks](handover/WC-022-cach
 The [local recovery drill and rollback sequence](handover/WC-023-offline-recovery.md) cover hybrid file/database recovery and prevention of side-effect replay. Record actual hosting and merchant evidence before release.
 
 Review the [WC-025 package and acceptance record](handover/WC-025-release-readiness.md) before proposing staging work. The generated ZIP contains only the project theme and three plugins. Runtime and data are separate.
+
+For a public Nginx origin, the optional [static catalog photo and dynamic cache configuration](store-cache.nginx.conf) was exercised with two guests and an edited product in a disposable local store. Apply only after reviewing the eventual host’s server root, active locations and inherited caching. [Rehearsal and limitations](handover/WC-022-cache-and-performance.md).

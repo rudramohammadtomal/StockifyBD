@@ -129,3 +129,5 @@ WC-015 · Applied the two-day availability callback to English and Bangla pages 
 WC-021 · Found one imported variation opening the parent group without a selection. The feed and mock storefront now share Woo variation resolution. The complete store catalog is preserved. [Evidence](handover/WC-021-catalog-feed.md).
 
 WC-023 · Verified an independent local restore of all 20,355 product photos using the private import manifest. No uploads or archives entered Git. [Measured result](handover/WC-023-offline-recovery.md).
+
+WC-022/WC-025 · Ran checkout, feed and cache checks from the verified ZIP and tested the optional Nginx server snippet at loopback. The owner confirmed no staging site exists yet.
