@@ -6,7 +6,7 @@ The bundle contains the custom theme and commerce, courier and marketing plugins
 
 | Before any production decision | Evidence or action still required |
 | --- | --- |
-| Customer-facing policies | Owner approval of refund method and payout deadline when a COD replacement is unavailable; publish approved wording only. |
+| Customer-facing policies | Two-day callback and customer choice confirmed. Support agrees a refund method and expected date for each approved paid claim. Review final bilingual policy before public launch. |
 | Host and operations | Private staging target and access, actual renewal cost and quotas, encrypted off-host backup and restore, verified host cron, TLS and shared-cache bypass. Rehearse rollback and reconcile newer orders. |
 | Catalog | 9,698 source rows reconciled on the demo. Source permalinks were absent. Review redirects, one shared variation URL, outstanding feed identifiers and final host URLs. |
 | Courier | WC-013 needs a dated merchant contract and sanitized samples. Verify status and receipt semantics with separate approval. Keep live bookings, callbacks and side-effect workers disabled. |

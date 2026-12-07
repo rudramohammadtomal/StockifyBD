@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The two-day availability callback is visible in both languages on the four affected local preview pages. [Policy decision and verification](handover/WC-015-availability-callback.md).
+
 WC-025 produced a verified local review bundle. Staging acceptance and owner signoff remain outstanding. [Release handover and outstanding decisions](handover/WC-025-release-readiness.md).
 
 WC-024 reconciled all 9,698 imported product and variation IDs. The local URL map is complete. Original site permalinks were absent from the export. [Migration evidence](handover/WC-024-local-catalog-migration.md).

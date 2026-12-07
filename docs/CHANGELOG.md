@@ -111,3 +111,5 @@ WC-020 marketing plugin 0.3.0 adds opt-in mock shopping events and browser/serve
 WC-021 adds the private RSS product feed and the Product campaign page template. Marketing plugin 0.4.0 shares ID and product-group mapping between the feed and mock events.
 
 WC-022 · Commerce 0.11.0 protects personalized store responses and revalidates catalog prices and availability.
+
+Commerce 0.11.1 · Clarified the two-day call, cancellation, paid-return refund and optional substitute on four bilingual store pages.
