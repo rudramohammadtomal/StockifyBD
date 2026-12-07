@@ -248,3 +248,5 @@ TEST-WC025-002 · The package smoke check uses the existing portable PHP GD exte
 TEST-WC015-AVAILABILITY · -Pages passed on fresh MariaDB/HPOS. Four local demo previews matched the original hashes, updated, returned the new copy on HTTP and then reported already current. [Commands](handover/WC-015-availability-callback.md).
 
 TEST-WC021-002 · Baseline 1 mismatch in 278 variation URLs. Following the fix, 277/277 matched. Full XML audit and disposable -Feed suite passed, including the no-attribute regression. [Commands](handover/WC-021-catalog-feed.md).
+
+TEST-WC023-002 · python tests/catalog-media-recovery.py exited 0. Every restored WebP matched its original import digest. Backup 206.9 s; extraction and verification 251.2 s. [Details](handover/WC-023-offline-recovery.md).

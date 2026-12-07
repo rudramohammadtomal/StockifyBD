@@ -19,3 +19,7 @@ The recorded run restored **69 hashed files and a 178,699-byte SQL dump**. From 
 5. Prefer a compatible application rollback when the data remains valid. Where a database restore is required, retain the old installation, reconcile the cutoff gap in isolation and switch only to the approved, verified combination.
 
 The synthetic SQL and media archives are removed with the marked temporary fixture and excluded from Git. The local drill runs without a live merchant contract. WC-013 merchant-specific reconciliation and the hosting scheduler/restore acceptance are still outstanding. No staging, release or provider operations were performed.
+
+## Complete imported catalog photos · local evidence
+
+Run `python tests/catalog-media-recovery.py`. This read-only pass reads the private, original import manifest, places the exact WebP files in a temporary ZIP, restores into a newly allocated directory and compares every restored SHA-256 digest with the filename assigned by the original import. The test ran to completion with exit 0. All **20,355 distinct images** matched. The originals totaled **637,733,614 bytes**, the ZIP **642,211,736 bytes**. Packaging took **206.9 seconds** and independent extraction plus hashing took **251.2 seconds**. Source validation and final scratch cleanup are outside those intervals. This covers all imported catalog images on this drive. It does not measure encrypted off-site retrieval or the future hosting filesystem.

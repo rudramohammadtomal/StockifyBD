@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The complete local catalog photo restore passed for all 20,355 images. Host recovery testing remains pending. [Measurements](handover/WC-023-offline-recovery.md).
+
 Marketing 0.4.1 verified all 277 exported variation links. The current feed has 8,253 offers including 7,454 sourced after ordering. [Feed evidence and merchant correction](handover/WC-021-catalog-feed.md).
 
 The two-day availability callback is visible in both languages on the four affected local preview pages. [Policy decision and verification](handover/WC-015-availability-callback.md).

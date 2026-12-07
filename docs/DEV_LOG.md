@@ -127,3 +127,5 @@ Roadmap checkpoint after WC-025: WC-013 awaits dated merchant documentation and 
 WC-015 · Applied the two-day availability callback to English and Bangla pages and verified four existing local previews. [Policy handover](handover/WC-015-availability-callback.md).
 
 WC-021 · Found one imported variation opening the parent group without a selection. The feed and mock storefront now share Woo variation resolution. The complete store catalog is preserved. [Evidence](handover/WC-021-catalog-feed.md).
+
+WC-023 · Verified an independent local restore of all 20,355 product photos using the private import manifest. No uploads or archives entered Git. [Measured result](handover/WC-023-offline-recovery.md).
