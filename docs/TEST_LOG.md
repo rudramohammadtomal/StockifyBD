@@ -234,3 +234,7 @@ Local -CachePolicy -Claims -Staff passed. Six mobile cold browser-cache loads ac
 ## TEST-WC023-001 · Isolated database and files restore
 
 The -Recovery harness exited 0. It restored 69 checked files, two unpaid orders and the mock ledgers in 50.2 seconds. A named cron heartbeat ran once and the repeated ledger comparison passed. [Exact command and scope](handover/WC-023-offline-recovery.md).
+
+## TEST-WC024-001 · Original export and URL mapping
+
+All 9,698 source IDs, destination IDs and stock settings reconciled. Sample local HTTP product destinations passed. One parent/variation public URL is shared. No original permalinks were supplied. [Commands and counts](handover/WC-024-local-catalog-migration.md).

@@ -27,7 +27,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC022-001 |
 | WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | BLOCKED | Local drill passed · host and merchant evidence outstanding · TEST-WC023-001 |
-| WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | TODO | — |
+| WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC024-001 |
 | WC-025 | 5/P0 | Staging acceptance, owner approvals and launch plan | WC-014, WC-015, WC-018, WC-023 | TODO | — |
 | WC-026 | 6/P2 | Future online gateway (no current build) | Owner approval | DEFERRED | — |
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |

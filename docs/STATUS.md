@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-024 reconciled all 9,698 imported product and variation IDs. The local URL map is complete. Original site permalinks were absent from the export. [Migration evidence](handover/WC-024-local-catalog-migration.md).
+
 WC-023 passed its isolated backup/restore and cron rehearsal. Merchant-specific reconciliation and host recovery evidence remain open. [Recovery handover](handover/WC-023-offline-recovery.md).
 
 WC-022 passed local private-cache, price/stock freshness, staff and service checks. The hosting proxy still needs a staging acceptance run. [Cache and performance handover](handover/WC-022-cache-and-performance.md).
