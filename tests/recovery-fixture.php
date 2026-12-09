@@ -15,6 +15,11 @@ $brand_copy = "Recovery brand guide.\n\nব্র্যান্ডের পর
 $late_brand_copy = $brand_copy."\n\nEdited after backup.";
 $source_url = 'https://manufacturer.example.invalid/recovery-model';
 
+// Older release packages predate the campaign dashboard permission.
+$commerce = get_file_data(WP_PLUGIN_DIR.'/stockifybd-commerce/stockifybd-commerce.php', ['version'=>'Version']);
+$has_campaign_roles = version_compare($commerce['version'], '0.12.1', '>=');
+$campaign_cap = 'sbd_view_campaign_report';
+
 if ($phase==='seed') {
     wp_set_current_user((int)get_users(['role'=>'administrator','fields'=>'ID','number'=>1])[0]);
     $product=new WC_Product_Simple();
@@ -67,6 +72,9 @@ if ($phase==='seed') {
     if (!$brand || is_wp_error(wp_update_term($brand->term_id,'product_brand',['description'=>$late_brand_copy]))) {
         WP_CLI::error('Could not exercise the later merchant edit.');
     }
+    if ($has_campaign_roles) {
+        get_role('sbd_content')->remove_cap($campaign_cap);
+    }
     echo (int)$late->get_id();
     return;
 } elseif (!in_array($phase,['verify','verify-source'],true)) WP_CLI::error('Unexpected recovery phase.');
@@ -74,6 +82,20 @@ if ($phase==='seed') {
 [$orders,$upload]=get_option('sbd_recovery_sample');
 [$table,$events]=Courier\tables();
 $snapshot=['orders'=>[], 'order_ids'=>wc_get_orders(['type'=>'shop_order','return'=>'ids','limit'=>-1,'orderby'=>'ID','order'=>'ASC'])];
+if ($has_campaign_roles) {
+    $allowed = ['administrator', 'shop_manager', 'sbd_reporting'];
+    if ($phase !== 'verify-source') {
+        $allowed[] = 'sbd_content';
+    }
+    foreach (['administrator','shop_manager','sbd_content','sbd_reporting','sbd_support',
+              'sbd_inventory','sbd_fulfillment','sbd_finance','customer'] as $slug) {
+        $role = get_role($slug);
+        if (!$role || $role->has_cap($campaign_cap) !== in_array($slug, $allowed, true)) {
+            WP_CLI::error("Campaign report permission mismatch for $slug in $phase.");
+        }
+        $snapshot['campaign_access'][$slug] = $role->has_cap($campaign_cap);
+    }
+}
 foreach ($orders as $state=>$id) {
     $order=wc_get_order($id);
     if (!$order || ! $order->has_status('on-hold') || $order->get_date_paid() || $order->get_payment_method()!=='cod' ||

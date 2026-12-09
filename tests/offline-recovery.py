@@ -124,6 +124,9 @@ print('PASS one post-backup order and one later order edit stayed on the source;
 
 print('PASS bilingual brand, product warranty, manufacturer reference and unmanaged inventory survived at cutoff; later brand edit stayed on the source',flush=True)
 
+if 'campaign_access' in baseline:
+    print('PASS all nine campaign role permissions matched the backup; the later content-role revocation stayed on the source', flush=True)
+
 if catalog is not None:
     if json.loads(wp(target,'eval-file','tests/imported-catalog.php')) != catalog:
         raise RuntimeError('Full restored catalog differs from the original.')
