@@ -290,3 +290,5 @@ TEST-WC025-007 · Two builds of the pushed 10d887c candidate matched. All 65 run
 TEST-WC021-004 · The complete private corrections report and editor links matched the 9,628 published records. Desktop and mobile filtering passed. [Commands and totals](handover/WC-021-catalog-feed.md).
 
 TEST-WC021-005 · The initial `scripts/test-hpos.ps1 -Feed` correction regression passed. A synthetic sourced item with a verified exact MPN moved from the report into the feed with undefined inventory. A variation kept its own GTIN and omitted the parent’s family-level MPN. The report and XML survived lock contention and interruption. The real feed still contains 8,253 offers and all 277 variation links matched ViewContent. The subsequent private brand filter showed 171 suggestions on desktop and mobile.
+
+TEST-WC021-006 · `scripts/test-hpos.ps1 -CampaignReport` exited 0. Normal staff HTTP logins exercised the dashboard, including a role upgrade, both attribution views, adjusted confirmation value, unassigned orders, refusal of consent, expiry and withdrawal. [Numbers and evidence](handover/WC-021-campaign-order-dashboard.md).

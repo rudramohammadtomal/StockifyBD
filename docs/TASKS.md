@@ -202,3 +202,5 @@ WC-021 catalog correction follow-up claimed by Codex at 2026-12-09 11:03Z from f
 WC-019/WC-021 dashboard follow-up claimed by Codex at 2026-12-09 11:07Z from cd7d63c on feat/WC-032-shopping-experience. Build the planned aggregate campaign order dashboard for consented data and exercise its permissions, attribution, confirmation and withdrawal in the offline HPOS mock.
 
 WC-021 correction report follow-up from cd7d63c on feat/WC-032-shopping-experience. Surface unambiguous existing brand names at the beginning of excluded product titles as merchant-review hints only.
+
+WC-020/WC-021 variation follow-up claimed by Codex at 2026-12-09 11:18Z from 46a1612 on feat/WC-032-shopping-experience. Check overlapping choices in Woo, feed and mock product views using a disposable local store.

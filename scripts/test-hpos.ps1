@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$CampaignReport,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$CampaignReport,[switch]$VariationLinks,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
 $ErrorActionPreference = 'Stop'
 if ($RetailerRollback -and $CatalogMigration) { throw 'Run the full import and the synthetic copy rollback in separate fixtures.' }
 if ($EncryptedRecovery) { $Recovery=$true }
@@ -129,6 +129,12 @@ try {
         }
         python tests/marketing-consent.py
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
+    }
+    if ($VariationLinks) {
+        if (!$bundlePath -and !$Marketing) {
+            Copy-Item wordpress/wp-content/plugins/stockifybd-marketing "$site/wp-content/plugins/" -Recurse
+        }
+        Run-Wp eval-file "$root/tests/variation-link-fixture.php"
     }
     if ($CatalogMigration) {
         $staging = Join-Path $lab '.local/catalog-import'

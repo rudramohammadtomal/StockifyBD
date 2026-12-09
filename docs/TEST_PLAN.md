@@ -54,3 +54,5 @@ WC-023 catalog photo recovery · Run `python tests/catalog-media-recovery.py --e
 WC-021 corrections · Generate review and XML separately. Verify the published inventory with `python -X utf8 tests/catalog_review.py` and the private local report with `node tests/storefront-preview.cjs --catalog-review`. The disposable -Feed suite checks editing a synthetic product and preserving earlier report and feed files during interrupted runs.
 
 WC-021 campaign dashboard · Run `scripts/test-hpos.ps1 -CampaignReport` on an isolated HPOS store for role upgrade, first and last campaign grouping, unassigned orders, staff confirmation, expiry and withdrawal. The complete local feed and staff dashboard can also be tested together with `-Feed -CampaignReport`.
+
+WC-020/WC-021 variation links · `scripts/test-hpos.ps1 -VariationLinks` exercises the catalog matcher and the mock ViewContent path with one selection, an overlapping Any option, repeated exact options, a private sibling and a variation without a price. Add `-BundleCommit` to run the same test on a saved runtime.

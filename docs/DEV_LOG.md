@@ -153,3 +153,5 @@ WC-021 · Added the private feed correction report to local WP-CLI. Feed and rev
 WC-021 · Added merchant-verifiable brand hints to the private correction report. The browser showed 165 product and six variation hints. The comparison reads existing Woo brands only.
 
 WC-019/WC-021 · Added a capability-checked campaign order dashboard and a disposable end-to-end test. [Implementation and test command](handover/WC-021-campaign-order-dashboard.md).
+
+WC-020/WC-021 · Tightened matching for variation links. A URL must have one priced, published match before the feed or mock product view identifies a single product. Cart and order events continue to use the item actually selected in WooCommerce.
