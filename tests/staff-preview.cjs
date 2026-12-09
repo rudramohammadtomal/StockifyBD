@@ -61,7 +61,12 @@ async function verify() {
       const form = box.form;
       const data = new FormData(form,document.querySelector('#publish'));
       if (!data.getAll(box.name).includes(box.value)) return 'term missing from form';
-      const posted = await fetch(form.action,{method:'POST',body:data});
+      // WordPress names a hidden input "action", which shadows the form's DOM property.
+      const target = new URL(form.getAttribute('action'),document.baseURI);
+      if (target.href !== new URL('post.php',editUrl).href || data.get('action') !== 'editpost') {
+        return 'unexpected editor submission target or operation';
+      }
+      const posted = await fetch(target,{method:'POST',body:data});
       if (!posted.ok) return 'save status '+posted.status;
       const fresh = await fetch(editUrl,{cache:'no-store'});
       const html = new DOMParser().parseFromString(await fresh.text(),'text/html');
