@@ -55,7 +55,19 @@ async function verify() {
     }
     if (!loaded || !await value("document.querySelector('#title').value==='Fixture Audio cable & stand 0' && document.querySelector('#_sku').value==='SBD-REVIEW-0'")) throw Error('Unexpected product in fixture editor.');
     if (await value(checked+'.checked')) throw Error('Brand unexpectedly assigned before review.');
-    const saved = await value("(async()=>{const box="+checked+"; box.click(); const form=box.form; const data=new FormData(form,document.querySelector('#publish')); if (!data.getAll(box.name).includes(box.value)) return 'term missing from form'; const posted=await fetch(form.action,{method:'POST',body:data}); if(!posted.ok) return 'save status '+posted.status; const fresh=await fetch("+JSON.stringify(fixture.url)+",{cache:'no-store'}); const doc=new DOMParser().parseFromString(await fresh.text(),'text/html'); return doc.querySelector("+JSON.stringify(checkbox)+")?.checked ? 'saved' : 'fresh editor shows no assignment';})()");
+    async function submitEditor(selector, editUrl) {
+      const box = document.querySelector(selector);
+      box.click();
+      const form = box.form;
+      const data = new FormData(form,document.querySelector('#publish'));
+      if (!data.getAll(box.name).includes(box.value)) return 'term missing from form';
+      const posted = await fetch(form.action,{method:'POST',body:data});
+      if (!posted.ok) return 'save status '+posted.status;
+      const fresh = await fetch(editUrl,{cache:'no-store'});
+      const html = new DOMParser().parseFromString(await fresh.text(),'text/html');
+      return html.querySelector(selector)?.checked ? 'saved' : 'fresh editor shows no assignment';
+    }
+    const saved = await value('('+submitEditor.toString()+')('+JSON.stringify(checkbox)+','+JSON.stringify(fixture.url)+')');
     if(saved!=='saved') throw Error(saved);
     console.log('PASS shop manager saved the verified brand through the WooCommerce editor');
     return;
