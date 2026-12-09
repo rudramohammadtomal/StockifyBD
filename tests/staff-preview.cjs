@@ -40,6 +40,53 @@ async function verify() {
     return reply.result.value;
   }
   const fixture=JSON.parse(fs.readFileSync(0,'utf8'));
+  if (process.argv.includes('--catalog-brand')) {
+    if (!/^http:\/\/127\.0\.0\.1:8896\/wp-admin\/post\.php\?post=\d+&action=edit$/.test(fixture.url) || !Number.isSafeInteger(fixture.term)) throw Error('Expected the synthetic editor.');
+    await send('Network.enable');
+    await send('Network.setCookies',{cookies:fixture.cookies});
+    await send('Page.navigate',{url:fixture.url});
+    const checkbox = '#in-product_brand-'+fixture.term;
+    const checked = 'document.querySelector('+JSON.stringify(checkbox)+')';
+    let loaded = false;
+    for(let i=0;i<200;i++) {
+      loaded = await value("document.readyState==='complete' && !!"+checked+" && !!document.querySelector('#publish')");
+      if (loaded) break;
+      await pause(125);
+    }
+    if (!loaded || !await value("document.querySelector('#title').value==='Fixture Audio cable & stand 0' && document.querySelector('#_sku').value==='SBD-REVIEW-0'")) throw Error('Unexpected product in fixture editor.');
+    if (await value(checked+'.checked')) throw Error('Brand unexpectedly assigned before review.');
+    await value(checked+".click(); document.querySelector('#publish').click(); true");
+    for(let i=0;i<220;i++) {
+      try {
+        if (await value("location.search.includes('message=') && document.readyState==='complete' && !!"+checked+"?.checked")) {
+          console.log('PASS shop manager saved the verified brand through the WooCommerce editor');
+          return;
+        }
+      } catch { /* The editor is navigating after save. */ }
+      await pause(125);
+    }
+    throw Error('The saved product did not show the verified brand.');
+  }
+  if (process.argv.includes('--campaign-orders')) {
+    if (fixture.url !== 'http://127.0.0.1:8896/wp-admin/index.php?page=sbd-campaign-orders') throw Error('Expected the disposable campaign dashboard.');
+    await send('Network.enable');
+    await send('Network.setCookies',{cookies:fixture.cookies});
+    for (const [device,width,height] of [['desktop',1280,800],['mobile',390,844]]) {
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
+      await send('Page.navigate',{url:fixture.url});
+      for (let i=0;i<140;i++) {
+        if (await value("document.readyState==='complete' && !!document.querySelector('#sbd-campaign-totals tbody tr')")) break;
+        await pause(125);
+      }
+      if (await value("document.querySelectorAll('#sbd-campaign-totals tbody tr').length")!==2) throw Error('Missing campaign groups.');
+      const fits = await value("document.querySelector('#sbd-campaign-totals').getBoundingClientRect().right <= innerWidth+1");
+      if (!fits) throw Error('Campaign totals overflow the viewport.');
+      const {data} = await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      fs.writeFileSync(path.join(dest,'wc021-campaign-orders-'+device+'.png'),Buffer.from(data,'base64'));
+    }
+    console.log('PASS campaign orders visible on desktop and mobile');
+    return;
+  }
   if(fixture.label==='tracking') {
     if(!/^http:\/\/127\.0\.0\.1:8896\/track-order\/#t=[a-f0-9]{64}$/.test(fixture.url)) throw Error('Expected one-time loopback link');
     await send('Network.enable');

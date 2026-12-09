@@ -13,6 +13,7 @@ class Report(HTMLParser):
         super().__init__()
         self.rows = {}
         self.edit_ids = {}
+        self.brand_hints = set()
         self.current_id = None
         self.text = path.read_text(encoding="utf-8")
         self.feed(self.text)
@@ -26,6 +27,8 @@ class Report(HTMLParser):
             assert product_id > 0 and product_id not in self.rows
             self.rows[product_id] = attrs["data-issue"]
             self.current_id = product_id
+            if "data-brand-hint" in attrs:
+                self.brand_hints.add(product_id)
         if tag == "a" and self.current_id is not None:
             url = urlsplit(attrs["href"])
             assert url.hostname in ("127.0.0.1", "localhost", "::1") and url.path.endswith("/wp-admin/post.php")

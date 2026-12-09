@@ -24,10 +24,14 @@ function install_roles(): void {
         $role = get_role($slug);
         if ($role) foreach (CAPS as $cap) $role->add_cap('sbd_orders_' . $cap);
     }
-    update_option('sbd_staff_version',4,false);
+    foreach (['administrator','shop_manager','sbd_content','sbd_reporting'] as $slug) {
+        $role = get_role($slug);
+        if ($role) $role->add_cap('sbd_view_campaign_report');
+    }
+    update_option('sbd_staff_version',5,false);
 }
 add_action('admin_init', static function () {
-    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 4) install_roles();
+    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 5) install_roles();
 });
 add_filter('woocommerce_prevent_admin_access', static function ($prevent) {
     return $prevent && !current_user_can('sbd_orders_view') && !current_user_can('edit_products');

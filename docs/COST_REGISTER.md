@@ -81,3 +81,5 @@ WC-021 uses PHP XMLWriter, the existing Woo catalog and local disk. One current 
 WC-033 uses the existing WordPress database, WooCommerce cards and local theme. Staff can update priority SKUs and categories in the homepage editor. The public Bangladesh marketplace search list was checked manually. Recurring service cost added: BDT 0.
 
 WC-023 · The local encrypted rehearsal uses OpenSSL included in Git for Windows. No additional service, subscription or hosting cost. Actual off-host storage and key custody depend on the future host and owner-approved destination.
+
+WC-021 · The optional private HTML report uses the existing local feed scan and one replaceable file outside WordPress. The campaign dashboard reads the existing consent and order-event tables. Neither feature adds a service, subscription or scheduled export.

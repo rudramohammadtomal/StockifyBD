@@ -1,5 +1,8 @@
 """Compare the local feed to events emitted by the real mock shopping journey."""
 import hashlib
+import os
+import secrets
+import subprocess
 import json
 import re
 import urllib.parse
@@ -30,6 +33,7 @@ def verify(wp, site, request, browser, info, parent, variant, server_rows):
     assert hashlib.sha256(path.read_bytes()).digest() == first
     missing = [ids['no-identifier-'+str(n)] for n in range(7)]
     assert all(report.rows[i]=='missing_brand_or_identifier' for i in missing)
+    assert report.brand_hints.intersection(missing) == {missing[0]}
     assert len(stats['examples']['missing_brand_or_identifier']) == 5
     assert ids['private'] not in report.rows and ids['draft'] not in report.rows
     assert report.rows[ids['protected']] == report.rows[ids['hidden']] == 'visibility'
@@ -72,12 +76,23 @@ def verify(wp, site, request, browser, info, parent, variant, server_rows):
     assert json.loads(wp('eval-file','scripts/build-local-catalog-feed.php'))==stats
     assert hashlib.sha256(path.read_bytes()).digest()==first
     assert hashlib.sha256(review_path.read_bytes()).digest() == report_digest
+    from staff_http import base, login, root
+    os.environ.setdefault('SBD_TEST_PASSWORD',secrets.token_urlsafe(32))
+    editor = json.loads(wp('eval-file','tests/feed-fixture.php','brand-editor',str(missing[0])))
+    _, jar = login('feed_manager')
+    editor['cookies'] = [{'name':c.name,'value':c.value,'url':base+c.path} for c in jar]
+    subprocess.run(['node','tests/staff-preview.cjs','--catalog-brand'],cwd=root,check=True,
+                   input=json.dumps(editor),text=True,timeout=90)
     wp('eval-file','tests/feed-fixture.php','correct-identifier',str(missing[-1]))
     after_stats, updated = build_review()
-    assert updated.rows == {i:why for i,why in report.rows.items() if i!=missing[-1]}
+    assert updated.rows == {i:why for i,why in report.rows.items() if i not in (missing[0], missing[-1])}
     assert hashlib.sha256(path.read_bytes()).digest()==first
     assert json.loads(wp('eval-file','scripts/build-local-catalog-feed.php')) == after_stats
-    item = next(el for el in ET.parse(path).iter('item') if el.findtext('{*}id') == str(missing[-1]))
+    items = list(ET.parse(path).iter('item'))
+    verified = next(el for el in items if el.findtext('{*}id') == str(missing[0]))
+    assert verified.findtext('{*}brand')=='Fixture Audio' and verified.findtext('{*}price')=='199.00 BDT'
+    assert verified.findtext('{*}custom_label_0')=='source_after_order' and verified.findtext('{*}mpn') is None
+    item = next(el for el in items if el.findtext('{*}id') == str(missing[-1]))
     assert item.findtext('{*}mpn') == 'MODEL-CABLE-6' and item.findtext('{*}custom_label_0')=='source_after_order'
     assert sorted(p.name for p in path.parent.iterdir())==['catalog.lock','stockifybd-catalog-review.html','stockifybd-catalog.xml']
     print('PASS complete private report, variation identifiers and verified correction for a sourced product',flush=True)

@@ -288,3 +288,5 @@ TEST-WC023-007 · `scripts/test-hpos.ps1 -BundleCommit fdd8291 -EncryptedRecover
 TEST-WC025-007 · Two builds of the pushed 10d887c candidate matched. All 65 runtime files matched the previous recovery-tested bundle byte for byte. PHP, JavaScript and PNG checks exited 0. [Commands and digest](handover/WC-025-release-readiness.md).
 
 TEST-WC021-004 · The complete private corrections report and editor links matched the 9,628 published records. Desktop and mobile filtering passed. [Commands and totals](handover/WC-021-catalog-feed.md).
+
+TEST-WC021-005 · The initial `scripts/test-hpos.ps1 -Feed` correction regression passed. A synthetic sourced item with a verified exact MPN moved from the report into the feed with undefined inventory. A variation kept its own GTIN and omitted the parent’s family-level MPN. The report and XML survived lock contention and interruption. The real feed still contains 8,253 offers and all 277 variation links matched ViewContent. The subsequent private brand filter showed 171 suggestions on desktop and mobile.

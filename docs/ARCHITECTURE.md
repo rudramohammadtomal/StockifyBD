@@ -98,3 +98,5 @@ WC-020 schema v2 keeps the event ID primary key and order/event uniqueness. Null
 WC-021 generates a local RSS file through WP-CLI, outside the WordPress webroot. Product data comes from Woo getters, stable catalog IDs are shared with marketing events, and the feed uses the order desk’s source-after-order rule. [WC-021 handover](handover/WC-021-catalog-feed.md).
 
 The homepage shortcode samples Woo parent product IDs without replacement. The shared short-lived cache holds only eligible IDs. Each visit chooses independently, with optional priority SKUs and category matches in the first 12. Woo supplies fresh prices and native purchase actions. Deferred batches recheck visibility and stock. [Implementation and editor settings](handover/WC-033-home-collection.md).
+
+WC-021 · The staff Campaign orders screen reads consented, retained checkout and confirmation snapshots from the existing marketing tables. First/last attribution is fixed at checkout. The commerce role installer grants the dedicated reporting capability. [Screen and recovery notes](handover/WC-021-campaign-order-dashboard.md).

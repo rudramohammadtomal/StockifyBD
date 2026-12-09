@@ -131,3 +131,5 @@ WC-024 · Added a repeatable local rollback test for retailer-name edits and doc
 WC-023 · The offline recovery suite now verifies encrypted restoration of all imported product photos alongside the existing catalog and order recovery tests.
 
 WC-021 · StockifyBD Marketing 0.4.2 supports the private feed review. Each exported variation uses its own part number when available.
+
+WC-021 · Added local Dashboard → Campaign orders with separate placed and staff-confirmed COD values. The private correction report can filter product names that start with a unique existing brand.

@@ -1,8 +1,8 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$CampaignReport,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
 $ErrorActionPreference = 'Stop'
 if ($RetailerRollback -and $CatalogMigration) { throw 'Run the full import and the synthetic copy rollback in separate fixtures.' }
 if ($EncryptedRecovery) { $Recovery=$true }
-if ($Feed) { $Marketing=$true }
+if ($Feed -or $CampaignReport) { $Marketing=$true }
 if ($NginxCacheTest) { $CachePolicy=$true }
 Set-Location (Join-Path $PSScriptRoot '..')
 $root = (Get-Location).Path
@@ -123,6 +123,10 @@ try {
         Run-Wp stockifybd marketing install
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"
         if ($Feed) { $env:SBD_TEST_CATALOG_FEED='1' }
+        if ($CampaignReport) {
+            $env:SBD_TEST_CAMPAIGN_REPORT='1'
+            $env:SBD_TEST_PASSWORD=[Guid]::NewGuid().ToString('N')
+        }
         python tests/marketing-consent.py
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
     }
@@ -208,7 +212,7 @@ try {
         & "$bin/mariadb-admin.exe" --no-defaults '--host=127.0.0.1' "-P$port" '--user=root' shutdown
         if (!$instance.WaitForExit(10000)) { $instance.Kill(); $instance.WaitForExit() }
     }
-    foreach ($key in 'SBD_TEST_CATALOG_FEED','SBD_TEST_PASSWORD','MYSQL_PWD','SBD_LAB_SITE','SBD_LAB_PORT','SBD_LAB_DB_PASSWORD') { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
+    foreach ($key in 'SBD_TEST_CATALOG_FEED','SBD_TEST_CAMPAIGN_REPORT','SBD_TEST_PASSWORD','MYSQL_PWD','SBD_LAB_SITE','SBD_LAB_PORT','SBD_LAB_DB_PASSWORD') { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
     # Remove only the newly allocated private test directory after its owned process exits.
     $resolved = (Resolve-Path -LiteralPath $lab).Path
     if ((Split-Path $resolved -Parent) -ne $cache -or (Split-Path $resolved -Leaf) -notmatch '^hpos-[0-9a-f]{32}$') { throw 'Unexpected cleanup path' }

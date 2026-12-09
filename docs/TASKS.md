@@ -198,3 +198,7 @@ WC-025 package verification claimed by Codex at 2026-12-07 15:47Z from 10d887c o
 WC-025 package verification passed locally on 10d887c. See TEST-WC025-007. Private staging acceptance remains blocked.
 
 WC-021 catalog correction follow-up claimed by Codex at 2026-12-09 11:03Z from ff2e630 on feat/WC-032-shopping-experience. Give staff a complete private review of excluded offers using the existing feed rules, and verify manufacturer identifiers for variations.
+
+WC-019/WC-021 dashboard follow-up claimed by Codex at 2026-12-09 11:07Z from cd7d63c on feat/WC-032-shopping-experience. Build the planned aggregate campaign order dashboard for consented data and exercise its permissions, attribution, confirmation and withdrawal in the offline HPOS mock.
+
+WC-021 correction report follow-up from cd7d63c on feat/WC-032-shopping-experience. Surface unambiguous existing brand names at the beginning of excluded product titles as merchant-review hints only.

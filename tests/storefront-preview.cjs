@@ -62,9 +62,12 @@ async function verify() {
       if (!precise) throw Error('Incorrectly filtered rows.');
       const shot = await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
       fs.writeFileSync(path.join(dest,'wc021-corrections-'+device+'.png'),Buffer.from(shot.data,'base64'));
+      await select('brand_hint');
+      const hints = await value("document.querySelectorAll('[data-brand-hint]').length");
+      if (!hints || await visible()!==hints || hints>match) throw Error('Brand hint filter differs from the report.');
       await select('');
       if (await visible()!==all) throw Error('Could not restore the full report.');
-      console.log('PASS',device,all,'catalog corrections;',match,'matching identifier reviews');
+      console.log('PASS',device,all,'catalog corrections;',match,'identifier reviews;',hints,'brand hints');
     }
     return;
   }

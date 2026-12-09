@@ -2,7 +2,7 @@
 /**
  * Plugin Name: StockifyBD Marketing
  * Description: First-party consent, campaign attribution and a local mock event outbox.
- * Version: 0.4.2
+ * Version: 0.5.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce, stockifybd-commerce
  * License: GPL-2.0-or-later
@@ -13,6 +13,7 @@ defined('ABSPATH') || exit;
 require_once __DIR__.'/storage.php';
 require_once __DIR__.'/confirmed-purchase.php';
 require_once __DIR__.'/meta-mock.php';
+if (is_admin()) require_once __DIR__.'/campaign-report.php';
 
 add_action('before_woocommerce_init', static function () {
     if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {

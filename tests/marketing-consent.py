@@ -179,6 +179,9 @@ try:
     choice(person,'off')
     phase('meta-withdrawn')
     assert json.loads(phase('counts'))==[0,0]
+    if os.environ.get('SBD_TEST_CAMPAIGN_REPORT')=='1':
+        from campaign_report import verify_campaign_orders
+        verify_campaign_orders(wp, race.client, touch, choice, place)
     print('PASS real browser Pixel and server envelope parity, private routes, cart, checkout reload, single Purchase, retry and withdrawal',flush=True)
 finally:
     server.terminate()

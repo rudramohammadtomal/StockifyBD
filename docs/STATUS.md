@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The complete [private catalog correction report](handover/WC-021-catalog-feed.md) is available locally. It lists all 1,252 excluded offers and 171 verifiable brand suggestions. The [campaign order dashboard](handover/WC-021-campaign-order-dashboard.md) uses consented placement and confirmation snapshots. The test log records acceptance.
+
 GitHub contains the four recovery commits through 10d887c and the verified [recovery handover](handover/WC-023-offline-recovery.md). The reproducible local release package matched all 65 runtime files used in the recovery tests. [Candidate evidence](handover/WC-025-release-readiness.md).
 
 The private feature branch contains all five commits through [fdd8291](https://github.com/rudramohammadtomal/StockifyBD/commit/fdd8291024245d3d64dda4035e867edd05dd61ab). The retailer-name handover on GitHub was verified against the local copy at push time. Subsequent WC-023 encrypted tests recovered both synthetic COD orders, all 9,698 imported products and variations, and all 20,355 catalog photos locally. Off-site retrieval and hosting acceptance remain open. [Recovery handover](handover/WC-023-offline-recovery.md).

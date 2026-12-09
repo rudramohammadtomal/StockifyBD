@@ -58,9 +58,13 @@ if ($phase==='seed') {
         $ids[$case]=$p->save();
         if ($case==='discontinued') wp_set_object_terms($p->get_id(),'Discontinued','product_tag');
     }
+    foreach (['Fixture Audio','Fixture Audio Plus'] as $brand_name) {
+        if (is_wp_error(wp_insert_term($brand_name,'product_brand'))) WP_CLI::error('Review term setup failed.');
+    }
     for ($n=0; $n<7; ++$n) {
         $p=new WC_Product_Simple();
-        $p->set_name('Fixture cable & stand '.$n);
+        $prefix = ['Fixture Audio','Fixture Audio Plus','For Fixture Audio','Fixture Audiophile'][$n] ?? 'Fixture';
+        $p->set_name($prefix.' cable & stand '.$n);
         $p->set_regular_price('199');
         $p->set_description('Uncounted fixture for identifier review.');
         $p->set_sku('SBD-REVIEW-'.$n);
@@ -79,6 +83,17 @@ if ($phase==='seed') {
     $child->set_regular_price('150');
     $ids['unselected-variation']=$child->save();
     echo wp_json_encode($ids);
+    return;
+}
+if ($phase==='brand-editor') {
+    $product=wc_get_product((int)$args[1]);
+    $term=get_term_by('name','Fixture Audio','product_brand');
+    if (!$product || $product->get_sku('edit')!=='SBD-REVIEW-0' || !$term || !getenv('SBD_TEST_PASSWORD')) {
+        WP_CLI::error('The synthetic brand correction is required.');
+    }
+    $user=wp_insert_user(['user_login'=>'fixture_feed_manager','user_pass'=>getenv('SBD_TEST_PASSWORD'),'role'=>'shop_manager']);
+    if (is_wp_error($user)) WP_CLI::error('Could not prepare fixture editor.');
+    echo wp_json_encode(['url'=>admin_url('post.php?post='.$product->get_id().'&action=edit'),'term'=>(int)$term->term_id]);
     return;
 }
 if ($phase==='correct-identifier') {

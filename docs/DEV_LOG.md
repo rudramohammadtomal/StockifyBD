@@ -149,3 +149,7 @@ WC-023 · Completed encrypted drills for the imported database and independently
 WC-025 · Verified the private GitHub recovery handover and rebuilt the exact pushed candidate. [Local release evidence](handover/WC-025-release-readiness.md).
 
 WC-021 · Added the private feed correction report to local WP-CLI. Feed and review use the same eligibility decisions. See TEST-WC021-004.
+
+WC-021 · Added merchant-verifiable brand hints to the private correction report. The browser showed 165 product and six variation hints. The comparison reads existing Woo brands only.
+
+WC-019/WC-021 · Added a capability-checked campaign order dashboard and a disposable end-to-end test. [Implementation and test command](handover/WC-021-campaign-order-dashboard.md).
