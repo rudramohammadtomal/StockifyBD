@@ -60,6 +60,19 @@ try {
     $long->set_price('');
     $long->save();
     check_selection($parent,'Long',0);
+    $finish = new WC_Product_Attribute();
+    $finish->set_name('Finish');
+    $finish->set_options(['Matte']);
+    $finish->set_variation(true);
+    $parent->set_attributes([$length,$finish]);
+    $parent->save();
+    $duplicate->set_attributes(['length'=>'Short','finish'=>'Matte']);
+    $duplicate->save();
+    check_selection($parent,'Short',0);
+    $selection = ['attribute_length'=>'Short','attribute_finish'=>'Matte'];
+    if (Marketing\selected_variation(wc_get_product($parent->get_id()),$selection)!==$duplicate->get_id()) {
+        WP_CLI::error('Complete two-option selection should identify the exact variation.');
+    }
     WP_CLI::success('Exact, partial, wildcard, duplicate, private sibling, and unpriced selections agree with the catalog and mock view rules.');
 } finally {
     $_GET = $original;

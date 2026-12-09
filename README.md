@@ -65,3 +65,7 @@ From the StockifyBD root run `./scripts/test-hpos.ps1 -Courier` with the existin
 ## WC-010 staff mock bookings
 
 In a prepared MariaDB mock fixture, open Order desk to preview and confirm one or more packed synthetic COD orders. Run `./scripts/test-hpos.ps1 -Bookings -Staff` from the repository root for the staff booking and recovery checks. See the [WC-010 operator handover](docs/handover/20261204-WC-010-staff-bookings.md).
+
+## Local catalog and campaign reports
+
+To review excluded offers, generate the [private WooCommerce corrections report](docs/handover/WC-021-catalog-feed.md). Open the saved HTML file on this computer, then use a product link to edit that item in the running StockifyBD preview. The optional [Campaign orders dashboard](docs/handover/WC-021-campaign-order-dashboard.md) shows placed and staff-confirmed order values in the consent-enabled HPOS mock.

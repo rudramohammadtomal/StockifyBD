@@ -133,3 +133,5 @@ WC-023 · The offline recovery suite now verifies encrypted restoration of all i
 WC-021 · StockifyBD Marketing 0.4.2 supports the private feed review. Each exported variation uses its own part number when available.
 
 WC-021 · Added local Dashboard → Campaign orders with separate placed and staff-confirmed COD values. The private correction report can filter product names that start with a unique existing brand.
+
+WC-021 · Marketing 0.5.1 excludes shared or unpriced variation choices from single-item view reporting. Unique saleable choices retain their variation ID.

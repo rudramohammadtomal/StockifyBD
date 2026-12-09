@@ -45,7 +45,7 @@ async function verify() {
     await send('Network.enable');
     await send('Network.setCookies',{cookies:fixture.cookies});
     await send('Page.navigate',{url:fixture.url});
-    const checkbox = '#in-product_brand-'+fixture.term;
+    const checkbox = 'input[type="checkbox"][name="tax_input[product_brand][]"][value="'+fixture.term+'"]';
     const checked = 'document.querySelector('+JSON.stringify(checkbox)+')';
     let loaded = false;
     for(let i=0;i<200;i++) {
