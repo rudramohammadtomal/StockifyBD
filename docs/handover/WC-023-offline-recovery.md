@@ -55,3 +55,11 @@ The database command is `powershell.exe -NoProfile -ExecutionPolicy Bypass -File
 The 58,746,150-byte envelope recovered a 58,482,548-byte SQL dump and 77 verified files. The timed interval from encryption through verification of the restored orders was 59.8 seconds, excluding initial provisioning, import, snapshot creation and the final full-catalog comparison. Two COD orders retained their unpaid balances, sourcing and packing details, one mock receipt and one queued shipment. The heartbeat ran once. One later order, a later edit to an earlier order and a later edit to a brand remained on the source. The recovered copy retained the original warranty and manufacturer link. Tests ran against two fresh local databases with outbound integrations disabled.
 
 **Next acceptance step.** Once private staging and an approved independent backup destination exist, repeat retrieval with the authorized key holder and measure backup age and end-to-end recovery time. Include the private import ledger, its trusted checksum, store configuration and photo manifest in the operator's recovery inventory. Hosting, retention and key custody are open launch gates.
+
+## Campaign report access after recovery
+
+The WC-021 catalog and campaign handovers are on the private GitHub branch at b2c285c. Local test commit 98102c7 extends the encrypted drill for Commerce 0.12.1 and later. Reproduce with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit b2c285c -EncryptedRecovery`. It checks nine WordPress roles, then revokes campaign-report access for the synthetic content role on the source after the backup.
+
+Before reopening a restored admin area, compare staff access with changes approved since the backup. Reapply later revocations and verify the affected roles in the recovered store. The database backup only represents the roles at its cutoff.
+
+TEST-WC023-008 passed on 9 December 2026. The restore reproduced all nine roles at the cutoff. Four had campaign-report access, five did not. The later removal of content-role access remained effective on the source. Both synthetic COD orders, their mock shipment states and 78 hashed files passed verification in a 50.6-second restore interval. Hosting and off-site retrieval are still open.

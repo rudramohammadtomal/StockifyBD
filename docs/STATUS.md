@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The private GitHub feature branch contains all ten WC-021 follow-up commits through b2c285c. Its catalog and campaign handovers match the local files. TEST-WC023-008 passed against that package in an encrypted local restore. Nine campaign roles and two synthetic COD orders matched the backup. Staff permission changes after the backup need reconciliation before reopening the admin area. [Recovery evidence](handover/WC-023-offline-recovery.md).
+
 The complete [private catalog correction report](handover/WC-021-catalog-feed.md) is available locally. It lists all 1,252 excluded offers and 171 verifiable brand suggestions. The [campaign order dashboard](handover/WC-021-campaign-order-dashboard.md) uses consented placement and confirmation snapshots. The packaged editor, feed, dashboard and variation checks passed together on 9 December (TEST-WC021-009).
 
 GitHub contains the four recovery commits through 10d887c and the verified [recovery handover](handover/WC-023-offline-recovery.md). The reproducible local release package matched all 65 runtime files used in the recovery tests. [Candidate evidence](handover/WC-025-release-readiness.md).

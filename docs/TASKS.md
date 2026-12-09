@@ -208,3 +208,5 @@ WC-020/WC-021 variation follow-up claimed by Codex at 2026-12-09 11:18Z from 46a
 WC-021 native editor follow-up completed locally. The packaged feed, campaign dashboard and variation checks passed in one run, including the brand correction. TEST-WC021-009.
 
 WC-023 recovery follow-up claimed by Codex at 2026-12-09 12:00Z on feat/WC-032-shopping-experience from b2c285c. Exercise campaign-report permissions on both sides of an encrypted backup cutoff using disposable staff roles.
+
+WC-023 · TEST-WC023-008 passed locally, including the campaign access cutoff for nine roles. The full ticket still awaits private staging and off-site recovery evidence.

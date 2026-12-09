@@ -157,3 +157,7 @@ WC-019/WC-021 · Added a capability-checked campaign order dashboard and a dispo
 WC-020/WC-021 · Tightened matching for variation links. A URL must have one priced, published match before the feed or mock product view identifies a single product. Cart and order events continue to use the item actually selected in WooCommerce.
 
 WC-021 · Corrected the local browser harness to use the native WordPress form destination. The release package passed the full combined suite. No storefront, schema or catalog changes were needed for this fix.
+
+2026-12-09 · WC-021/WC-023 · Pushed the ten commits from 10d887c through b2c285c to the private feature branch. Verified its tip and both WC-021 handover blobs against GitHub. Saved the campaign permission recovery fixture in 98102c7 and started an encrypted offline restore of the pushed package.
+
+WC-023 · TEST-WC023-008 passed. Added the post-backup staff-access check to the recovery handover. Local test and documentation changes only. The deployed store, staff settings and production data were outside this drill.
