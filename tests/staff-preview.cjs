@@ -55,17 +55,10 @@ async function verify() {
     }
     if (!loaded || !await value("document.querySelector('#title').value==='Fixture Audio cable & stand 0' && document.querySelector('#_sku').value==='SBD-REVIEW-0'")) throw Error('Unexpected product in fixture editor.');
     if (await value(checked+'.checked')) throw Error('Brand unexpectedly assigned before review.');
-    await value(checked+".click(); document.querySelector('#publish').click(); true");
-    for(let i=0;i<220;i++) {
-      try {
-        if (await value("location.search.includes('message=') && document.readyState==='complete' && !!"+checked+"?.checked")) {
-          console.log('PASS shop manager saved the verified brand through the WooCommerce editor');
-          return;
-        }
-      } catch { /* The editor is navigating after save. */ }
-      await pause(125);
-    }
-    throw Error('The saved product did not show the verified brand.');
+    const saved = await value("(async()=>{const box="+checked+"; box.click(); const form=box.form; const data=new FormData(form,document.querySelector('#publish')); if (!data.getAll(box.name).includes(box.value)) return 'term missing from form'; const posted=await fetch(form.action,{method:'POST',body:data}); if(!posted.ok) return 'save status '+posted.status; const fresh=await fetch("+JSON.stringify(fixture.url)+",{cache:'no-store'}); const doc=new DOMParser().parseFromString(await fresh.text(),'text/html'); return doc.querySelector("+JSON.stringify(checkbox)+")?.checked ? 'saved' : 'fresh editor shows no assignment';})()");
+    if(saved!=='saved') throw Error(saved);
+    console.log('PASS shop manager saved the verified brand through the WooCommerce editor');
+    return;
   }
   if (process.argv.includes('--campaign-orders')) {
     if (fixture.url !== 'http://127.0.0.1:8896/wp-admin/index.php?page=sbd-campaign-orders') throw Error('Expected the disposable campaign dashboard.');
