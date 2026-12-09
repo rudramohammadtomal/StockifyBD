@@ -25,7 +25,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
 | WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
-| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC022-001 |
+| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC022-001/002/003 |
 | WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | BLOCKED | Local encrypted catalog and photo restores passed · hosting and merchant evidence pending · TEST-WC023-006/007 |
 | WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC024-001 |
 | WC-025 | 5/P0 | Staging acceptance, owner approvals and launch plan | WC-014, WC-015, WC-018, WC-023 | BLOCKED | Local package verified · staging and owner signoff pending · TEST-WC025-001 |
@@ -210,3 +210,7 @@ WC-021 native editor follow-up completed locally. The packaged feed, campaign da
 WC-023 recovery follow-up claimed by Codex at 2026-12-09 12:00Z on feat/WC-032-shopping-experience from b2c285c. Exercise campaign-report permissions on both sides of an encrypted backup cutoff using disposable staff roles.
 
 WC-023 · TEST-WC023-008 passed locally, including the campaign access cutoff for nine roles. The full ticket still awaits private staging and off-site recovery evidence.
+
+WC-022 follow-up claimed by Codex on 2026-12-09 at 12:22Z, feat/WC-032-shopping-experience from fe33649. Test the populated campaign dashboard through the local Nginx configuration as reporting staff, support and a signed-out visitor.
+
+WC-022 · Populated campaign dashboard cache checks passed locally in TEST-WC022-003. Repeat the same four visits behind the private staging host before release.

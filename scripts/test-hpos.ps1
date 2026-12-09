@@ -127,7 +127,9 @@ try {
             $env:SBD_TEST_CAMPAIGN_REPORT='1'
             $env:SBD_TEST_PASSWORD=[Guid]::NewGuid().ToString('N')
         }
-        python tests/marketing-consent.py
+        $marketingArgs = @()
+        if ($CampaignReport -and $NginxCacheTest) { $marketingArgs = @('--campaign-proxy',$NginxCacheTest) }
+        python tests/marketing-consent.py @marketingArgs
         if ($LASTEXITCODE) { throw 'Offline marketing and privacy tests failed' }
     }
     if ($VariationLinks) {

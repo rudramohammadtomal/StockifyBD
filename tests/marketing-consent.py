@@ -1,4 +1,5 @@
 """Disposable WC-019 end-to-end test. Reuse the ordinary guest COD checkout."""
+import argparse
 import concurrent.futures
 import importlib.util
 import json
@@ -62,6 +63,9 @@ def restore_rehearsal():
         assert sql(f'CHECKSUM TABLE {table}'.encode()).split()[-1]==sql(f'CHECKSUM TABLE restore_{table}'.encode()).split()[-1]
     print('PASS isolated restore of populated consent and outbox tables',flush=True)
 
+parser = argparse.ArgumentParser()
+parser.add_argument('--campaign-proxy', type=Path, help='Local Nginx binary for the campaign report cache test.')
+campaign_proxy = parser.parse_args().campaign_proxy
 info=json.loads(phase('seed'))
 server=subprocess.Popen([php,'-S','127.0.0.1:8896','-t',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
@@ -181,7 +185,7 @@ try:
     assert json.loads(phase('counts'))==[0,0]
     if os.environ.get('SBD_TEST_CAMPAIGN_REPORT')=='1':
         from campaign_report import verify_campaign_orders
-        verify_campaign_orders(wp, race.client, touch, choice, place)
+        verify_campaign_orders(wp, race.client, touch, choice, place, campaign_proxy)
     print('PASS real browser Pixel and server envelope parity, private routes, cart, checkout reload, single Purchase, retry and withdrawal',flush=True)
 finally:
     server.terminate()

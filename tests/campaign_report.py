@@ -1,7 +1,11 @@
 """Read the actual staff dashboard after consented and unconsented COD checkout."""
 from decimal import Decimal
 from html.parser import HTMLParser
+import http.client
 import json
+import socket
+from urllib.parse import urlsplit
+from urllib.request import Request
 import re
 import subprocess
 
@@ -46,7 +50,41 @@ class CampaignTable(HTMLParser):
             self.inside = False
 
 
-def verify_campaign_orders(wp, client, touch, choice, place):
+def verify_proxy_access(binary, url, reporting, support, expected):
+    from cache_proxy import proxy
+
+    with socket.socket() as listener:
+        listener.bind(('127.0.0.1', 0))
+        port = listener.getsockname()[1]
+    origin = urlsplit(url)
+    with proxy(binary.resolve(strict=True), origin.port, listen_port=port):
+        # Use the same URL for all four requests. Inspect the first guest response before redirects.
+        for visitor, jar, status in [('reporting', reporting, 200), ('support', support, 403),
+                                     ('guest', None, 302), ('reporting', reporting, 200)]:
+            request = Request(url)
+            if jar is not None:
+                jar.add_cookie_header(request)
+            conn = http.client.HTTPConnection('127.0.0.1', port, timeout=30)
+            try:
+                conn.request('GET', request.selector, headers=dict(request.header_items()))
+                response = conn.getresponse()
+                body = response.read().decode()
+                assert response.getheader('X-Stockify-Test-Proxy') == 'yes', visitor
+                assert response.status == status, (visitor, response.status)
+                directives = {item.strip().lower() for item in response.getheader('Cache-Control','').split(',')}
+                assert {'private', 'no-store'} <= directives, (visitor, directives)
+                if visitor == 'reporting':
+                    assert CampaignTable(body).rows == expected
+                else:
+                    assert 'sbd-campaign-totals' not in body and 'fixture / social / latest' not in body
+                if visitor == 'guest':
+                    assert urlsplit(response.getheader('Location','')).path == '/wp-login.php'
+            finally:
+                conn.close()
+    print('PASS Nginx returned private, no-store responses for reporting, support and guest visits to the populated campaign report', flush=True)
+
+
+def verify_campaign_orders(wp, client, touch, choice, place, proxy_binary=None):
     url = base + "/wp-admin/index.php?page=sbd-campaign-orders"
     def fixture(*args):
         return wp("eval-file", "tests/campaign-report-fixture.php", *map(str, args))
@@ -66,7 +104,7 @@ def verify_campaign_orders(wp, client, touch, choice, place):
     fixture("check-upgrade")
     staff, jar = login("campaign_sbd_reporting")
     content, _ = login("campaign_sbd_content")
-    support, _ = login("campaign_sbd_support")
+    support, support_jar = login("campaign_sbd_support")
     assert get_rows(staff) == get_rows(content) == {}
     code, body, destination = page(support, url)
     assert code == 403 and "sbd-campaign-totals" not in body
@@ -97,6 +135,8 @@ def verify_campaign_orders(wp, client, touch, choice, place):
     assert get_rows(staff) == get_rows(content, "&touch=last") == last
     assert get_rows(staff, "&touch=first") == first
     assert get_rows(staff, "&touch=unexpected") == last
+    if proxy_binary:
+        verify_proxy_access(proxy_binary, url, jar, support_jar, last)
 
     cookies = [{"name":c.name, "value":c.value, "url":base+c.path} for c in jar]
     subprocess.run(["node","tests/staff-preview.cjs","--campaign-orders"], cwd=root, check=True, timeout=60,

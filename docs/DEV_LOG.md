@@ -161,3 +161,7 @@ WC-021 · Corrected the local browser harness to use the native WordPress form d
 2026-12-09 · WC-021/WC-023 · Pushed the ten commits from 10d887c through b2c285c to the private feature branch. Verified its tip and both WC-021 handover blobs against GitHub. Saved the campaign permission recovery fixture in 98102c7 and started an encrypted offline restore of the pushed package.
 
 WC-023 · TEST-WC023-008 passed. Added the post-backup staff-access check to the recovery handover. Local test and documentation changes only. The deployed store, staff settings and production data were outside this drill.
+
+2026-12-09 · WC-023/WC-022 · Pushed 98102c7 and fe33649, then verified the private feature branch and recovery handover against GitHub. Added a local Nginx test for the populated campaign report on the same URL across three visitor identities. Uses the existing offline HPOS store and mock transports.
+
+WC-022 · TEST-WC022-003 passed after correcting the test variable. Verified the populated report, support denial, guest redirect and return visit through Nginx. Only the local test harness and tracking files changed. No deployment, schema change or new dependency.

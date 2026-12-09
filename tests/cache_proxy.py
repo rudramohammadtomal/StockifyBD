@@ -11,7 +11,7 @@ import time
 from staff_http import root, site
 
 @contextmanager
-def proxy(binary,backend_port):
+def proxy(binary,backend_port,listen_port=8896):
     if not (site.parent/'fixture-marker').is_file():
         raise RuntimeError('Disposable WooCommerce site required.')
     with tempfile.TemporaryDirectory(prefix='nginx-cache-',dir=site.parent) as folder:
@@ -27,7 +27,7 @@ http {{
     proxy_cache_path temp/cache keys_zone=store:1m;
     proxy_cache store;
     server {{
-        listen 127.0.0.1:8896;
+        listen 127.0.0.1:{listen_port};
         root "{site.as_posix()}";
         include "{(root/'docs/store-cache.nginx.conf').as_posix()}";
         location / {{
@@ -45,7 +45,7 @@ http {{
                 if process.poll() is not None:
                     raise RuntimeError((work/'logs/error.log').read_text(errors='replace'))
                 try:
-                    with socket.create_connection(('127.0.0.1',8896),timeout=.2): break
+                    with socket.create_connection(('127.0.0.1',listen_port),timeout=.2): break
                 except OSError: time.sleep(.05)
             else: raise RuntimeError('Local proxy did not start.')
             yield
