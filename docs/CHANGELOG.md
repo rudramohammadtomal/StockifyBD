@@ -129,3 +129,5 @@ WC-023 · Added a local encrypted backup/restore acceptance test for orders, cat
 WC-024 · Added a repeatable local rollback test for retailer-name edits and documented recovery when a merchant has since edited a description.
 
 WC-023 · The offline recovery suite now verifies encrypted restoration of all imported product photos alongside the existing catalog and order recovery tests.
+
+WC-021 · StockifyBD Marketing 0.4.2 supports the private feed review. Each exported variation uses its own part number when available.

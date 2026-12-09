@@ -23,6 +23,15 @@ if ($phase==='seed') {
         $product->set_description('<p>পরীক্ষা &amp; product details.</p>');
         $product->save();
     }
+    // The parent has a family-level identifier which does not identify an individual finish.
+    $family_mpn=new WC_Product_Attribute();
+    $family_mpn->set_name('MPN');
+    $family_mpn->set_options(['Family-reference-A','Family-reference-B']);
+    $parent->set_attributes(array_merge($parent->get_attributes('edit'),[$family_mpn]));
+    $parent->set_global_unique_id('4006381333931');
+    $parent->save();
+    $variant->set_global_unique_id('96385074');
+    $variant->save();
     $ids=[];
     foreach (['counted','out','private','draft','hidden','protected','missing-photo','discontinued','unknown-condition','no-price'] as $case) {
         $p=new WC_Product_Simple();
@@ -49,6 +58,15 @@ if ($phase==='seed') {
         $ids[$case]=$p->save();
         if ($case==='discontinued') wp_set_object_terms($p->get_id(),'Discontinued','product_tag');
     }
+    for ($n=0; $n<7; ++$n) {
+        $p=new WC_Product_Simple();
+        $p->set_name('Fixture cable & stand '.$n);
+        $p->set_regular_price('199');
+        $p->set_description('Uncounted fixture for identifier review.');
+        $p->set_sku('SBD-REVIEW-'.$n);
+        $p->set_image_id($photo);
+        $ids['no-identifier-'.$n]=$p->save();
+    }
     // This imported shape has no selectable options. Woo gives its child the group URL.
     $group=new WC_Product_Variable();
     $group->set_name('Fixture group without options');
@@ -63,6 +81,16 @@ if ($phase==='seed') {
     echo wp_json_encode($ids);
     return;
 }
+if ($phase==='correct-identifier') {
+    $product=wc_get_product((int)$args[1]);
+    if (!$product || $product->get_sku('edit')!=='SBD-REVIEW-6') WP_CLI::error('Synthetic review item required.');
+    $mpn=new WC_Product_Attribute();
+    $mpn->set_name('MPN');
+    $mpn->set_options(['MODEL-CABLE-6']);
+    $product->set_attributes([$mpn]);
+    $product->save();
+    return;
+}
 if ($phase==='campaign') {
     $product=wc_get_product((int)$args[1]);
     $page=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'Fixture product campaign',
@@ -75,19 +103,27 @@ if ($phase==='campaign') {
 }
 if ($phase==='failure') {
     $dir=Feed\local_directory();
+    require_once dirname(__DIR__).'/scripts/catalog-review.php';
+    $review_before=hash_file('sha256',$dir.'/stockifybd-catalog-review.html');
     $before=hash_file('sha256',$dir.'/stockifybd-catalog.xml');
     $lock=fopen($dir.'/catalog.lock','c');
     if (!flock($lock,LOCK_EX|LOCK_NB)) WP_CLI::error('Expected free lock.');
     try { Feed\generate(); WP_CLI::error('Concurrent export was not refused.'); }
     catch (RuntimeException $e) { if ($e->getMessage()!=='Another catalog export is running.') throw $e; }
+    try { \StockifyBD\CatalogReview\generate(); WP_CLI::error('Concurrent review was not refused.'); }
+    catch (RuntimeException $e) { if ($e->getMessage()!=='Another catalog export is running.') throw $e; }
     finally { flock($lock,LOCK_UN); fclose($lock); }
-    add_filter('woocommerce_product_get_price',static function ($price) {
-        static $calls=0;
+    $calls=0;
+    add_filter('woocommerce_product_get_price',static function ($price) use (&$calls) {
         if (++$calls===3) throw new RuntimeException('Synthetic interrupted export.');
         return $price;
     });
     try { Feed\generate(); WP_CLI::error('Expected interrupted export.'); }
     catch (RuntimeException $e) { if ($e->getMessage()!=='Synthetic interrupted export.') throw $e; }
+    $calls=0;
+    try { \StockifyBD\CatalogReview\generate(); WP_CLI::error('Expected interrupted review.'); }
+    catch (RuntimeException $e) { if ($e->getMessage()!=='Synthetic interrupted export.') throw $e; }
+    if ($review_before!==hash_file('sha256',$dir.'/stockifybd-catalog-review.html') || is_file($dir.'/stockifybd-catalog-review.html.part')) WP_CLI::error('Prior review was not preserved.');
     if ($before!==hash_file('sha256',$dir.'/stockifybd-catalog.xml') || is_file($dir.'/stockifybd-catalog.xml.part')) WP_CLI::error('Prior feed was not preserved.');
     echo 'PASS competing writer and interrupted generation preserve the complete feed';
     return;

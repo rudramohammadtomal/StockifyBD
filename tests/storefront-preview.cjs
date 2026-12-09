@@ -39,6 +39,35 @@ async function verify() {
     if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
     return reply.result.value;
   }
+  if (process.argv.includes('--catalog-review')) {
+    const {pathToFileURL} = require('node:url');
+    const report = pathToFileURL(path.join(root,'.local','feeds','stockifybd-catalog-review.html')).href;
+    const visible = () => value("document.querySelectorAll('tbody tr:not([hidden])').length");
+    const select = id => value("(()=>{const el=document.getElementById('issue'); el.value="+JSON.stringify(id)+"; el.dispatchEvent(new Event('change'));})()");
+    for (const [device,width,height] of [['desktop',1280,800],['mobile',390,844]]) {
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
+      await send('Page.navigate',{url:report});
+      for (let attempt=0; attempt<100; attempt++) {
+        if (await value("!!document.getElementById('count')?.textContent")) break;
+        await pause(100);
+      }
+      const all = await visible();
+      const match = await value("document.querySelectorAll('[data-issue=missing_brand_or_identifier]').length");
+      if (!match || match >= all) throw Error('The full catalog must contain multiple review reasons.');
+      await value("document.getElementById('issue').focus()");
+      await select('missing_brand_or_identifier');
+      const fits = await value('document.documentElement.scrollWidth <= window.innerWidth');
+      if (await visible()!==match || !fits) throw Error('Catalog filter or layout differs at '+width);
+      const precise = await value("Array.from(document.querySelectorAll('tbody tr:not([hidden])')).every(r=>r.dataset.issue==='missing_brand_or_identifier')");
+      if (!precise) throw Error('Incorrectly filtered rows.');
+      const shot = await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      fs.writeFileSync(path.join(dest,'wc021-corrections-'+device+'.png'),Buffer.from(shot.data,'base64'));
+      await select('');
+      if (await visible()!==all) throw Error('Could not restore the full report.');
+      console.log('PASS',device,all,'catalog corrections;',match,'matching identifier reviews');
+    }
+    return;
+  }
   if (process.argv.includes('--meta-proof')) return require('./meta-browser.cjs')({send,value,pause});
   if (process.argv.includes('--campaign-choice')) return require('./marketing-preview.cjs')({send,value,pause,dest});
   if (process.argv.includes('--account-proof')) return require('./shopping-account.cjs')({send,value,pause,dest});

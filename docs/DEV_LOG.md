@@ -147,3 +147,5 @@ WC-024 · Added a disposable-fixture entry point for the real retailer-name upda
 WC-023 · Completed encrypted drills for the imported database and independently for the complete catalog photo archive. Kept every backup, photo and test key outside Git. The private staging and independently stored backup exercise remains open.
 
 WC-025 · Verified the private GitHub recovery handover and rebuilt the exact pushed candidate. [Local release evidence](handover/WC-025-release-readiness.md).
+
+WC-021 · Added the private feed correction report to local WP-CLI. Feed and review use the same eligibility decisions. See TEST-WC021-004.

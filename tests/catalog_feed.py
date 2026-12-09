@@ -18,6 +18,25 @@ def verify(wp, site, request, browser, info, parent, variant, server_rows):
         assert row['id'] not in rows
         rows[row['id']]=row
     assert len(rows)==stats['items']
+    from catalog_review import Report
+    review_path = path.with_name('stockifybd-catalog-review.html')
+    def build_review():
+        review_stats = json.loads(wp('eval-file','scripts/build-local-catalog-feed.php','review'))
+        report = Report(review_path)
+        assert report.counts == review_stats['skipped']
+        return review_stats, report
+    review_stats, report = build_review()
+    assert review_stats == stats and not set(map(int, rows)).intersection(report.rows)
+    assert hashlib.sha256(path.read_bytes()).digest() == first
+    missing = [ids['no-identifier-'+str(n)] for n in range(7)]
+    assert all(report.rows[i]=='missing_brand_or_identifier' for i in missing)
+    assert len(stats['examples']['missing_brand_or_identifier']) == 5
+    assert ids['private'] not in report.rows and ids['draft'] not in report.rows
+    assert report.rows[ids['protected']] == report.rows[ids['hidden']] == 'visibility'
+    assert 'Catalog fixture protected' not in report.text and 'Catalog fixture hidden' not in report.text
+    assert report.edit_ids[missing[-1]]==missing[-1] and report.edit_ids[ids['unselected-variation']]!=ids['unselected-variation']
+    assert 'Fixture cable &amp; stand 6' in report.text
+    report_digest = hashlib.sha256(review_path.read_bytes()).digest()
     source=rows[str(info['id'])]
     assert source['availability']=='available for order' and source['condition']=='new' and source['custom_label_0']=='source_after_order'
     counted=rows[str(ids['counted'])]
@@ -30,6 +49,7 @@ def verify(wp, site, request, browser, info, parent, variant, server_rows):
     assert str(parent) not in rows and row['item_group_id']==str(parent)
     assert row['availability']=='available for order' and row['image_link']==source['image_link'] and row['brand']=='Fixture brand'
     assert 'পরীক্ষা & product details.'==row['description']
+    assert row['gtin']=='96385074' and 'mpn' not in row
     parsed=urllib.parse.urlsplit(row['link'])
     assert urllib.parse.parse_qs(parsed.query)['attribute_finish']==['Plum']
     for name in ['Purchase','AddToCart']:
@@ -51,5 +71,14 @@ def verify(wp, site, request, browser, info, parent, variant, server_rows):
     print(wp('eval-file','tests/feed-fixture.php','failure'),flush=True)
     assert json.loads(wp('eval-file','scripts/build-local-catalog-feed.php'))==stats
     assert hashlib.sha256(path.read_bytes()).digest()==first
-    assert sorted(p.name for p in path.parent.iterdir())==['catalog.lock','stockifybd-catalog.xml']
+    assert hashlib.sha256(review_path.read_bytes()).digest() == report_digest
+    wp('eval-file','tests/feed-fixture.php','correct-identifier',str(missing[-1]))
+    after_stats, updated = build_review()
+    assert updated.rows == {i:why for i,why in report.rows.items() if i!=missing[-1]}
+    assert hashlib.sha256(path.read_bytes()).digest()==first
+    assert json.loads(wp('eval-file','scripts/build-local-catalog-feed.php')) == after_stats
+    item = next(el for el in ET.parse(path).iter('item') if el.findtext('{*}id') == str(missing[-1]))
+    assert item.findtext('{*}mpn') == 'MODEL-CABLE-6' and item.findtext('{*}custom_label_0')=='source_after_order'
+    assert sorted(p.name for p in path.parent.iterdir())==['catalog.lock','stockifybd-catalog-review.html','stockifybd-catalog.xml']
+    print('PASS complete private report, variation identifiers and verified correction for a sourced product',flush=True)
     print('PASS RSS, default and explicit condition, sourced and counted stock, sale price, exclusions, selected variation and group ViewContent, AddToCart and Purchase ID parity',flush=True)

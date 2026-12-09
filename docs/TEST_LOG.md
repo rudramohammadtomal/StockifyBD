@@ -286,3 +286,5 @@ TEST-WC023-006 · `python tests/catalog-media-recovery.py --encrypted` exited 0.
 TEST-WC023-007 · `scripts/test-hpos.ps1 -BundleCommit fdd8291 -EncryptedRecovery -CatalogMigration` exited 0. Both COD orders, shipment states, the backup cutoff and all 9,698 products and variations matched, including catalog copy, prices and inventory. [Sizes, signatures and command](handover/WC-023-offline-recovery.md).
 
 TEST-WC025-007 · Two builds of the pushed 10d887c candidate matched. All 65 runtime files matched the previous recovery-tested bundle byte for byte. PHP, JavaScript and PNG checks exited 0. [Commands and digest](handover/WC-025-release-readiness.md).
+
+TEST-WC021-004 · The complete private corrections report and editor links matched the 9,628 published records. Desktop and mobile filtering passed. [Commands and totals](handover/WC-021-catalog-feed.md).

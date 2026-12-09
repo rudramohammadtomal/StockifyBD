@@ -196,3 +196,5 @@ WC-023 catalog-scale follow-up by Codex, feat/WC-032-shopping-experience from 61
 WC-025 package verification claimed by Codex at 2026-12-07 15:47Z from 10d887c on feat/WC-032-shopping-experience. Rebuild twice and validate the pushed candidate offline.
 
 WC-025 package verification passed locally on 10d887c. See TEST-WC025-007. Private staging acceptance remains blocked.
+
+WC-021 catalog correction follow-up claimed by Codex at 2026-12-09 11:03Z from ff2e630 on feat/WC-032-shopping-experience. Give staff a complete private review of excluded offers using the existing feed rules, and verify manufacturer identifiers for variations.

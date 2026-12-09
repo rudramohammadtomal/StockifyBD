@@ -50,3 +50,5 @@ WC-023 encrypted restore · Run scripts/test-hpos.ps1 -EncryptedRecovery -Bundle
 WC-024 copy rollback · Run scripts/test-hpos.ps1 -RetailerRollback -BundleCommit fdd8291 in its own fresh fixture. This checks a damaged protected copy, interruption at a batch boundary and a later merchant edit. The product-only migration rehearsal uses a separate fixture.
 
 WC-023 catalog photo recovery · Run `python tests/catalog-media-recovery.py --encrypted` from the project root. The test reads the private import manifest and photos, uses a temporary local key, and checks the digest of every recovered WebP against its original filename. It requires room for several archive copies, including negative authentication tests.
+
+WC-021 corrections · Generate review and XML separately. Verify the published inventory with `python -X utf8 tests/catalog_review.py` and the private local report with `node tests/storefront-preview.cjs --catalog-review`. The disposable -Feed suite checks editing a synthetic product and preserving earlier report and feed files during interrupted runs.
