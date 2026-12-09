@@ -165,3 +165,7 @@ WC-023 · TEST-WC023-008 passed. Added the post-backup staff-access check to the
 2026-12-09 · WC-023/WC-022 · Pushed 98102c7 and fe33649, then verified the private feature branch and recovery handover against GitHub. Added a local Nginx test for the populated campaign report on the same URL across three visitor identities. Uses the existing offline HPOS store and mock transports.
 
 WC-022 · TEST-WC022-003 passed after correcting the test variable. Verified the populated report, support denial, guest redirect and return visit through Nginx. Only the local test harness and tracking files changed. No deployment, schema change or new dependency.
+
+2026-12-09 · WC-022/WC-033 · Pushed commit 100bd2f to the confirmed private branch and verified the WC-022 cache handover against GitHub. Added a disposable HTTP test for deferred homepage cards changing between page load and scroll. The first run preserved the order of all ten remaining cards and returned an empty group after all twelve were withdrawn.
+
+WC-033 · Verified the sourced product through the native Woo AJAX Add to cart action and the guest Store API cart at BDT 715. TEST-WC033-003 passed against the pushed release. The follow-up changes only test fixtures, the local test runner and project records.

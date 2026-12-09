@@ -21,3 +21,11 @@ Run `scripts/update-local-home-collection.php` with local WP-CLI to replace only
 On the disposable MariaDB store, `scripts/test-hpos.ps1 -HomeCollection -Pages` passed the normal COD checkout, page defaults and small-catalog cases. Products with no entered price are excluded. Explicitly free products (price zero), unmanaged stock and backorders are eligible. Hiding or selling out a product removed it from the selection, and a changed price appeared on a freshly rendered card. An initial run exposed a Woo lookup row with a zero minimum for an item with no entered price. The corrected eligibility check distinguishes that case by verifying a nonempty stored price.
 
 The browser also simulated a failed deferred request. Product links remained usable and retry filled in the same selected cards in place. With JavaScript disabled in Chrome, the homepage fallback link opened a fully rendered list of 100 distinct products with prices.
+
+## Catalog edits while a shopper has the homepage open
+
+From the StockifyBD root run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit 100bd2f -HomeCollection -NginxCacheTest .local/wc015-nginx/nginx-1.30.8/nginx.exe`.
+
+The fixture creates 24 public, priced products with uncounted inventory and warms the homepage ID list with those products. A guest requests the real homepage through the local Nginx configuration and keeps its original URL for the next twelve cards. The fixture hides one selected product, marks a second sold out, and changes a third product from BDT 450 to BDT 715. The guest requests the same group again, then repeats the request after every product in that group has been withdrawn. This exercises the point when the shopper scrolls to load the cards. Already-rendered cards are outside this test.
+
+**TEST-WC033-003 passed on 9 December 2026.** The original twelve-card URL returned ten current cards in the same relative order after the edits. The sourced product retained its native Add to cart button. WooCommerce added one unit to the guest cart at BDT 715. After all twelve were withdrawn the same URL returned an empty group. Each group response had private, no-store headers. The store used disposable HPOS data with outbound HTTP and email blocked. Repeat on private staging when its cache configuration is available.

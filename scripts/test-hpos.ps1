@@ -158,6 +158,7 @@ try {
     if ($CachePolicy) {
         $cacheArgs = @()
         if ($NginxCacheTest) { $cacheArgs = @('--nginx',$NginxCacheTest) }
+        if ($HomeCollection) { $cacheArgs += '--home-collection' }
         python tests/store-cache.py @cacheArgs
         if ($LASTEXITCODE) { throw 'Store cache policy checks failed' }
     }

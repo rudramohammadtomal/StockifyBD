@@ -36,7 +36,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
 | WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
-| WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC033-001 |
+| WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC033-001/002/003 |
 
 ## Acceptance details
 
@@ -214,3 +214,7 @@ WC-023 · TEST-WC023-008 passed locally, including the campaign access cutoff fo
 WC-022 follow-up claimed by Codex on 2026-12-09 at 12:22Z, feat/WC-032-shopping-experience from fe33649. Test the populated campaign dashboard through the local Nginx configuration as reporting staff, support and a signed-out visitor.
 
 WC-022 · Populated campaign dashboard cache checks passed locally in TEST-WC022-003. Repeat the same four visits behind the private staging host before release.
+
+WC-033 follow-up claimed by Codex at 2026-12-09 12:57Z on feat/WC-032-shopping-experience from 100bd2f. Verify deferred homepage cards after catalog edits in a disposable WooCommerce store behind the local Nginx configuration.
+
+WC-033 · TEST-WC033-003 passed locally. The original deferred group reflected changed availability and the sourced item entered the guest cart at its updated price. Repeat through the private host cache before release.

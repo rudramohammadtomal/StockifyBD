@@ -10,15 +10,17 @@ import subprocess
 import time
 import urllib.request
 from html import unescape
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 
 from staff_http import base, php, root, site
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--nginx',type=Path,help='Optional local Nginx executable to exercise the proxy cache configuration.')
+parser.add_argument('--home-collection', action='store_true', help='Revisit homepage batches after Woo catalog edits.')
 args=parser.parse_args()
 
-def phase(name):
-    return subprocess.check_output([php,root/'.local/wp-cli.phar','--path='+str(site),'eval-file','tests/cache-fixture.php',name],
+def phase(name, *params):
+    return subprocess.check_output([php,root/'.local/wp-cli.phar','--path='+str(site),'eval-file','tests/cache-fixture.php',name,*map(str,params)],
                                    cwd=root,text=True,timeout=90).strip()
 
 def visitor():
@@ -78,6 +80,58 @@ def check_store(info):
     refresh(headers)
     assert re.search(r'654(?:[.,]00)?',unescape(body))
     print('PASS catalog HTML and public Store API require revalidation and show edited price and sold-out status',flush=True)
+
+
+def check_deferred_home():
+    owned = set(json.loads(phase('home-seed')))
+    shopper = visitor()
+    headers, homepage = fetch(shopper, base + '/')
+    refresh(headers)
+    batches = re.findall(r'\bdata-batch="([^"]+)"', homepage)
+    assert len(batches) == 1, 'Expected twelve immediate cards and one deferred group'
+    url = urljoin(base, unescape(batches[0]))
+    location = urlsplit(url)
+    assert location.scheme == 'http' and location.netloc == urlsplit(base).netloc
+    query = parse_qs(location.query)
+    assert query['wc-ajax'] == ['sbd_home_cards']
+    selected = [int(item) for item in query['ids'][0].split(',')]
+    assert len(selected) == len(set(selected)) == 12 and set(selected) <= owned
+
+    def read_batch():
+        headers, body = fetch(shopper, url)
+        private(headers)
+        data = json.loads(body)
+        assert data['success'] is True and isinstance(data['data'], str)
+        return data['data']
+
+    def cards(html):
+        return [(int(item), body) for item, body in re.findall(r'<li\b[^>]*\bpost-(\d+)\b[^>]*>(.*?)</li>', html, re.S)]
+
+    initial = cards(read_batch())
+    assert [item for item, _ in initial] == selected
+    price = json.loads(phase('home-edit', *selected))
+    current = cards(read_batch())
+    assert [item for item, _ in current] == selected[2:], 'Hidden or sold-out card survived, or the selection changed order'
+    sourced = current[0][1]
+    assert price and price in sourced and price not in initial[2][1]
+    assert 'ajax_add_to_cart' in sourced and f'data-product_id="{selected[2]}"' in sourced
+    add = urllib.request.Request(base + '/?wc-ajax=add_to_cart',
+                                 data=urlencode({'product_id': selected[2], 'quantity': 1}).encode())
+    _, added = fetch(shopper, add)
+    assert json.loads(added)['fragments'], 'Woo did not add the sourced product'
+    headers, body = fetch(shopper, base + '/?rest_route=/wc/store/v1/cart')
+    private(headers)
+    cart = json.loads(body)
+    assert cart['items_count'] == 1 and len(cart['items']) == 1
+    item = cart['items'][0]
+    assert item['id'] == selected[2] and item['quantity'] == 1
+    prices = item['prices']
+    assert prices['currency_code'] == 'BDT' and int(prices['price']) == 715 * 10 ** prices['currency_minor_unit']
+    phase('home-empty', *selected)
+    assert read_batch() == '', 'An empty deferred group returned unrelated product cards'
+    print('PASS original homepage batch reflected the price edit, added the sourced item to the cart at BDT 715, omitted hidden and sold-out items, and returned empty after all twelve were withdrawn', flush=True)
+
+
 info=json.loads(phase('seed'))
 port=8896
 gateway=nullcontext()
@@ -93,6 +147,7 @@ try:
     assert server.poll() is None
     with gateway:
         check_store(info)
+        if args.home_collection: check_deferred_home()
         if args.nginx: verify_photo()
 finally:
     server.terminate()
