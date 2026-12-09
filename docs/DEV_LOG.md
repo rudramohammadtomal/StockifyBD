@@ -155,3 +155,5 @@ WC-021 · Added merchant-verifiable brand hints to the private correction report
 WC-019/WC-021 · Added a capability-checked campaign order dashboard and a disposable end-to-end test. [Implementation and test command](handover/WC-021-campaign-order-dashboard.md).
 
 WC-020/WC-021 · Tightened matching for variation links. A URL must have one priced, published match before the feed or mock product view identifies a single product. Cart and order events continue to use the item actually selected in WooCommerce.
+
+WC-021 · Corrected the local browser harness to use the native WordPress form destination. The release package passed the full combined suite. No storefront, schema or catalog changes were needed for this fix.

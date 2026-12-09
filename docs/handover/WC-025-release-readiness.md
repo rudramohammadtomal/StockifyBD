@@ -46,3 +46,5 @@ TEST-WC025-007. Run `python scripts/build-review-bundle.py 10d887c` twice and th
 The next local candidate, 46a1612, adds the private campaign dashboard. Its review ZIP contained 66 tracked runtime files and 179,674 bytes, SHA-256 `1867dd47bbd23e2f574dff0e7205bdfb6dae1e78dda34aff7b6936506a774cc2`. Running `python tests/review-bundle.py StockifyBD-46a1612143c6.zip` passed 52 PHP, four JavaScript and three PNG checks. The local catalog report and all order data remain outside the ZIP.
 
 Runtime 3a31d41 includes the variation matcher correction. ZIP `StockifyBD-3a31d41e1b4c.zip` had 66 files and 179,993 bytes, SHA-256 `e2309f48241842e6ac7572bde769a69e5a2c728a9669db0dce9dc5465e69be7c`. Standalone package checks passed on 52 PHP files, four JavaScript files and three PNGs. See TEST-WC021-008 for the focused regression and the combined browser check.
+
+TEST-WC021-009 passed on package 3a31d41 using -Feed -CampaignReport -VariationLinks together. The 66-file package SHA-256 was e2309f48241842e6ac7572bde769a69e5a2c728a9669db0dce9dc5465e69be7c. Private staging and off-host recovery remain open.

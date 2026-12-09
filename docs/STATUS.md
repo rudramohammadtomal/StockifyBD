@@ -1,6 +1,6 @@
 # StockifyBD project status
 
-The complete [private catalog correction report](handover/WC-021-catalog-feed.md) is available locally. It lists all 1,252 excluded offers and 171 verifiable brand suggestions. The [campaign order dashboard](handover/WC-021-campaign-order-dashboard.md) uses consented placement and confirmation snapshots. The test log records acceptance.
+The complete [private catalog correction report](handover/WC-021-catalog-feed.md) is available locally. It lists all 1,252 excluded offers and 171 verifiable brand suggestions. The [campaign order dashboard](handover/WC-021-campaign-order-dashboard.md) uses consented placement and confirmation snapshots. The packaged editor, feed, dashboard and variation checks passed together on 9 December (TEST-WC021-009).
 
 GitHub contains the four recovery commits through 10d887c and the verified [recovery handover](handover/WC-023-offline-recovery.md). The reproducible local release package matched all 65 runtime files used in the recovery tests. [Candidate evidence](handover/WC-025-release-readiness.md).
 

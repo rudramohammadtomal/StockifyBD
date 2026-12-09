@@ -204,3 +204,5 @@ WC-019/WC-021 dashboard follow-up claimed by Codex at 2026-12-09 11:07Z from cd7
 WC-021 correction report follow-up from cd7d63c on feat/WC-032-shopping-experience. Surface unambiguous existing brand names at the beginning of excluded product titles as merchant-review hints only.
 
 WC-020/WC-021 variation follow-up claimed by Codex at 2026-12-09 11:18Z from 46a1612 on feat/WC-032-shopping-experience. Check overlapping choices in Woo, feed and mock product views using a disposable local store.
+
+WC-021 native editor follow-up completed locally. The packaged feed, campaign dashboard and variation checks passed in one run, including the brand correction. TEST-WC021-009.
