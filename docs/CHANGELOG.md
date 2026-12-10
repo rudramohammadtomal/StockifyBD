@@ -149,3 +149,5 @@ WC-037 added descriptive alternative text to six featured earbud and smartwatch 
 WC-038 adds primary-image descriptions to ten Amazfit watch listings. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
 
 WC-039 adds accessible primary-photo descriptions to ten Amazfit smartwatch listings. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).
+
+WC-040 adds accessible descriptions to ten smartwatch primary images. [WC-040 handover](handover/20261210-WC-040-smartwatch-photos.md).

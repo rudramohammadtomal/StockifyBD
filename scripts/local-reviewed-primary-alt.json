@@ -128,5 +128,55 @@
     "product": "amazfit-t-rex-3-rugged-smart-watch-with-gps",
     "sha256": "1d4156705f3b5d6f13c4bfebd0a766983e72327338b6fbcffc990dfabc41be3d",
     "alt": "Black watch with an angular grey bezel, exposed screws, three subdials and a red date window beside the day."
+  },
+  {
+    "product": "amazfit-t-rex-3-rugged-smartwatch-with-gps-12-months-dealer-warranty",
+    "sha256": "9bd3779cf452a3c0ae43d83f9ad27b11cb9eb70f145e8b4f7abd9c5ab13b2896",
+    "alt": "Black watch with an angular grey bezel, exposed screws, three subdials and a red date window beside the day."
+  },
+  {
+    "product": "apple-watch-se-3-3rd-generation-smartwatch",
+    "sha256": "ffb085666f40b59b16d22ea65df360162d0161cd9f0e71e05c567e987b2ab391",
+    "alt": "Dark rectangular watch with a matching pin-fastened band and a two-tone blue face showing a large white 10 above a black 09."
+  },
+  {
+    "product": "apple-watch-series-11",
+    "sha256": "b0d47dddc39f3bd2d681a7853a95357dcc455a5fb14d948a8bd84a43453d36cf",
+    "alt": "Glossy black rectangular watch with rounded corners, a dark band and oversized silver-grey digits that fill the face."
+  },
+  {
+    "product": "awei-h18-smart-watch",
+    "sha256": "9a907d5b189beb7593a46c192fadba5f5b2a0a4048eccf90e66d5e3df3c504c0",
+    "alt": "Round dark watch with gold-coloured hands, Roman numerals and a wide black strap with horizontal ridges."
+  },
+  {
+    "product": "awei-h21-smart-watch",
+    "sha256": "30297c6c3e574931a4db8249d9ff934dfe7274f7ad33512a530798b00776dcd9",
+    "alt": "Rectangular watch with a black buckle strap and white hands over a twisting pink, yellow and purple ribbon."
+  },
+  {
+    "product": "awei-h25-smart-watch",
+    "sha256": "b9592426f833cd7532f4e34f2cf1de3d4b36772f544717666f1f4fd253f33fee",
+    "alt": "Dark rectangular watch with a slotted buckle strap. Coloured arcs surround stacked white digits and a rain-cloud icon."
+  },
+  {
+    "product": "awei-h27-smart-watch-bluetooth-calling-fitness-tracking",
+    "sha256": "b7ceb99fd92318858056fe81d051cd21669ea2496cdcd98eb7c277127a227693",
+    "alt": "Round watch with a brown strap and black underside. The dark face has three small dials and moon shapes across the top."
+  },
+  {
+    "product": "awei-h35-smart-watch",
+    "sha256": "1e27931399b7bb673372edd66dd44cb9b5f02c6072c80d391207067434696782",
+    "alt": "Round black watch with a buckle strap, yellow and purple circular indicators and a pink seconds hand."
+  },
+  {
+    "product": "awei-h36-bluetooth-calling-smart-watch",
+    "sha256": "e3ef7c64499abc927d68883c62452f829152d16dae95e5344df28cb6b969f5fa",
+    "alt": "Round black watch with two side buttons and a slotted strap. Its digital face shows 10:30 in yellow and black."
+  },
+  {
+    "product": "awei-h46-2-1-inch-curved-amoled-bluetooth-calling-smart-watch",
+    "sha256": "c715b03d9b1a5b6a379ab4f603e124800860469aaf2f7aa8c5b8f867d404ce5c",
+    "alt": "Black rectangular watch with a side crown and buckle strap. The face shows 10:09 above an orange circle marked SEP and WED."
   }
 ]

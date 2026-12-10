@@ -198,3 +198,5 @@ WC-036 coverage passed again for 225 categories. Merged PR #15 at 2bd2a0e and ve
 WC-037 passed its desktop and mobile regression and merged via PR #16. Inspected ten original watch photos and extended the browser test to match served image bytes. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
 
 Merged tested WC-038 through PR #17 and verified the tree. Visually reviewed and applied ten new primary-photo descriptions on the guarded local preview. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).
+
+Merged the reviewed WC-039 commit via PR #18 and verified tree equality. Inspected ten original Amazfit, Apple and Awei smartwatch photos and applied their descriptions locally. [WC-040 handover](handover/20261210-WC-040-smartwatch-photos.md).
