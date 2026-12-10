@@ -41,7 +41,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-035 | 3/P0 | Correct catalog discovery data and archive accessibility | WC-034 | DONE | Codex / main via PR #14 · TEST-WC035-001/002/003 · [Handover](handover/20261210-WC-035-catalog-discovery.md) |
 | WC-036 | 3/P1 | Bilingual guides for remaining active categories | WC-035 | DONE | Codex / main via PR #15 · TEST-WC036-001 |
 | WC-037 | 3/P1 | Verified product photo descriptions, first priority batch | WC-036 | DONE | Codex / main via PR #16 |
-| WC-038 | 3/P1 | Next smartwatch primary photos | WC-037 | READY_FOR_REVIEW | Codex / codex/WC-038-smartwatch-photos |
+| WC-038 | 3/P1 | Next smartwatch primary photos | WC-037 | DONE | Codex / main via PR #17 |
+| WC-039 | 3/P1 | Next ten smartwatch primary photos | WC-038 | READY_FOR_REVIEW | Codex / codex/WC-039-smartwatch-photos |
 
 The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
 
@@ -253,3 +254,5 @@ WC-036 claimed by Codex at 2026-12-10T12:49:06.585700+00:00 from 800cb13 for loc
 WC-037 claimed 2026-12-10T12:58:32.027355+00:00 from 2bd2a0e for photo verification, local editing, tests and handover.
 
 WC-038 claimed 2026-12-10T13:17:22.689510+00:00 from 38b44cc for ten visually verified smartwatch images, browser checks and handover.
+
+WC-039 claimed 2026-12-10T13:51:04.923988+00:00 from 4f142cc for ten photo descriptions, local verification and handover.

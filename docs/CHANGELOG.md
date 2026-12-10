@@ -147,3 +147,5 @@ WC-036 · Added English and Bangla buying advice to the remaining 201 directly p
 WC-037 added descriptive alternative text to six featured earbud and smartwatch primary photos in the local catalog. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).
 
 WC-038 adds primary-image descriptions to ten Amazfit watch listings. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
+
+WC-039 adds accessible primary-photo descriptions to ten Amazfit smartwatch listings. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).

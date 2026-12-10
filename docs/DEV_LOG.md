@@ -196,3 +196,5 @@ WC-036 · Wrote original guides in product-count order, checked ambiguous catego
 WC-036 coverage passed again for 225 categories. Merged PR #15 at 2bd2a0e and verified tree equality with e35c582. Started WC-037 on the merged base. Reviewed six original photos and saved descriptions on the local Woo attachments. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).
 
 WC-037 passed its desktop and mobile regression and merged via PR #16. Inspected ten original watch photos and extended the browser test to match served image bytes. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
+
+Merged tested WC-038 through PR #17 and verified the tree. Visually reviewed and applied ten new primary-photo descriptions on the guarded local preview. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).

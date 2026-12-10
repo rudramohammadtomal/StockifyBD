@@ -78,5 +78,55 @@
     "product": "amazfit-bip-max-smart-watch",
     "sha256": "093740f28305fbe52d538fa2f656e0ebd4be26b4a0bb65f14828c137ac7473fd",
     "alt": "Rectangular grey watch with a black buckle strap, red upper side button and stacked time digits above a green power indicator."
+  },
+  {
+    "product": "amazfit-bip-max-smartwatch",
+    "sha256": "60250881f4840a11d9275dd5dd4b484ac781ffc25920264d79d1a56ac82450a3",
+    "alt": "Rectangular grey watch with a black buckle strap, red upper side button and stacked time digits above a green power indicator."
+  },
+  {
+    "product": "amazfit-bip-max-max-out-every-moment",
+    "sha256": "816c1bf1195ff68b3ff713a27928e732c28acf9748095b4e80bba87ed6c2a419",
+    "alt": "Rectangular grey watch with a black buckle strap, red upper side button and stacked time digits above a green power indicator."
+  },
+  {
+    "product": "amazfit-cheetah-pro-premium-running-smartwatch-with-bluetooth-calling-gps",
+    "sha256": "d24135a95c896f7abd30e3bcf26ce97252e8823a099617dab9dbeb3af4756a8f",
+    "alt": "Round watch with a bronze-coloured bezel and a dark woven strap edged in red. The face shows 10:09 beside a step counter."
+  },
+  {
+    "product": "amazfit-cheetah-pro-smartwatch",
+    "sha256": "ad93cc051942b3d7898898abc3b60c0d754bd8ad99644cb2ec3a02cb277e0074",
+    "alt": "Round watch with a bronze-coloured bezel and a dark woven strap edged in red. The face shows 10:09 beside a step counter."
+  },
+  {
+    "product": "amazfit-gtr-3-pro-smartwatch",
+    "sha256": "4b692be189745a36862f82c7f11bb9c3d2055f0b158cf51e75a64476f182a52a",
+    "alt": "Round dark watch with white hands over a pink and blue cloud-like pattern, a ridged crown and a black buckle strap."
+  },
+  {
+    "product": "amazfit-gtr-mini-smartwatch",
+    "sha256": "b3368e31f9f7264071b1b014a41a276990bae2c69d3cfda8d5335bfe252c50d8",
+    "alt": "Round silver-edged watch with a black strap, white hands over concentric circles and a blue and orange moon graphic."
+  },
+  {
+    "product": "amazfit-gts-2-mini-smartwatch",
+    "sha256": "2153158258dfd9ebdc2878c2ea1be22173f461e8fb14c279b1b1d415f2fc045c",
+    "alt": "Front view of a black rectangular watch showing 10:09 in green and white above rows labelled Steps, Power and Heart."
+  },
+  {
+    "product": "amazfit-pop-3r-smartwatch-metalic-version-stainless-steel",
+    "sha256": "b3fd907670442a9cb26afe9b71a3a25c00b8e189a1fdd201105d8410b4554a46",
+    "alt": "Round black watch with a dark metal-link bracelet, red and white hands, three subdials and a date window."
+  },
+  {
+    "product": "amazfit-t-rex-3-pro-bluetooth-calling-smartwatch",
+    "sha256": "708a274a186d8b043ce0cd5b2edc5b831d64bd4e1d6097704992ad2031df3a5f",
+    "alt": "Black watch with a gold-coloured screw-fastened bezel, white arrow-shaped hands and a black strap with rectangular slots."
+  },
+  {
+    "product": "amazfit-t-rex-3-rugged-smart-watch-with-gps",
+    "sha256": "1d4156705f3b5d6f13c4bfebd0a766983e72327338b6fbcffc990dfabc41be3d",
+    "alt": "Black watch with an angular grey bezel, exposed screws, three subdials and a red date window beside the day."
   }
 ]
