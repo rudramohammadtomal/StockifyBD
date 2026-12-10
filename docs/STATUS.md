@@ -1,6 +1,6 @@
 # StockifyBD project status
 
-WC-039 merged into main at 573e3bd via [PR #18](https://github.com/rudramohammadtomal/StockifyBD/pull/18). WC-040 is ready for review with ten verified smartwatch photo descriptions. [Handover and next batch](handover/20261210-WC-040-smartwatch-photos.md).
+WC-040 merged into main at `3f81fa7` through [PR #19](https://github.com/rudramohammadtomal/StockifyBD/pull/19). WC-041 is ready for review on `codex/WC-041-smartwatch-gallery`. All 1,429 reviewed photos on 503 locally published watch listings have image-verified descriptions and passed desktop and mobile checks. [Coverage, tests and recovery](handover/20261210-WC-041-smartwatch-gallery.md).
 
 WC-037 added six visually verified primary-photo descriptions locally. [Test evidence and next batch](handover/20261210-WC-037-product-image-descriptions.md).
 

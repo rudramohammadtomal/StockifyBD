@@ -151,3 +151,7 @@ WC-038 adds primary-image descriptions to ten Amazfit watch listings. [WC-038 ha
 WC-039 adds accessible primary-photo descriptions to ten Amazfit smartwatch listings. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).
 
 WC-040 adds accessible descriptions to ten smartwatch primary images. [WC-040 handover](handover/20261210-WC-040-smartwatch-photos.md).
+
+## 2026-12-10 | WC-041
+
+Added image-specific descriptions to 1,394 previously blank watch photos and a guarded local importer with browser verification. The 503 reviewed product pages now have descriptions for every featured and gallery photo. [Handover](handover/20261210-WC-041-smartwatch-gallery.md).
