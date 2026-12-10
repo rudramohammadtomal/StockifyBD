@@ -135,3 +135,5 @@ WC-021 · StockifyBD Marketing 0.4.2 supports the private feed review. Each expo
 WC-021 · Added local Dashboard → Campaign orders with separate placed and staff-confirmed COD values. The private correction report can filter product names that start with a unique existing brand.
 
 WC-021 · Marketing 0.5.1 excludes shared or unpriced variation choices from single-item view reporting. Unique saleable choices retain their variation ID.
+
+WC-032 · Commerce 0.12.2 adds variation SKU prefixes to suggestions and full results, including Bangla digits. Exact SKU suggestions now apply the parent product’s search visibility.

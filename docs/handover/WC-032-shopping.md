@@ -28,3 +28,7 @@ The site is deliberately noindex on loopback. Public impressions, leads, AI ment
 Local checkpoint: the full catalog comparison measured 2 repeated normalized default preview prefixes after the change, down from 6,506. Signed-in customer dashboard screenshots passed at desktop and mobile sizes, including an administrator-selected populated Browse category. HPOS guest COD creation passed. Two-worker tests passed for the final counted unit, duplicate submission, variation stock and uncounted sourced products. Cancellation restored counted inventory once. Both sourced orders stayed on hold with no quantity assigned. The fixture and post-fix browser check each exited 0.
 
 [Desktop search](wc032-search-desktop.png) · [Mobile search](wc032-search-mobile.png) · [Desktop customer dashboard](wc032-dashboard-desktop.png) · [Mobile customer dashboard](wc032-dashboard-mobile.png) · [Mobile cart](wc032-cart-mobile.png)
+
+## Variation SKU search
+
+Commerce 0.12.2 matches a variation SKU prefix from two normalized characters in both suggestions and the full results. A parent appears once even if two options match. Published options follow the WooCommerce stock-visibility setting and their parent must be searchable. Bangla and English digits work with the same SKU. Existing exact SKU ranking and parent product links are preserved. TEST-WC032-004 exercised desktop and mobile typing and the See all results link in a disposable HPOS store. Reproduce with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -Shopping`.

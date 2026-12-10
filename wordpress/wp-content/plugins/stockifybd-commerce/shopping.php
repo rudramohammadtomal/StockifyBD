@@ -18,11 +18,9 @@ function suggest(\WP_REST_Request $request): \WP_REST_Response {
         'no_found_rows'=>true,'ignore_sticky_posts'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false,
         'tax_query'=>[['taxonomy'=>'product_visibility','field'=>'slug','terms'=>$excluded,'operator'=>'NOT IN']]];
     $ids=[];
-    $exact=wc_get_product_id_by_sku($q);
-    if ($exact && get_post_status($exact)==='publish') {
-        $id=get_post_type($exact)==='product_variation' ? wp_get_post_parent_id($exact) : $exact;
-        $ids=(new \WP_Query($args+['p'=>$id]))->posts;
-    }
+    $exact=\StockifyBD\Commerce\Catalog\exact_sku_product($q);
+    // A singular query skips taxonomy filters. Keep the search visibility rules for an exact SKU.
+    if ($exact) $ids=(new \WP_Query($args+['post__in'=>[$exact]]))->posts;
     // Prefer name/model/brand matches before considering long descriptions in the full results.
     $first=new \WP_Query($args+['s'=>$q,'search_columns'=>['post_title'],'post__not_in'=>$ids,'orderby'=>'title','order'=>'ASC']);
     $ids=array_slice(array_merge($ids,$first->posts),0,6);
@@ -58,7 +56,8 @@ add_filter('posts_search',static function ($search,$query) {
         $like='%'.$wpdb->esc_like($word).'%';
         $parts[]=$wpdb->prepare("({$wpdb->posts}.post_title LIKE %s OR EXISTS (SELECT 1 FROM {$wpdb->prefix}wc_product_meta_lookup l WHERE l.product_id={$wpdb->posts}.ID AND l.sku LIKE %s) OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id={$wpdb->posts}.ID AND m.meta_key IN ('_stockifybd_model','_stockifybd_aliases') AND m.meta_value LIKE %s) OR EXISTS (SELECT 1 FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} t ON t.term_taxonomy_id=r.term_taxonomy_id JOIN {$wpdb->terms} b ON b.term_id=t.term_id WHERE r.object_id={$wpdb->posts}.ID AND t.taxonomy='product_brand' AND b.name LIKE %s))",$like,$like,$like,$like);
     }
-    return ' AND '.implode(' AND ',$parts);
+    $variation=\StockifyBD\Commerce\Catalog\variation_sku_prefix_match((string)$query->get('s'));
+    return ' AND ('.implode(' AND ',$parts).' OR '.$variation.')';
 },18,2);
 
 function remember(): bool { return ($_COOKIE['sbd_remember_cart'] ?? '')==='yes'; }

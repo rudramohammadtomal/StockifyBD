@@ -169,3 +169,5 @@ WC-022 · TEST-WC022-003 passed after correcting the test variable. Verified the
 2026-12-09 · WC-022/WC-033 · Pushed commit 100bd2f to the confirmed private branch and verified the WC-022 cache handover against GitHub. Added a disposable HTTP test for deferred homepage cards changing between page load and scroll. The first run preserved the order of all ten remaining cards and returned an empty group after all twelve were withdrawn.
 
 WC-033 · Verified the sourced product through the native Woo AJAX Add to cart action and the guest Store API cart at BDT 715. TEST-WC033-003 passed against the pushed release. The follow-up changes only test fixtures, the local test runner and project records.
+
+2026-12-10 · WC-032 · Finished the variation SKU correction on the shopping branch, reproduced the old prefix miss, corrected hidden-parent filtering and tested both HTTP search paths and browser widths. No schema migration or external service required.
