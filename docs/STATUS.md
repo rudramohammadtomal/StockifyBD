@@ -2,6 +2,8 @@
 
 [10 December project review and owner decisions](handover/20261210-stockifybd-project-review.md) covers the implemented features, eight integrated tickets awaiting acceptance, three release blockers and three deferred tickets. No feature is currently in development. The first release decision is the private staging host and budget.
 
+The WC-034 and WC-035 work merged in [PR #14](https://github.com/rudramohammadtomal/StockifyBD/pull/14) at `f86cf6a`. Of 35 tickets, 21 are done, eight have integrated work awaiting acceptance, three are blocked and three are deferred.
+
 ## Milestone history
 
 The WC-035 follow-up verified six of 36 manufacturers and all three missing primary photos locally. All 9,334 published products now have a primary photo. The owner confirmed the remaining 30 are locally sourced, unbranded products. Their brand fields stay empty. [Evidence and checklist](handover/20261210-WC-035-exact-models.md).

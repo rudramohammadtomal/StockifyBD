@@ -188,3 +188,5 @@ Published checkpoint 2d1138c to the existing private GitHub project. Inspected t
 ## 10 December 2026 · Project and branch review
 
 Reviewed the task board, branch ancestry, release evidence and owner decisions before starting another feature. The owner closed all 30 remaining brand questions as intentionally unbranded. Recorded the decisions by export ID, without changing the WooCommerce catalog. The [project review](handover/20261210-stockifybd-project-review.md) identifies implemented features, open acceptance work, hosting and merchant evidence, and deferred options.
+
+WC-034 and WC-035 merged in [PR #14](https://github.com/rudramohammadtomal/StockifyBD/pull/14) at `f86cf6a`. Verified the merge tree and fast-forwarded the local main checkout. All six older local tracking branches also fast-forwarded to their existing private GitHub tips. TEST-WC035-003 records the final checks.

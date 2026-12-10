@@ -14,7 +14,7 @@
 
 ## Where development stands
 
-There are 35 roadmap tickets. WC-001–012, WC-014–015 and WC-029–033 cover the previously accepted foundation and storefront. This integration brings the WC-034 audit and WC-035 fixes together with their evidence. No feature ticket is currently being implemented.
+There are 35 roadmap tickets. WC-001–012, WC-014–015 and WC-029–033 cover the previously accepted foundation and storefront. The WC-034 audit and WC-035 fixes were reviewed and merged in [PR #14](https://github.com/rudramohammadtomal/StockifyBD/pull/14), bringing the accepted total to 21. No feature ticket is currently being implemented.
 
 | Status | Tickets | What remains |
 | --- | --- | --- |
@@ -37,5 +37,7 @@ Search work that can proceed locally after this review includes the 201 active c
 Already settled: launch with the full single-store COD catalog, staff confirmation before dispatch, existing delivery charges and listing-specific warranties. Eligible unopened change-of-mind returns have a seven-day window with buyer-paid return postage. StockifyBD covers verified wrong, damaged or defective return postage and inspects before replacement. The owner approved a two-day callback for unavailable orders or unavailable replacements. Staff agree the method and date with the customer for an approved paid refund. The unbranded products need no further owner review.
 
 ## Integration and test evidence
+
+GitHub merged the reviewed head `24624d4` into private main at `f86cf6a`. The two Git trees matched exactly and local main fast-forwarded to the merge. The package and test sources matched runtime commit `b67efeb`. All local branches were included in the merged history. The six closed rollback proposals remain outside main.
 
 The pre-merge test record covers the exact packaged runtime, the imported WooCommerce catalog and the mock order flow. The private repository tracks source, tests, catalog correction manifests and documentation. The local Woo database, downloaded product media and credentials are outside Git. No staging or production deployment is part of this review. [Current test log](../TEST_LOG.md) · [Release checklist](WC-025-release-readiness.md)
