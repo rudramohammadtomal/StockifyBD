@@ -175,3 +175,6 @@ WC-033 · Verified the sourced product through the native Woo AJAX Add to cart a
 2026-12-10 · WC-025 · Reviewed all private GitHub branches, verified the six closed rollback PRs and opened integration PR #13. Ran the packaged search, staff bookings and COD contention suite. Reorganized the README and preserved the earlier technical setup in docs/LOCAL_DEVELOPMENT.md.
 
 WC-025 · GitHub merged PR #13 at 0590142. Verified the tree against the reviewed head, fast-forwarded the local main checkout and closed WC-032/WC-033 on the task board.
+
+
+WC-034 · 10 December 2026. Codex used the ECC SEO and accessibility checklists, a catalog-wide read-only query, rendered product markup, keyboard interactions and axe checks to assess launch readiness on main 374dc19. The public domain still served the hosting parking page over HTTP. The 1MORE ComfoBuds Mini product is assigned to Noise in both the local catalog and rendered markup. [Findings, scope and suggested order of work](handover/20261210-WC-034-search-accessibility-audit.md). Audit documentation only on the local branch.

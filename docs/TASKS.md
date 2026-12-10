@@ -37,6 +37,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
 | WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | DONE | Codex / main via PR #13 · TEST-WC032-004 |
 | WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | DONE | Codex / main via PR #13 · TEST-WC033-001/002/003 |
+| WC-034 | 3/P1 | Storefront SEO, GEO, AEO and accessibility audit | WC-016, WC-032 | READY_FOR_REVIEW | Codex / docs/WC-034-discovery-audit · TEST-WC034-001 · [Report](handover/20261210-WC-034-search-accessibility-audit.md) |
 
 ## Acceptance details
 
@@ -226,3 +227,5 @@ WC-025 documentation and integration claimed by Codex from c0c3aa5 on feat/WC-03
 WC-025 · Branch review and site gallery in PR #13. Packaged source be27bd5 passed TEST-WC025-008. Staging acceptance, off-host restore and release authorization remain open.
 
 WC-025 · Integrated and checked on main at 0590142. WC-032 and WC-033 met their local acceptance criteria. Six previously declined rollback branches remain unmerged. WC-013, hosted recovery in WC-023, and private staging/release acceptance in WC-025 still need external evidence.
+
+WC-034 claimed by Codex at 2026-12-10T10:55:28+00:00 on docs/WC-034-discovery-audit from main 374dc19. Audit the public domain, local catalog and storefront templates. Scope is assessment and a private report.
