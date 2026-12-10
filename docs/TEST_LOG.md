@@ -362,3 +362,5 @@ WC-036 · TEST-WC036-001. Baseline 201 blank, 24 current. Applied 201. Replay ha
 TEST-WC037-001. The local importer reported six ready, six updated and zero pending on replay. Chrome checked six detail pages at 390 and 1440 pixels and decorative shop thumbnails at both widths, exit 0. Compared primary-photo gaps with the offline pre-edit snapshot, 9,317 before and 9,311 after. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).
 
 TEST-WC038-001 passed. Ten new primary-image descriptions saved, zero pending on replay. A snapshot comparison verified the exact ten changed alt fields. All 16 reviewed pages passed at both 390 and 1440 pixels, including image decode, accessible name and original file hash. Shop thumbnail checks also passed. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
+
+TEST-WC039-001 passed. Ten alt fields changed, all 26 reviewed entries current on replay. Chrome verified image loading, original bytes and accessible names at 390 and 1440 pixels. Both shop thumbnail checks passed. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).
