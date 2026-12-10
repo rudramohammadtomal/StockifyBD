@@ -1,6 +1,60 @@
 <?php
 namespace StockifyBD\Theme;
 
+// Mark the language of whole paragraphs, including text split by editor links or emphasis.
+add_filter('woocommerce_taxonomy_archive_description_raw', static function ($description, $term) {
+    if (!in_array($term->taxonomy, ['product_brand', 'product_cat'], true) || !preg_match('/\p{Bengali}/u', $description)) {
+        return $description;
+    }
+    $markup = wpautop($description);
+    $reader = new \WP_HTML_Tag_Processor($markup);
+    $paragraph = -1;
+    $in_paragraph = false;
+    $text = [];
+    while ($reader->next_token()) {
+        if ($reader->get_tag() === 'P') {
+            $in_paragraph = !$reader->is_tag_closer();
+            if ($in_paragraph) {
+                ++$paragraph;
+                if ($reader->get_attribute('lang') === null) $text[$paragraph] = '';
+            }
+        } elseif ($in_paragraph && isset($text[$paragraph])) {
+            if ($reader->get_token_type() === '#text') {
+                $text[$paragraph] .= $reader->get_modifiable_text();
+            } elseif ($reader->get_attribute('lang') !== null) {
+                unset($text[$paragraph]); // Respect a language explicitly chosen inside the paragraph.
+            }
+        }
+    }
+    $writer = new \WP_HTML_Tag_Processor($markup);
+    $changed = false;
+    for ($index = 0; $writer->next_tag('P'); ++$index) {
+        $value = $text[$index] ?? '';
+        if (preg_match_all('/\p{Bengali}/u', $value) > preg_match_all('/[A-Za-z]/', $value)) {
+            $writer->set_attribute('lang', 'bn');
+            $changed = true;
+        }
+    }
+    return $changed ? $writer->get_updated_html() : $description;
+}, 10, 2);
+
+add_action('woocommerce_archive_description', static function () {
+    if (!is_product_category() || !function_exists('StockifyBD\\Commerce\\Search\\target')) return;
+    $archive = get_queried_object();
+    if (!in_array($archive->slug, ['power-bank','powerbank'], true)) return;
+    $reference = (string)get_term_meta($archive->term_id, '_sbd_search_canonical', true);
+    if (!$reference) return;
+    $collection = \StockifyBD\Commerce\Search\target($reference);
+    if (!$collection instanceof \WP_Term || $collection->taxonomy !== 'product_cat' ||
+        $collection->term_id === $archive->term_id || get_term_meta($collection->term_id, '_sbd_search_canonical', true) ||
+        !\StockifyBD\Commerce\Search\listed($collection)) return;
+    $url = get_term_link($collection);
+    if (!is_wp_error($url)) {
+        printf('<p><a href="%s">%s</a></p>', esc_url($url),
+            esc_html(sprintf(__('Browse the full %s collection', 'stockifybd'), $collection->name)));
+    }
+});
+
 add_action('after_setup_theme', static function () {
     foreach (['title-tag', 'woocommerce', 'post-thumbnails', 'wc-product-gallery-zoom', 'wc-product-gallery-lightbox', 'wc-product-gallery-slider'] as $feature) {
         add_theme_support($feature);
@@ -39,6 +93,16 @@ add_action('woocommerce_after_shop_loop_item_title', static function () {
         echo '<span class="availability">' . esc_html($label) . '</span>';
     }
 }, 12);
+
+// WooCommerce includes the visible product title in this same link.
+add_action('wp', static function () {
+    if (!has_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title')) return;
+    if (remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10)) {
+        add_action('woocommerce_before_shop_loop_item_title', static function () {
+            echo woocommerce_get_product_thumbnail('woocommerce_thumbnail', ['alt'=>'']);
+        }, 10);
+    }
+});
 add_action('woocommerce_single_product_summary', static function () {
     global $product;
     if ($product instanceof \WC_Product && $product->is_type('simple') && $product->is_purchasable() && $product->managing_stock() && $product->is_in_stock() && !$product->is_on_backorder() && wc_get_stock_html($product) === '') {

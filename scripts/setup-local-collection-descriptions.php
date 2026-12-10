@@ -36,7 +36,7 @@ foreach ($terms as $term) {
     if (is_wp_error($stored)) WP_CLI::error($stored->get_error_message());
     if ($stored === $description) {
         ++$counts['current'];
-    } elseif ($stored !== '') {
+    } elseif ($stored !== '' && hash('sha256', $stored) !== ($entry['replaces_sha256'] ?? null)) {
         ++$counts['preserved'];
     } elseif ($mode === 'check') {
         ++$counts['ready'];

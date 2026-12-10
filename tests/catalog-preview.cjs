@@ -40,6 +40,12 @@ module.exports = async function catalogPreview({send,value,dest}) {
             await until('!!document.querySelector("dialog[open] [data-close-filters]:focus")','Filter focus missing');
             await capture('filters-mobile');
             await value('document.querySelector("dialog select[name=maker]").selectedIndex=115');
+            for (const [modifiers,control] of [[8,'.apply-filters'],[0,'[data-close-filters]']]) {
+                const tab = {key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers};
+                await send('Input.dispatchKeyEvent',{...tab,type:'keyDown'});
+                await send('Input.dispatchKeyEvent',{...tab,type:'keyUp'});
+                if (!await value('document.activeElement.matches('+JSON.stringify(control)+')')) throw Error('Tab left the filter dialog');
+            }
             await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
             await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
             await until('!document.querySelector("dialog[open]") && document.activeElement.matches(".filter-panel summary") && document.querySelector(".full-search [name=maker]").value===""','Dismiss/focus/reset failed');
@@ -60,16 +66,17 @@ module.exports = async function catalogPreview({send,value,dest}) {
         }
     }
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await navigate(base,'a.shop-button');await capture('home-mobile');
+    await navigate(base,'.feature .browse-menu a');await capture('home-mobile');
     await value('document.querySelector(".quick-search [name=s]").value="STOCKIFY-DEMO-101";document.querySelector(".quick-search").requestSubmit();true');
     await until('document.readyState==="complete" && document.querySelector(".archive-view li.product") && document.querySelector(".active-filters")','Exact SKU search');
     const detail=await value('document.querySelector(".archive-view li.product a.woocommerce-loop-product__link").href');
     await navigate(detail,'form.cart');
     await capture('product-mobile');
     if(!await value('document.documentElement.scrollWidth===innerWidth'))throw Error('Product overflow');
-    for (const [taxonomy,filter] of [['product_cat','department'],['product_brand','maker']]) {
+    for (const [taxonomy,filter] of [['/product-category/','department'],['/brand/','maker']]) {
         await navigate(detail,'.product_meta');
-        const archive=await value('document.querySelector(".product_meta a[href*='+taxonomy+']")?.href');
+        const selector='.product_meta a[href*="'+taxonomy+'"]';
+        const archive=await value('document.querySelector('+JSON.stringify(selector)+')?.href');
         if(!archive) throw Error('Missing native '+taxonomy+' link');
         await navigate(archive,'.archive-view li.product');
         if(!await value('!!document.querySelector(".full-search [name='+filter+']").value && !document.documentElement.classList.contains("filters-open")')) throw Error('Archive filter context lost');

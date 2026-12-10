@@ -1,6 +1,6 @@
 /*
 Theme Name: StockifyBD
-Version: 0.7.0
+Version: 0.7.1
 Author: StockifyBD
 */
 :root {
@@ -67,7 +67,8 @@ h1,h2,h3{line-height:1.13}
 .with-art .catalog-intro{max-width:70%}
 .catalog-intro h1{font-size:clamp(2rem,3.6vw,3.45rem);line-height:1.08;overflow-wrap:anywhere}
 .catalog-banner .woocommerce-breadcrumb{margin:0 0 .5rem;color:#fff2e9;font-size:.8rem}
-.catalog-banner .woocommerce-breadcrumb a{color:#fff}
+.catalog-banner .woocommerce-breadcrumb a{color:#fff;text-decoration:underline;text-underline-offset:.18em}
+.catalog-banner .woocommerce-breadcrumb a:focus-visible{outline-color:currentColor}
 .catalog-banner .woocommerce-breadcrumb span{margin-inline:.25rem;opacity:.65}
 .catalog-art{align-self:stretch;width:32%;max-width:24rem;background:#ffe0cb;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
 .catalog-art::before{background:repeating-radial-gradient(circle at 57% 50%,transparent 0 34px,rgba(192,77,24,.2) 35px,transparent 37px 61px)}

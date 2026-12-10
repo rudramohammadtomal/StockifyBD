@@ -178,3 +178,6 @@ WC-025 · GitHub merged PR #13 at 0590142. Verified the tree against the reviewe
 
 
 WC-034 · 10 December 2026. Codex used the ECC SEO and accessibility checklists, a catalog-wide read-only query, rendered product markup, keyboard interactions and axe checks to assess launch readiness on main 374dc19. The public domain still served the hosting parking page over HTTP. The 1MORE ComfoBuds Mini product is assigned to Noise in both the local catalog and rendered markup. [Findings, scope and suggested order of work](handover/20261210-WC-034-search-accessibility-audit.md). Audit documentation only on the local branch.
+
+## 10 December 2026 · WC-035 catalog discovery
+Codex worked from audit checkpoint `ce68f82` in the local StockifyBD preview. Reviewed source IDs, current assignments and product details, saved a SQLite backup, and applied the [reviewed catalog changes](../scripts/local-catalog-corrections.csv). Added four verified same-model photos using existing media, clarified the three power-bank archives, and updated the theme and archive checks. The handover records the run, remaining evidence gaps and rollback scope. [WC-035 handover](handover/20261210-WC-035-catalog-discovery.md).

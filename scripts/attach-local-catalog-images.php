@@ -12,6 +12,7 @@ $ids = $wpdb->get_results($wpdb->prepare("SELECT meta_value AS source, post_id A
 if (count($ids)!==(int)$src->query('SELECT COUNT(*) FROM manifest')->fetchColumn()) WP_CLI::error('Product map incomplete.');
 require_once __DIR__ . '/catalog-taxonomies.php';
 $source_terms = stockifybd_catalog_taxonomies($dir . '/products.csv');
+$reviewed_terms = get_option('sbd_wc035_catalog_changes', []);
 $upload = wp_get_upload_dir();
 $mapped=[];
 foreach ($wpdb->get_results($wpdb->prepare("SELECT post_id,meta_value FROM {$wpdb->postmeta} WHERE meta_key=%s AND meta_value LIKE %s",'_wp_attached_file','catalog/%')) as $a) {
@@ -30,8 +31,12 @@ while ($row=$query->fetch(PDO::FETCH_ASSOC)) {
     if (!$product) WP_CLI::error('Missing mapped product.');
     [$categories,$brands] = $source_terms[$row['id']];
     if (!$product->is_type('variation')) {
-        if ($categories !== '') $product->set_category_ids(stockifybd_catalog_term_ids($categories,'product_cat'));
-        if ($brands !== '') $product->set_brand_ids(stockifybd_catalog_term_ids($brands,'product_brand'));
+        if ($categories !== '' && empty($reviewed_terms[$row['id'].'-product_cat'])) {
+            $product->set_category_ids(stockifybd_catalog_term_ids($categories,'product_cat'));
+        }
+        if ($brands !== '' && empty($reviewed_terms[$row['id'].'-product_brand'])) {
+            $product->set_brand_ids(stockifybd_catalog_term_ids($brands,'product_brand'));
+        }
     }
     $gallery=[];
     foreach (json_decode($row['images'],true,512,JSON_THROW_ON_ERROR) as $url) {
