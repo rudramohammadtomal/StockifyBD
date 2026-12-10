@@ -204,3 +204,7 @@ Merged the reviewed WC-039 commit via PR #18 and verified tree equality. Inspect
 ## 2026-12-10 | WC-041 smartwatch photo descriptions
 
 Reviewed and merged WC-040 via PR #19 at 3f81fa7. Implemented WC-041 at 23d6530. Visually matched 1,429 originals, including 61 photos on watch listings outside the two watch categories. Applied 1,394 descriptions locally and preserved 35 existing descriptions. [Reproduction and recovery](handover/20261210-WC-041-smartwatch-gallery.md).
+
+## 2026-12-10 | WC-042 power bank photos
+
+Reviewed and merged WC-041. Selected Power Banks by missing featured descriptions and visually matched all 1,460 original photos. The guarded import added 1,458 alternative descriptions and retained two. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).

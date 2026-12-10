@@ -2,7 +2,9 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { chromium } = require('playwright-core');
-const { products, photos } = require('../scripts/local-reviewed-watch-photos.json');
+const collection = process.env.STOCKIFY_PHOTO_COLLECTION || 'watch';
+assert.ok(['watch', 'power-bank'].includes(collection));
+const { products, photos } = require('../scripts/local-reviewed-' + collection + '-photos.json');
 const origin = 'http://127.0.0.1:8895';
 
 async function main() {

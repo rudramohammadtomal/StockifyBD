@@ -155,3 +155,7 @@ WC-040 adds accessible descriptions to ten smartwatch primary images. [WC-040 ha
 ## 2026-12-10 | WC-041
 
 Added image-specific descriptions to 1,394 previously blank watch photos and a guarded local importer with browser verification. The 503 reviewed product pages now have descriptions for every featured and gallery photo. [Handover](handover/20261210-WC-041-smartwatch-gallery.md).
+
+## 2026-12-10 | WC-042
+
+Added visually verified alternative text for Power Banks product photos. The category importer preserves existing reviewed text and verifies the original file before writing. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).
