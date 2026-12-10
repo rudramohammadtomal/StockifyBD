@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: StockifyBD Commerce
- * Description: Classic WooCommerce cart and checkout defaults for the StockifyBD COD store.
- * Version: 0.12.2
+ * Plugin Name: Stockify Manager
+ * Description: StockifyBD store management, staff order desk and WooCommerce storefront controls.
+ * Version: 0.13.0
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce
  * Text Domain: stockifybd-commerce
