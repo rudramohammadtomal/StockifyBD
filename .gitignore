@@ -24,6 +24,7 @@ node_modules/
 /wordpress/wp-content/plugins/*
 !/wordpress/wp-content/plugins/stockifybd-commerce/
 !/wordpress/wp-content/plugins/stockifybd-courier/
+!/wordpress/wp-content/plugins/stockifybd-marketing/
 
 __pycache__/
 !/Start StockifyBD.cmd

@@ -12,6 +12,31 @@ function normalize(string $value): string {
     return trim(preg_replace('/\s+/u', ' ', mb_strtolower($value)));
 }
 
+// A public variation SKU opens its parent product in both search interfaces.
+function exact_sku_product(string $sku): int {
+    $id = wc_get_product_id_by_sku($sku);
+    if (!$id || get_post_status($id) !== 'publish') return 0;
+    if (get_post_type($id) !== 'product_variation') return $id;
+    if (get_option('woocommerce_hide_out_of_stock_items') === 'yes') {
+        $variation = wc_get_product($id);
+        if (!$variation || !$variation->is_in_stock()) return 0;
+    }
+    return (int)wp_get_post_parent_id($id);
+}
+
+function variation_sku_prefix_match(string $phrase): string {
+    global $wpdb;
+    if (mb_strlen($phrase) < 2) return '1=0';
+    $stock = get_option('woocommerce_hide_out_of_stock_items') === 'yes' ? "AND sku.stock_status <> 'outofstock'" : '';
+    // Match the beginning of the indexed SKU. IN keeps siblings from duplicating a parent or affecting pagination.
+    return $wpdb->prepare("{$wpdb->posts}.ID IN (
+        SELECT child.post_parent FROM {$wpdb->wc_product_meta_lookup} sku
+        JOIN {$wpdb->posts} child ON child.ID = sku.product_id
+        WHERE sku.sku LIKE %s AND child.post_type = 'product_variation'
+          AND child.post_status = 'publish' AND child.post_password = '' $stock
+    )", $wpdb->esc_like($phrase).'%');
+}
+
 function field(string $name): string {
     $raw = $_GET[$name] ?? '';
     if (!is_string($raw)) return '';
@@ -62,9 +87,9 @@ add_filter('posts_search', static function ($search, $query) {
                 JOIN {$wpdb->terms} t ON t.term_id=tt.term_id
                 WHERE rel.object_id=$id AND tt.taxonomy='product_brand' AND t.name LIKE %s))", $like,$like,$like,$like,$like,$like);
     }
-    $match = implode(' AND ', $conditions);
-    if ($query->get('stockifybd_variation_parent')) {
-        $match = '(' . $match . $wpdb->prepare(" OR $id=%d)", $query->get('stockifybd_variation_parent'));
+    $match = '(' . implode(' AND ', $conditions) . ' OR ' . variation_sku_prefix_match($phrase) . ')';
+    if ($query->get('stockifybd_exact_sku_product')) {
+        $match = '(' . $match . $wpdb->prepare(" OR $id=%d)", $query->get('stockifybd_exact_sku_product'));
     }
     return ' AND ' . $match . (is_user_logged_in() ? '' : " AND {$wpdb->posts}.post_password='' ");
 }, 15, 2);
@@ -81,11 +106,7 @@ add_action('pre_get_posts', static function ($query) {
     if ($query->is_search() && is_string($query->get('s'))) {
         $sku = normalize($query->get('s'));
         if ($sku !== '' && mb_strlen($sku) <= 120) {
-            $exact_id = wc_get_product_id_by_sku($sku);
-            $exact = $exact_id ? wc_get_product($exact_id) : false;
-            if ($exact && $exact->is_type('variation') && $exact->get_status() === 'publish') {
-                $query->set('stockifybd_variation_parent', $exact->get_parent_id());
-            }
+            $query->set('stockifybd_exact_sku_product', exact_sku_product($sku));
         }
     }
     $values = filters();
@@ -110,7 +131,7 @@ add_filter('posts_clauses', static function ($clauses,$query) {
     if ($phrase !== '' && field('orderby') === '') {
         $rank = $wpdb->prepare("CASE WHEN EXISTS (SELECT 1 FROM $lookup l WHERE l.product_id=$id AND LOWER(l.sku)=%s)
             OR $id=%d OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id=$id AND m.meta_key='_stockifybd_model' AND m.meta_value=%s)
-            THEN 0 ELSE 1 END", $phrase,(int)$query->get('stockifybd_variation_parent'),$phrase);
+            THEN 0 ELSE 1 END", $phrase,(int)$query->get('stockifybd_exact_sku_product'),$phrase);
         $clauses['orderby'] = $rank . ', ' . ($clauses['orderby'] ?: "$id DESC");
     }
     $limits = [];

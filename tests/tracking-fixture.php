@@ -14,7 +14,7 @@ if ($phase === 'seed') {
         if (is_wp_error($users[$name])) WP_CLI::error('Fixture user creation failed.');
     }
     \WC_Install::create_pages();
-    // Enable the sitemap only on this disposable loopback site so the XML can be verified.
+    // Even with Reading visibility enabled, the local environment must suppress sitemap HTTP output.
     update_option('blog_public', 1);
     $result = [];
     foreach (['guest','buyer','other','unbooked','cancelled'] as $name) {

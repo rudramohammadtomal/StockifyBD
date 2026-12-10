@@ -24,6 +24,10 @@ foreach ($first as $id) {
     $page = get_post($id);
     expect_page($page->post_status==='draft' && str_contains($page->post_content,'lang="bn"'), 'Expected bilingual draft');
 }
+$terms = get_post_field('post_content', $first['terms-and-conditions']);
+$returns = get_post_field('post_content', $first['returns-and-refunds']);
+expect_page(str_contains($terms, 'within two days of your order') && str_contains($terms, 'আপনার সম্মতি নেব'), 'Availability callback and substitute consent');
+expect_page(str_contains($returns, 'within two days of inspection') && str_contains($returns, 'টাকা ফেরত নিতে পারেন'), 'Inspected replacement or refund');
 $edited = $first['terms-and-conditions'];
 wp_update_post(['ID'=>$edited, 'post_content'=>'Editorial revision']);
 expect_page(provision(true)===$first, 'Page identifiers changed');

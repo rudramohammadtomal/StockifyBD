@@ -142,3 +142,5 @@ add_action('woocommerce_single_product_summary', static function () {
     }
     echo '<p>' . esc_html__('Choose your district at checkout to see the delivery charge.', 'stockifybd') . '</p>' . $links . '</details>';
 }, 34);
+
+require_once __DIR__ . '/shopping.php';

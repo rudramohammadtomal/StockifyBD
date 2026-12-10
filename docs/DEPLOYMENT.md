@@ -60,3 +60,21 @@ For nginx include [the server snippet](store-errors.nginx.conf) inside the site'
 On an authorized disposable MariaDB installation run `wp stockifybd courier install`. The operator command checks the mock guard, table engines and keys before enabling the version. Local SQLite browsing does not install these tables. An administrator visit upgrades staff capabilities; finance, administrators and shop managers receive the reconciliation capability. Finance can work without access to addresses or private order notes.
 
 Before upgrading a retained staging copy, pause mock workers and back up Woo/HPOS, role and schema options, Action Scheduler and all courier tables. Preserve later finance evidence separately if rolling back after staff have recorded reviews. Restore the pre-upgrade database and matching plugin versions together in isolation, verify receipt IDs, events, access records and worker settings, then resume. Do not erase reviews or lower the version option on an active database. The disposable test restores an actual v4 logical dump of the four courier tables under another prefix and compares checksums; a full hosting restore remains a release task.
+
+## WC-016 public-site preflight and rollback
+
+Review the [search checklist](SEARCH_DISCOVERY.md). Check the WordPress environment, Reading visibility, Woo coming-soon setting, sitemap XML and privacy rules before allowing public indexing. Keep staging access-controlled. Confirm actual pretty URLs and cache headers on the host. If rolling back, disable the optional SEO schedule before restoring the preceding plugin and theme; the previous code ignores the new metadata. Preserve old URL mappings and reconcile any slugs changed since deployment before removing the new redirect handler. No schema migration is involved.
+
+Apply the [WC-022 cache bypass rules and acceptance checks](handover/WC-022-cache-and-performance.md) at the host before enabling a shared cache. The PHP plugin alone cannot control responses a proxy serves before WordPress runs.
+
+The [local recovery drill and rollback sequence](handover/WC-023-offline-recovery.md) cover hybrid file/database recovery and prevention of side-effect replay. Record actual hosting and merchant evidence before release.
+
+Review the [WC-025 package and acceptance record](handover/WC-025-release-readiness.md) before proposing staging work. The generated ZIP contains only the project theme and three plugins. Runtime and data are separate.
+
+For a public Nginx origin, the optional [static catalog photo and dynamic cache configuration](store-cache.nginx.conf) was exercised with two guests and an edited product in a disposable local store. Apply only after reviewing the eventual host’s server root, active locations and inherited caching. [Rehearsal and limitations](handover/WC-022-cache-and-performance.md).
+
+The local WC-024/WC-023 rehearsal verified the full product-only catalog across import, resume and restore. Repeat the cutoff and restore drill with the actual staging host before scheduling public cutover. [Local measurements](handover/WC-023-offline-recovery.md).
+
+WC-016 release content includes native term descriptions and product source fields saved in the WordPress database. Rehearse the approved content transfer and recheck the real archive URLs on staging. The runtime ZIP alone contains no catalog copy. [Editorial coverage, source records and pending imported warranty review](handover/WC-016-collection-descriptions.md).
+
+WC-023 · The encrypted recovery rehearsal uses a single envelope containing the dump, site files and manifest. Verify the independent digest, decrypt to staging, check authentication and inventory, then import into the empty isolated target. [Local reproduction and outstanding hosting checks](handover/WC-023-offline-recovery.md).

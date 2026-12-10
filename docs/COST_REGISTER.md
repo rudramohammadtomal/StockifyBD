@@ -65,3 +65,21 @@ WC-030 uses project-owned theme styles, the system font and WooCommerce's bundle
 WC-014 uses the existing WooCommerce HPOS store, MariaDB and project-owned courier plugin. Two local InnoDB tables hold revisions and payout line identities. One booking row also stores its item manifest. No service fee, subscription, new runtime dependency or file per financial transaction.
 
 WC-031 uses the existing WordPress HTML sanitization and parser. No new paid service, frontend library, media file or catalog migration.
+
+WC-016 adds project-owned PHP and a post template to the existing WordPress/WooCommerce installation. No additional package, service, paid account, AI API, tracking pixel or per-product file is required. Native metadata, small database options and existing Media Library images supply the feature.
+
+WC-017 uses WordPress/WooCommerce hooks, WP-CLI and the catalog importer’s existing Pillow dependency. No optimizer service, storage subscription, worker schedule or per-request disk cache. Hosting quota, filesystem headroom and any cost of future capacity remain unverified.
+
+WC-018 uses WooCommerce, WordPress and the local PHP image extension. No new subscription, third-party storage, queue or mandatory plugin. Evidence increases database and backup size, with one bounded photo per case.
+
+WC-019 uses PHP, WordPress, WooCommerce and two indexed InnoDB tables. No paid library, analytics provider, remote request or subscription. Hosting storage, backups and periodic expiry cleanup use the existing host.
+
+WC-020 adds no paid service, SDK or per-event file. Optional consented page events use the existing queue and expiry cleanup. Hosting write volume and cleanup capacity require measurement before any public rollout.
+
+WC-021 uses PHP XMLWriter, the existing Woo catalog and local disk. One current output and a small lock file persist. Allow space for a second feed during replacement. No catalog hosting, upload API or subscription is required.
+
+WC-033 uses the existing WordPress database, WooCommerce cards and local theme. Staff can update priority SKUs and categories in the homepage editor. The public Bangladesh marketplace search list was checked manually. Recurring service cost added: BDT 0.
+
+WC-023 · The local encrypted rehearsal uses OpenSSL included in Git for Windows. No additional service, subscription or hosting cost. Actual off-host storage and key custody depend on the future host and owner-approved destination.
+
+WC-021 · The optional private HTML report uses the existing local feed scan and one replaceable file outside WordPress. The campaign dashboard reads the existing consent and order-event tables. Neither feature adds a service, subscription or scheduled export.

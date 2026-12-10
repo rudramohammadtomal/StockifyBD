@@ -1,0 +1,29 @@
+# WC-022 · Local cache privacy and performance
+
+Local storefront branch, based on 157591c. Commerce 0.11.0 applies private, no-store responses to cart, checkout, accounts, old shortcode pages, order keys, personalized Woo sessions and private Woo REST requests. The public shop, product and product API require revalidation so a price or stock edit takes effect on the next request. Existing stronger privacy settings take precedence. Static assets retain their existing delivery behavior. No schema change, paid service or new plugin.
+
+## Reproduction and results
+
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -CachePolicy -Claims -Staff`. The disposable MariaDB 11.4.9 harness checks pinned packages and boots the custom theme and commerce plugin on WordPress 7.1.5, WooCommerce 11.3.1 and PHP 8.3.37 with HPOS authoritative. Staff roles, supplier confirmation and private claims are exercised by their normal HTTP interfaces. The cache test adds a product to one guest cart while a second guest visits the same shop. The two shoppers saw quantities one and zero in HTML and the Store API. Empty cart, account, checkout with items, legacy cart, cookie preference page, session-bearing product/shop views and cart AJAX returned private/no-store. After a staff-side product edit the next product page and Store API reflected the new price of BDT 654 and the API showed zero stock.
+
+Three fresh 390 × 844 browser profiles per measured run: `node tests/storefront-preview.cjs --performance`. Before the change, homepage TTFB was 466, 367 and 341 ms and load completed in 841, 538 and 514 ms. Afterward, TTFB was 723, 338 and 352 ms and load completed in 867, 491 and 487 ms. All six visits transferred 526,965 bytes in 18 requests. Local timing varied; no production Core Web Vitals claim follows from six loopback samples. The cache feature adds no frontend scripts or images.
+
+## Hosting acceptance
+
+Have the host bypass full-page caching before PHP on cart, checkout, order-pay, order-received, account endpoints, tracking, cookie preferences, admin/login, Woo AJAX and private REST paths. Include old URLs, plain-permalink page IDs, query-form REST routes, order keys, cart mutations and all non-GET/HEAD methods. Bypass requests with authorization, a cart token, WordPress login/password cookies, Woo cart/session cookies, StockifyBD tracking/consent or remember-cart cookies. Do not share Set-Cookie responses. Match actual page settings and cookie prefixes on staging. Honor origin Cache-Control. When a host cannot guarantee these conditions, bypass shared HTML and API caching entirely. Purge old cached responses before admitting shoppers. Repeat the two-browser test through the configured proxy and check its HIT/BYPASS diagnostics. Verify static versioned assets separately.
+
+Current evidence covers project code, isolated normal user journeys and pinned local dependencies. Host rate limiting, dependency advisory review at release time, edge rules and field performance remain release checks. To roll back, restore the previous commerce plugin artifact and preserve the host bypass while testing. No customer data or schema rollback is required.
+
+## Loopback proxy rehearsal
+
+The owner confirmed there is no staging host yet. `docs/store-cache.nginx.conf` is an optional Nginx server-scope example. It disables inherited proxy/FastCGI shared response caching for the WordPress server. The only added long-lived cache header applies to existing public catalog WebPs whose filename is their SHA-256 digest. Changing the image produces a different URL. The rule serves these files directly and adds no disk cache per page or product. Keep private or access-controlled staging assets out of public shared caches. On a host with server/location overrides, CDN or host-level cache, verify the effective configuration separately.
+
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit 89461ae -Feed -NginxCacheTest .local/wc015-nginx/nginx-1.30.8/nginx.exe`. Exit 0. The two guests differed on their cart badges and Store API counts through the proxy. Private pages remained private/no-store. After a catalog edit, product API and HTML reflected the current price and availability. A synthetic hashed WebP returned the expected bytes, image MIME type, long-lived cache header and ETag, followed by HTTP 304 with no body on conditional reuse. Nginx listened only on loopback. The prior unproxied -BundleCommit 3ab3e43 -Feed -CachePolicy run also exited 0.
+
+## Campaign report behind Nginx
+
+From the repository root run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit fe33649 -CampaignReport -NginxCacheTest .local/wc015-nginx/nginx-1.30.8/nginx.exe`.
+
+The test uses three separate visitor identities and the same report URL. After reporting staff load a populated report, support opens it, a signed-out visitor opens it, and reporting staff return. The fixture checks the Nginx response marker, HTTP status, cache directives and returned content for each request. It inspects the signed-out redirect before following it. Run the equivalent sequence on the private staging host to verify its cache settings before launch.
+
+**TEST-WC022-003 passed on 9 December 2026.** The proxy returned 200, 403, 302 to WordPress login, then 200. Each response included both `private` and `no-store`. The two reporting responses contained the expected campaign groups and values. The denied and redirected responses contained no report table or named campaign. The same run passed desktop and mobile dashboard rendering, campaign expiry and withdrawal, two independent guest carts, fresh catalog price and stock, and conditional reuse of a catalog image. The package contained 66 files and had SHA-256 `184610eea503287f71b08256c8523b316488d54619017b6b983e29b9ad06c9f0`. Live integrations stayed off.

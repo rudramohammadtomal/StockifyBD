@@ -1,0 +1,26 @@
+# WC-018 · Returns, warranty and staff finance
+
+Local StockifyBD checkout on `feat/WC-032-shopping-experience`, based on `0152fd4`. Commerce plugin 0.10.0. The existing branch preserves the pending storefront and media work. No external service, live booking, payout or subscription is required.
+
+## Using it
+
+- A signed-in buyer opens **My account → Orders → View**. A guest uses their original private WooCommerce order confirmation link. Under **Returns and warranty**, select the line item, quantity and reason, describe the issue and optionally attach one product photo. The customer can return to the same order to read their case timeline.
+- **Order desk → Returns and warranty** is available to support, shop managers and administrators. Start the inspection, review the product and record an internal note. Approving a manufacturing defect or unopened return requires the verified delivery date. The request date is compared in Bangladesh time. Wrong, damaged, warranty and complaint cases require a staff review under the applicable policy.
+- StockifyBD covers verified wrong, damaged or defective return postage. Manufacturing defects reported within seven days qualify for replacement following inspection. The customer pays return postage on eligible unopened change-of-mind returns within seven days. Individual warranties follow the verified listing terms. No refund turnaround has been promised.
+- Staff record the outcome after the actual replacement or resolution. To record a refund outcome, first handle the agreed reimbursement through the authorized business process and identify a native WooCommerce refund for that order. A Woo refund entry alone does not establish that money reached the customer. Case updates do not adjust stock, send payments or schedule collections.
+- **Order desk → Order finance** is available to finance, shop managers and administrators. Select a recent order or enter its ID. The view lists Woo totals, shipping, discounts, recorded refunds and the native order cost snapshot when available. Mock courier collection, fees and signed payout come from WC-014. Missing evidence is labeled. A net debit can be negative. Profit requires an owner-approved accounting definition.
+
+## Data and operation
+
+Private cases are WordPress records linked to Woo order IDs. Orders and refunds use Woo CRUD under HPOS. The private record holds status history, actor IDs, internal notes, item and optional photo. Photos are re-encoded on upload, capped at 800 pixels on the longest side and 180 KiB after compression, and served only on the staff route. They never enter the public Media Library. Requests carrying evidence may need the PHP GD JPEG/PNG extension. WordPress case exports and public archives, search and REST exposure are disabled. Order detail pages and photo responses send cache restrictions. Hosting must honor them.
+
+Woo anonymization and permanent order deletion remove related private case data. Cases otherwise follow order retention. The operator must set the actual Woo retention period and protect database backups before launch. The separate operational COD ledger has its own retention requirements.
+
+Updating the commerce plugin grants the new capability on activation or an administrator's first admin request. No custom tables or order migration. To roll back, restore the previous commerce plugin files. Existing private case records remain in the database. Restore the current version to reopen them. Before keeping an older version active, export an authorized protected backup and coordinate privacy erasures since the old version lacks this integration.
+
+## Verification
+
+- Ran `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -Claims -Finance`. Exit 0. WordPress 7.1.5, WooCommerce 11.3.1, PHP 8.3.37, disposable MariaDB 11.4.9, HPOS authoritative and legacy sync off. The customer form, guest proof, duplicate handling, denied access, JPEG response, private notes, date boundaries, same-order refund validation and Woo erasure passed. The delivered mock order showed BDT 1,070.50 collected, BDT 70.00 in fees and BDT 1,000.50 paid out. The refused order showed zero collected and a BDT 130.00 debit. The partial delivery and revision-history regression also passed.
+- Ran `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -Claims` again with the courier plugin absent. Exit 0. A guest manufacturing-defect case reached replacement after inspection. An account holder's unopened return reached a recorded refund. Seven local calendar days passed and eight were rejected. Both private records were removed by ID through separate native Woo erasure/deletion operations. The sourced product remained unmanaged and the synthetic bookkeeping refund was the only refund on its order.
+- All five changed PHP files passed `php -l`. The fixture blocks WordPress HTTP and mail, and the mock suite makes no real courier bookings or payments. Production cache settings, reimbursement, delivery and warehouse inspection are outside this evidence.
+- Next roadmap ticket is WC-019 for consent, attribution and the event outbox. Keep live transmission disabled. Merchant decisions still needed for launch include data retention, refund timing and the profit formula.

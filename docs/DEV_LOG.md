@@ -83,3 +83,93 @@ Added WooCommerce display filters for full, short and variation descriptions. Th
 ## 2026-12-06 · WC-012/014/015/030/031 integration
 
 Fetched the private remote and reviewed ancestry, the combined changes and the local regression results. Main at c094b75 could fast-forward to 9ff9d8b, which contains c541018. No open pull requests required resolution. Recorded TEST-20261206-004 and advanced the five pending tickets to DONE.
+
+## 2026-12-06 · WC-016
+
+Worked from integrated main 8be717c on feat/WC-016-search-discovery. Verified installed providers and captured the missing archive canonical and social metadata on the local catalog. Added the discovery implementation at 3c72cf2. Follow-up a92be80 avoids retaining arbitrary 404 keys in a persistent WordPress option cache and gives the isolated SEO test its own loopback port. A privacy check found the original Woo block cart and checkout alongside the assigned classic pages. Covered both in the page rules and sitemap. Added an editorial workflow and a bounded optional WP-Cron check. See TEST-20261206-005 and the dated handover.
+
+## WC-032 · 6 December 2026
+
+Documented the seven owner requests and implemented live search, native cart counts and device preference, per-history-entry scroll position, account controls, configurable Browse links, readable local URLs and audit-driven search previews. Working base 9777912; no production change.
+
+WC-032 mobile screenshot review exposed Woo sale-price screen-reader copy in a suggestion row. Suggestions now use the actual current display price, with a From label for variable products. The full-results link stays visible during list scrolling.
+
+WC-032 final review, 7 December 2026. Recorded final test results and local review screenshots. WC-032 is ready for review. No production deployment or remote branch update.
+
+## WC-017 · 7 December 2026
+
+Used the current WC-032 branch from 4f600bf to preserve pending integration. Measured the catalog and added media controls to commerce plugin 0.9.0. The offline worker test reproduced a Windows PermissionError during concurrent publication to the same digest. Fixed the downloader and verified six repeated races. No live import, catalog regeneration or external cleanup.
+
+## WC-018 · Private service cases and order finance
+
+Built item claims and staff review inside the existing commerce plugin. Used Woo order and refund APIs, synchronized claim writes and erasure, and reused the WC-014 ledger for finance. Tested ownership, staff access and the confirmed return policy in disposable stores. See [WC-018 handover](handover/WC-018-returns-and-finance.md).
+
+## WC-019 · Optional campaign measurement
+
+Continued from db8bb25 on the existing local storefront branch. Added a separate marketing plugin and reused the cookie policy page and the classic COD checkout. The mock has an explicit enable switch, a registered campaign allowlist, bounded retention and a revocable event queue. Tested customer choices, restore and worker recovery with synthetic orders. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
+
+WC-020 started from adb53a8. Recorded the confirmed COD Purchase milestone before implementation. The first staff confirmation is the business occurrence. No payment or courier change.
+
+WC-020 completed the local Meta mock. Reused the existing queue, added pre-order occurrences and checked the browser events against the server envelopes. The corrected browser harness observes events before the product page executes. Local integration review is pending.
+
+WC-021 reused the store’s sourcing and Meta catalog ID rules, implemented an atomic local feed, verified real variation landing URLs and added an editable WordPress campaign template. The owner confirmed that unmarked products are new. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+WC-022: Found missing private cache controls on anonymous cart and checkout. Implemented request and Woo route policies, preserved stronger private headers, and tested two guest carts and an actual catalog edit. [Handover](handover/WC-022-cache-and-performance.md).
+
+WC-023 · Recovered a synthetic WooCommerce store into an independent database and clean WordPress tree. Both packed orders, the pending mock shipment and the existing receipt survived. [Runbook and limits](handover/WC-023-offline-recovery.md).
+
+WC-024 · Reused the existing full catalog verifier, compared the pre-import snapshot with the current demo and generated a Woo URL map. The catalog was read only. [Handover](handover/WC-024-local-catalog-migration.md).
+
+WC-025 · Built and verified a scoped, reproducible local release archive. No deployment or provider traffic. [Launch status](handover/WC-025-release-readiness.md).
+
+Roadmap checkpoint after WC-025: WC-013 awaits dated merchant documentation and sanitized responses for the account. The public SDK inventory and existing mock cannot establish actual receipt lookup or webhook guarantees. A separate staging target and launch authorization are also outstanding. No account password or secret is needed to review a redacted contract.
+
+WC-015 · Applied the two-day availability callback to English and Bangla pages and verified four existing local previews. [Policy handover](handover/WC-015-availability-callback.md).
+
+WC-021 · Found one imported variation opening the parent group without a selection. The feed and mock storefront now share Woo variation resolution. The complete store catalog is preserved. [Evidence](handover/WC-021-catalog-feed.md).
+
+WC-023 · Verified an independent local restore of all 20,355 product photos using the private import manifest. No uploads or archives entered Git. [Measured result](handover/WC-023-offline-recovery.md).
+
+WC-022/WC-025 · Ran checkout, feed and cache checks from the verified ZIP and tested the optional Nginx server snippet at loopback. The owner confirmed no staging site exists yet.
+
+WC-024/WC-023 · Rehearsed resumable full-catalog import and point-in-time recovery on two disposable MariaDB databases. WC-033 · Replaced the six-product homepage section with the native Woo rotating selection and progressive product cards. [Homepage handover](handover/WC-033-home-collection.md).
+
+WC-016 · Wrote and applied native Woo introductions for 218 brand terms and five category terms. Preserved separate imported archives, including three pairs sharing display names. [Editorial handover](handover/WC-016-collection-descriptions.md).
+
+WC-013 · Reviewed the two owner-provided guides and added an offline request/response checker. No runtime adapter, callback registration, account access or live booking was enabled.
+
+WC-024 · Applied the owner-approved retailer rename and verified every changed listing. Six-month service warranties stay in the imported product copy. [Handover](handover/WC-024-retailer-name.md).
+
+WC-023 · Added an encrypted handoff to the existing disposable HPOS restore. The ordinary and encrypted paths both passed on the pushed storefront package. Live bookings stayed disabled.
+
+WC-024 · Added a disposable-fixture entry point for the real retailer-name updater and exercised rollback after a merchant edit. [Resume instructions](handover/WC-024-retailer-name.md).
+
+WC-023 · Completed encrypted drills for the imported database and independently for the complete catalog photo archive. Kept every backup, photo and test key outside Git. The private staging and independently stored backup exercise remains open.
+
+WC-025 · Verified the private GitHub recovery handover and rebuilt the exact pushed candidate. [Local release evidence](handover/WC-025-release-readiness.md).
+
+WC-021 · Added the private feed correction report to local WP-CLI. Feed and review use the same eligibility decisions. See TEST-WC021-004.
+
+WC-021 · Added merchant-verifiable brand hints to the private correction report. The browser showed 165 product and six variation hints. The comparison reads existing Woo brands only.
+
+WC-019/WC-021 · Added a capability-checked campaign order dashboard and a disposable end-to-end test. [Implementation and test command](handover/WC-021-campaign-order-dashboard.md).
+
+WC-020/WC-021 · Tightened matching for variation links. A URL must have one priced, published match before the feed or mock product view identifies a single product. Cart and order events continue to use the item actually selected in WooCommerce.
+
+WC-021 · Corrected the local browser harness to use the native WordPress form destination. The release package passed the full combined suite. No storefront, schema or catalog changes were needed for this fix.
+
+2026-12-09 · WC-021/WC-023 · Pushed the ten commits from 10d887c through b2c285c to the private feature branch. Verified its tip and both WC-021 handover blobs against GitHub. Saved the campaign permission recovery fixture in 98102c7 and started an encrypted offline restore of the pushed package.
+
+WC-023 · TEST-WC023-008 passed. Added the post-backup staff-access check to the recovery handover. Local test and documentation changes only. The deployed store, staff settings and production data were outside this drill.
+
+2026-12-09 · WC-023/WC-022 · Pushed 98102c7 and fe33649, then verified the private feature branch and recovery handover against GitHub. Added a local Nginx test for the populated campaign report on the same URL across three visitor identities. Uses the existing offline HPOS store and mock transports.
+
+WC-022 · TEST-WC022-003 passed after correcting the test variable. Verified the populated report, support denial, guest redirect and return visit through Nginx. Only the local test harness and tracking files changed. No deployment, schema change or new dependency.
+
+2026-12-09 · WC-022/WC-033 · Pushed commit 100bd2f to the confirmed private branch and verified the WC-022 cache handover against GitHub. Added a disposable HTTP test for deferred homepage cards changing between page load and scroll. The first run preserved the order of all ten remaining cards and returned an empty group after all twelve were withdrawn.
+
+WC-033 · Verified the sourced product through the native Woo AJAX Add to cart action and the guest Store API cart at BDT 715. TEST-WC033-003 passed against the pushed release. The follow-up changes only test fixtures, the local test runner and project records.
+
+2026-12-10 · WC-032 · Finished the variation SKU correction on the shopping branch, reproduced the old prefix miss, corrected hidden-parent filtering and tested both HTTP search paths and browser widths. No schema migration or external service required.
+
+2026-12-10 · WC-025 · Reviewed all private GitHub branches, verified the six closed rollback PRs and opened integration PR #13. Ran the packaged search, staff bookings and COD contention suite. Reorganized the README and preserved the earlier technical setup in docs/LOCAL_DEVELOPMENT.md.

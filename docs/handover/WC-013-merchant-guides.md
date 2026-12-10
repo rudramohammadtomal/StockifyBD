@@ -1,0 +1,22 @@
+# Steadfast merchant guide review, 7 December 2026
+
+The owner supplied two sanitized Markdown references. The REST reference was rewritten from a signed-in merchant API guide and describes 21 endpoints. Its examples are illustrative. The webhook reference explicitly says the private setup page was not retrieved. Its two JSON payloads are community examples. Neither attachment contains a captured merchant transaction. No credentials, attachments, sample customer data or dashboard access are needed to run the local checker. [Merchant API guide location](https://packzy.com/user/api/guide)
+
+| Reference | SHA-256 of the owner-provided file |
+| --- | --- |
+| STEADFAST_API_GUIDE_SANITIZED.md | ad87671936291891ed1a1377604077d91eec02bbd3f757566d1688b3ed460f02 |
+| STEADFAST_WEBHOOK_GUIDE.md | 53bc3ebffe0ee17a0014069ffa94d1872b89088d592197710a543731ca9fd64c |
+
+## What the guide adds
+
+- **Booking.** The dated base is https://portal.packzy.com/api/v1. Requests use profile-scoped Api-Key and Secret-Key headers. A single create needs a unique invoice of up to 100 letters, digits, hyphens or underscores, a recipient name up to 100 characters, an 11-digit local phone starting with 01, an address up to 490 characters and a numeric COD amount no greater than BDT 1,000,000. Notes are limited to 480 characters. An accepted receipt carries a consignment ID, invoice, tracking code and returned tracking link under consignment. The initial state is in_review. The service-alert field can accompany success. Ambiguous writes still need reconciliation under the original invoice.
+- **Bulk.** Up to 500 orders. HTTP 200 may contain failures. Extended bulk supports per-item contact, description and lot fields, whereas the guide describes several fields at the top level for legacy bulk. Correlate each result with the stored invoice and retain successful receipts. A status-only lookup cannot establish that a lost booking never existed.
+- **Tracking.** Status reads return delivery_status and can be cached for 60 seconds. The return-aware CID endpoint distinguishes return progress, including the documented spelling proccessing. An approval-pending result is provisional. A confirmed cancellation does not establish that stock arrived back at the store. Invoice lookup can select the newest record where duplicates exist. History is a tracking array containing consignment_id, numeric tracking_type, text and created_at. The guide supplies neither a complete type mapping nor separate hub, next hub or event ID fields. Keep unknown events, missing locations and timezone assumptions explicit.
+- **Access and money.** The guide reports general and booking rate limits, plus a possible 60-minute lockout after ten authentication failures in five minutes. A private financial balance is separate from reachability. Delivery and payout notifications cannot settle a Woo order without the existing evidence checks.
+- **Webhooks.** The API reference mentions status changes, accepted return lists and payouts. A dashboard URL and public bearer-token guidance are known. Exact enabled events, authentication material and rotation, event identifiers, rejection/acknowledgement behaviour and retries still need the account's actual setup contract. A community callback can never approve a delivery, refund, stock movement or payout in this implementation.
+
+## Reproducible offline checks
+
+Run `python tests/steadfast-contract-samples.py`. The standalone checker accepts one redacted JSON object on standard input. Its operations are booking-request (required fields only), booking (receipt), status, return-status, history and webhook. Supply --invoice for booking samples or --consignment for history. No request is sent and the output omits recipient values, tracking links and event messages. The checker is an offline diagnostic, outside the release ZIP. The site's booking and polling entry points still use their tested mock provider.
+
+The booking JSON block in the supplied REST guide passed the required-field check. The delivery-status and tracking-update blocks in the webhook guide both returned accepted_for_processing false. Synthetic responses tested mismatched invoices, validation errors carried in a response body, incomplete receipts, repeated and empty histories, mismatched consignment IDs, approval-pending outcomes, unrecognized values and the return-aware endpoint. Exit 0. A booking receipt and date-stamped history from a redacted merchant response, plus the actual webhook setup contract if callbacks are wanted, remain the next inputs.

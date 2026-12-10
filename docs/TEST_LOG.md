@@ -184,3 +184,135 @@ The two pending feature tips were nested. Tested the combined tip 9ff9d8b with W
 - Run `& .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file tests/product-formatting.php` and `python tests/store-errors.py .local/wc015-nginx/nginx-1.30.8/nginx.exe`. The ten formatting checks and four real HTTP error statuses passed.
 - `python tests/verify-local-catalog.py` compared 9,404 products and 294 variations, finding zero differences against the import. Of those records, 9,688 have undefined stock and 120 had no source photo link. The first restricted read could not open SQLite; rerunning with local database access succeeded.
 - `git diff --check origin/main..9ff9d8b` returned 0. This is local synthetic transaction evidence. Production hosting, real courier activity and real payouts were outside the run.
+
+## TEST-20261206-005 · WC-016
+
+Checked the StockifyBD commerce plugin 0.8.0, WordPress 7.1.5, WooCommerce 11.3.1 and PHP 8.3.37 on Windows. Main integration was complete before branching. Final implementation at a92be80 (initial feature 3c72cf2). All functional fixture traffic was loopback. The public-mode HTTP test uses a fresh synthetic database, a temporary fixture-only configuration, blocked outbound HTTP/mail and no courier plugin. Separate tracking tests use the mock courier.
+
+- Baseline on 8895: the shop had zero canonicals, a product had one Woo Product node, and the home, shop and product had no Open Graph title. WP-CLI plugin inventory showed no separate active SEO plugin. The SQLite demo's courier plugin is inactive.
+- Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -Seo`. Verified native HPOS guest COD and purchase totals, merchant post/term save controls and invalid-input/permission handling, local noindex and disabled sitemap, and real public-mode HTML/XML on the synthetic store. Coverage includes canonical and social output, Bangla text, native image alt, one Product and one BreadcrumbList, sourced/counted/sold-out inventory, actual sale price/expiry, Article and Organization, aliases, noindex pages, search, filters, sorting, private Woo endpoints, both permalink modes and page-two pagination. Read the entire small fixture sitemap and checked unique membership, redirects after two successive page renames and a term rename, and true missing pages. Verified that a missing URL creates no negative option-cache entry. Verified an opt-in daily event executes one batch and can be removed. Final exit 0.
+- The first pretty-link run compared a fresh HTTP brand URL with an expected plain URL produced by the CLI process that changed the permalink setting. The test now boots a new process after switching structures. An intermediate run had copied the previous plugin before the scheduler test was added and reported a missing diagnostic key. The clean final run tested matching code and fixtures. The earlier WC-011 regression expected local WordPress to publish sitemap XML after enabling Reading visibility. It now asserts HTTP 404 in local mode and separately inspects the real native provider with the courier enabled to confirm that tracking and receipt URLs stay out.
+- Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -Tracking`. Exit 0 on the final commerce code with the mock courier. Covered private receipt exchange, scoped cookies, account ownership, status-only history, order reassignment, stale access and desktop/mobile tracking. No live courier requests.
+- Against the full local catalog, set SBD_VARIABLE_URL to the Xiaomi Sound Play product and run `node tests/storefront-preview.cjs` separately with `--product-review`, `--checkout`, `--catalog` and `--pages`. All exited 0. Product screens fit 320, 390, 768 and 1440 px, guest checkout retained 64 districts, category/brand navigation worked, and real 404 and policy pages passed.
+- Run `wp stockifybd seo audit --limit=25` and `wp stockifybd seo audit --type=product_brand --limit=10` with the bundled WP-CLI against the loopback demo. The first sample flagged three duplicate description entries and 22 primary images missing alt text. All ten brand entries used a fallback description. No active scheduler on that demo; the on/off test was in the disposable store. Checked the assigned cart/checkout/account and the legacy Woo block pages 6 and 7 through HTTP. None emitted a canonical or Open Graph title. The local sitemap returned HTTP 404 as intended.
+- PHP syntax checks passed for all eight changed PHP files, Python AST parsing passed for both HTTP fixtures, and `git diff --cached --check` passed. Public hosting, Search Console, search rankings, merchant listings, actual AI citations and a live courier were outside the test scope.
+
+## TEST-20261206-006 · WC-032
+
+The read-only catalog audit and browser shopping suite passed on port 8895. The first browser run queried the document body mid-navigation; the rerun waited for the document and passed. See the [audit and reproduction commands](handover/WC-032-shopping.md).
+
+WC-032 checkpoint: full preview-prefix comparison 6,506 before and 2 after. Signed-in dashboard and category visibility passed on both viewports. Remaining stock-race outcomes will follow.
+
+WC-032 final verification, 7 December 2026. The combined -Shopping -CheckoutRace fixture exited 0. Counted last-item and variation races each produced one on-hold order. Duplicate submissions produced one order and one stock deduction. Two sourced orders remained valid with undefined stock. Cancellations restored counted stock exactly once. The final --shopping browser run also exited 0 after the mobile sale-price correction at d9dc203. Actual screenshots are linked in the handover. Rechecked /shop/ on the local demo, HTTP 200.
+
+## TEST-20261207-001 · WC-017
+
+The local HPOS media suite and catalog comparison exited 0. The first importer regression failed because system Python lacked Pillow. The installed bundled Python with Pillow 13 reproduced a concurrent duplicate write on Windows. Six runs after the fix passed using generated image bytes and mocked HTTP. The responsive product check passed at 320, 390, 768 and 1440 px. The CLI confirmed its 95% stop exit code, audit read-only output and a shard dry run. [Exact commands, measurements and test limits](handover/20261207-WC-017-media-budget.md).
+
+## TEST-20261207-002 · WC-018
+
+The combined offline claims and finance run and the final standalone claims run both exited 0. Delivered payout BDT 1,000.50 and refused debit BDT 130.00 appeared in the finance view. Defect replacement, unopened return, stale/duplicate handling, photo permissions, erasure and unchanged sourced stock passed. [WC-018 handover](handover/WC-018-returns-and-finance.md) contains commands, versions and evidence limits.
+
+## TEST-20261207-003 · WC-019
+
+Plain HPOS baseline and three offline marketing runs exited 0. The final run also verified the 44-pixel minimum button height at both widths. The mock used unpaid guest COD orders. Coverage included withdrawal during an active lease, disabled mode, campaign attribution, stable deduplication, privacy export and erasure, restore checksums and two viewport captures. No live destination was configured. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
+
+WC-020 confirmation slice at aa031e9. The offline -Marketing suite exited 0. See [fixture outcomes and remaining scope](handover/WC-020-meta-mock.md).
+
+## TEST-WC020-002 · Local browser/server event parity
+
+The initial extended run missed the browser events. Enabled the DevTools Page domain before installing the listener. The final -Marketing run exited 0. It covered parent and variation IDs, denied and renewed consent, no private-page scripts, stable IDs, retries, surfaced Purchase once through mock courier delivery, and v1 upgrade plus restore checksums. [Commands and evidence](handover/WC-020-meta-mock.md).
+
+## TEST-WC021-001 · Local feed
+
+The read-only full-catalog audit parsed 8,254 items, 278 variations and 7,455 sourced offers. The original baseline audit needed permission to read the local SQLite database and then passed. The disposable -Feed tests compared actual ViewContent, AddToCart and Purchase IDs, exercised sale prices, exclusions and interruptions, and regenerated the same file. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+## TEST-WC022-001 · Two guest sessions and catalog freshness
+
+Local -CachePolicy -Claims -Staff passed. Six mobile cold browser-cache loads across baseline and final measurements transferred the same bytes and request count. [Exact commands and measurements](handover/WC-022-cache-and-performance.md).
+
+## TEST-WC023-001 · Isolated database and files restore
+
+The -Recovery harness exited 0. It restored 69 checked files, two unpaid orders and the mock ledgers in 50.2 seconds. A named cron heartbeat ran once and the repeated ledger comparison passed. [Exact command and scope](handover/WC-023-offline-recovery.md).
+
+## TEST-WC024-001 · Original export and URL mapping
+
+All 9,698 source IDs, destination IDs and stock settings reconciled. Sample local HTTP product destinations passed. One parent/variation public URL is shared. No original permalinks were supplied. [Commands and counts](handover/WC-024-local-catalog-migration.md).
+
+## TEST-WC025-001 · Offline review package
+
+The first build caught a Windows line-ending discrepancy. Both corrected builds passed file-by-file Git blob checks with identical checksums. A secondary image lint initially lacked Pillow in the default interpreter. [Review package](handover/WC-025-release-readiness.md).
+
+TEST-WC025-002 · The package smoke check uses the existing portable PHP GD extension, requiring no Pillow install. After obtaining read access to the ignored local artifact, all 50 PHP files, three JavaScript files and three PNGs passed. Exit 0.
+
+TEST-WC015-AVAILABILITY · -Pages passed on fresh MariaDB/HPOS. Four local demo previews matched the original hashes, updated, returned the new copy on HTTP and then reported already current. [Commands](handover/WC-015-availability-callback.md).
+
+TEST-WC021-002 · Baseline 1 mismatch in 278 variation URLs. Following the fix, 277/277 matched. Full XML audit and disposable -Feed suite passed, including the no-attribute regression. [Commands](handover/WC-021-catalog-feed.md).
+
+TEST-WC023-002 · python tests/catalog-media-recovery.py exited 0. Every restored WebP matched its original import digest. Backup 206.9 s; extraction and verification 251.2 s. [Details](handover/WC-023-offline-recovery.md).
+
+TEST-WC022-002 · Bundled -Feed -NginxCacheTest passed two isolated guests, current prices/stock, private responses and HTTP 304 for a content-addressed photo. [Command and scope](handover/WC-022-cache-and-performance.md).
+
+TEST-WC024-002 / TEST-WC023-003 · Full staged product CSV imported, resumed, rerun and restored successfully. All 9,698 items and both mock orders reconciled. [Reproduction and cutoff evidence](handover/WC-024-local-catalog-migration.md).
+
+TEST-WC033-001 · Desktop/mobile visits, reloads, complete card rendering, mobile cart and no-script prices passed. [Results and timings](handover/WC-033-home-collection.md).
+
+TEST-WC033-002 · Chrome preserved product links after an interrupted batch, retry restored the selected cards, mobile cart worked and script-disabled navigation reached 100 distinct fully priced products. Exit 0. TEST-WC025-002 · Two builds of the homepage candidate produced the same SHA-256 and the package verification passed. [Bundle evidence](handover/WC-025-release-readiness.md).
+
+TEST-WC025-003 · Combined candidate finance test stopped at the archived schema installer after the other suites had installed the current schema. Earlier packaged staff, claims, feed and proxy assertions passed. Run the legacy upgrade in its own disposable database. [Handover](handover/WC-025-release-readiness.md).
+
+TEST-WC025-004 · Fresh packaged finance upgrade and homepage eligibility passed with exit 0. Staff and finance screens showed the correct mock delivered and refused outcomes, and repeat operations preserved ledger and stock. [Command and results](handover/WC-025-release-readiness.md).
+
+TEST-WC016-004 · The final 218 brand archives returned their saved English and Bangla descriptions, canonical and local noindex. Ten sample collections passed desktop and mobile layout and link checks. [Commands and results](handover/WC-016-collection-descriptions.md).
+
+TEST-WC025-005 · Packaged private tracking, COD checkout concurrency and courier polling passed from 6a48571 in two isolated MariaDB fixtures. [Evidence](handover/WC-025-release-readiness.md).
+
+TEST-WC016-005 · The disposable -CollectionDescriptions run verified 223 native terms after dry-run, apply and repeat, including preservation of one prior Bangla merchant edit. The three manufacturer links also passed a separate HTTP check on the original local preview. TEST-WC025-006 · The packaged mock staff booking test passed on 11 distinct invoices.
+
+TEST-WC016-006 · The independent offline -Seo suite exited 0. Public-mode brand controls, sourced product offers, private and filtered routes, search metadata, native sitemap, redirects and scheduled audits passed.
+
+TEST-WC013-001 · The supplied booking example passed required-field checks. Both supplied community webhook payloads were classified as unverified. Synthetic REST checks passed including identity mismatches, history duplicates, approval-pending and return-progress cases. [Scope and command](handover/WC-013-merchant-guides.md).
+
+TEST-WC024-003 · Local retailer rename verified against every backed-up field, all 6,776 listings. All 6,496 previously detected six-month service warranties remain. Full 9,698-record catalog reconciliation passed. [Commands and backup](handover/WC-024-retailer-name.md).
+
+TEST-WC023-004 · -BundleCommit fdd8291 -Recovery and -BundleCommit fdd8291 -EncryptedRecovery each exited 0. The encrypted run rejected an unrelated key and a modified envelope and recovered both synthetic COD orders and 77 verified files. [Evidence](handover/WC-023-offline-recovery.md).
+
+TEST-WC023-005 · The encrypted drill with the editorial fixture exited 0. The recovered brand description, warranty, manufacturer reference and original order state matched the snapshot. Later order and brand edits remained only on the source.
+
+TEST-WC024-004 · The packaged -RetailerRollback fixture exited 0. It rejected a damaged ledger, preserved a later merchant edit at listing 52, kept the completed 50-row batch, reversed the partial next batch and passed retry, repeat and reapply on 53 synthetic listings. [Command and observations](handover/WC-024-retailer-name.md).
+
+TEST-WC023-006 · `python tests/catalog-media-recovery.py --encrypted` exited 0. All 20,355 catalog photos matched their original import digests after authenticated recovery. Wrong key and altered envelope were rejected. [Full results and timings](handover/WC-023-offline-recovery.md).
+
+TEST-WC023-007 · `scripts/test-hpos.ps1 -BundleCommit fdd8291 -EncryptedRecovery -CatalogMigration` exited 0. Both COD orders, shipment states, the backup cutoff and all 9,698 products and variations matched, including catalog copy, prices and inventory. [Sizes, signatures and command](handover/WC-023-offline-recovery.md).
+
+TEST-WC025-007 · Two builds of the pushed 10d887c candidate matched. All 65 runtime files matched the previous recovery-tested bundle byte for byte. PHP, JavaScript and PNG checks exited 0. [Commands and digest](handover/WC-025-release-readiness.md).
+
+TEST-WC021-004 · The complete private corrections report and editor links matched the 9,628 published records. Desktop and mobile filtering passed. [Commands and totals](handover/WC-021-catalog-feed.md).
+
+TEST-WC021-005 · The initial `scripts/test-hpos.ps1 -Feed` correction regression passed. A synthetic sourced item with a verified exact MPN moved from the report into the feed with undefined inventory. A variation kept its own GTIN and omitted the parent’s family-level MPN. The report and XML survived lock contention and interruption. The real feed still contains 8,253 offers and all 277 variation links matched ViewContent. The subsequent private brand filter showed 171 suggestions on desktop and mobile.
+
+TEST-WC021-006 · `scripts/test-hpos.ps1 -CampaignReport` exited 0. Normal staff HTTP logins exercised the dashboard, including a role upgrade, both attribution views, adjusted confirmation value, unassigned orders, refusal of consent, expiry and withdrawal. [Numbers and evidence](handover/WC-021-campaign-order-dashboard.md).
+
+TEST-WC021-007 · The previous 46a1612 package failed the overlapping-variation assertion as expected. The corrected disposable HPOS run exited 0. [Scope and commands](handover/WC-021-catalog-feed.md).
+
+TEST-WC021-008 · The packaged 3a31d41 matcher fixture exited 0, including the two-attribute case. The full catalog regenerated with 8,253 offers, 7,454 sourced offers and 277 working variation links. The private correction report still contained 1,252 rows and 171 title-based brand hints. The combined admin browser run on the earlier 46a1612 package stopped before editing a synthetic item because WordPress assigns unique suffixes to checkbox IDs. The test selector now uses the brand field name and verified term ID. A combined repeat on the 3a31d41 package is the pending acceptance check.
+
+TEST-WC021-008 follow-up · The first repeat on the 3a31d41 package found the brand checkbox, opened the expected synthetic product, then exited 1 while waiting for a saved brand on the browser return page. This combined run cannot count as a pass. The independent dashboard, variant and full catalog tests passed. Continue by checking the native edit submission and reading the saved brand from a fresh product request.
+
+WC-021 editor resume (9 December). The previous combined run reached a fresh editor response without the assigned brand. The test now reads the form action attribute, checks the exact loopback post.php destination and editpost operation, then verifies the saved Woo item in a fresh request. Node syntax passed. The packaged rerun is pending.
+
+TEST-WC021-009 · On 9 December 2026, powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit 3a31d41 -Feed -CampaignReport -VariationLinks exited 0. The shop-manager form submitted to the loopback post.php endpoint and the fresh editor retained Fixture Audio. The regenerated report omitted both corrected synthetic listings. The XML contained the branded item at BDT 199 with source_after_order and the other item with its exact MPN. Desktop/mobile campaign reporting, consent withdrawal, COD, mock event ID parity, and unique/ambiguous variation cases passed together.
+
+TEST-WC023-008 · 9 December 2026 · Codex · `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit b2c285c -EncryptedRecovery` exited 0. The isolated MariaDB and HPOS run verified the 66-file release, rejected an unrelated key and corrupt ciphertext, decrypted a 389,047-byte envelope and restored 78 verified files and 179,336 bytes of SQL in 50.6 seconds. All nine roles matched their campaign permissions at cutoff. The later content-role revocation, order and edits remained on the source. Both unpaid COD orders retained their mock ledgers and the scheduled heartbeat ran once. Live integrations were off. The drill used synthetic records and local storage. PHP lint and Python syntax checks passed.
+
+WC-022 campaign cache test, first attempt on 9 December 2026. The packaged HPOS and consent checks passed up to the campaign dashboard. A test variable for mock event options shadowed the command-line options, causing an AttributeError before the proxy checks. Corrected the test to store the proxy path separately.
+
+TEST-WC022-003 · 9 December 2026 · Codex · Packaged commit fe33649, disposable WooCommerce HPOS and local Nginx 1.30.8. `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit fe33649 -CampaignReport -NginxCacheTest .local/wc015-nginx/nginx-1.30.8/nginx.exe` exited 0 on the corrected run. Reporting, support, guest and reporting requests to the same populated report received 200/403/302/200 with private, no-store throughout. The guest redirect pointed to wp-login.php. Both reporting visits returned the fixture totals, including BDT 2,140 placed and BDT 1,020 confirmed in the named campaign. Support and guest responses contained no report. The run also passed independent carts, price and availability changes, static image 304, consent withdrawal and mock event deduplication. Separate `python -B tests/review-bundle.py StockifyBD-fe33649da73b.zip` passed for 52 PHP files, four JavaScript files and three PNGs. The first ZIP read required permission to access the private local artifact. [Reproduction and hosting limits](handover/WC-022-cache-and-performance.md).
+
+TEST-WC033-003 · 9 December 2026 · Codex · `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit 100bd2f -HomeCollection -NginxCacheTest .local/wc015-nginx/nginx-1.30.8/nginx.exe` exited 0. The 66-file release package verified against Git, SHA-256 `0590bf496307b5969b81fa06ce2e77708f133b465791f4fdebea695f8b872fef`. A local guest reused the same homepage batch URL across staff edits. The response went from 12 cards to 10 with the correct order, then to empty. A source-after-order product with no inventory count went into the same guest cart at the updated BDT 715 price. The run also passed COD checkout, two-cart isolation, catalog freshness and the static image 304 check. PHP, Python and PowerShell syntax checks passed. An intermediate run lost its command session before reporting the cart result. The subsequent fresh run completed with exit 0 and the stopped temporary store was cleaned up. [Test setup](handover/WC-033-home-collection.md#catalog-edits-while-a-shopper-has-the-homepage-open).
+
+TEST-WC032-004 · The old c0c3aa5 package returned zero suggestions for a partial variation SKU. The first updated run exposed a hidden parent on exact SKU lookup. After changing the exact query to preserve Woo visibility, the local -Shopping run passed inside the combined gallery and cache test on 10 December 2026. Covered English and Bangla digits, multiple sibling matches, disabled options, hidden parents, stock visibility on/off, and the desktop and mobile See all results link. PHP and Node syntax checks passed.
+
+TEST-WC025-008 · 10 December 2026 · `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit be27bd5 -Shopping -Bookings -Staff -CheckoutRace` exited 0. HPOS guest COD, role isolation, manual-order replay, sourcing and packing, search on two viewports, 11 unique mock invoices, worker-crash recovery, duplicate COD, last-unit contention, variation stock and cancellation/restocking passed. The two sourced-item orders retained undefined inventory. `python -B tests/review-bundle.py StockifyBD-be27bd5110b2.zip` exited 0. See the [integration handover](handover/20261210-WC-025-integration.md).
+
+TEST-WC025-009 · 10 December 2026 · `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-hpos.ps1 -BundleCommit be27bd5 -ReadmeGallery` and `node tests/storefront-preview.cjs --readme-search` exited 0. The latter ran against the local demo with a fresh guest basket. The first block-cart capture showed its loading placeholder. The final capture waited for the actual product name in both legacy layouts. All 61 referenced WebP files were checked, totaling 2,168,690 bytes. Verified file targets in the README and the linked development guide. Draft policies stayed unpublished, closed revert branches were preserved and the fixtures used no live courier connection.

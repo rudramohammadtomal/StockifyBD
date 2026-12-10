@@ -91,3 +91,49 @@ The storefront renders headings, lists, tables, emphasis and links pasted into p
 ## 2026-12-06 · Main integration
 
 Merged mock tracking updates, COD reconciliation, editable store policies and error pages, mobile product and checkout improvements, and pasted product formatting.
+
+## 2026-12-06 · WC-016
+
+Added search and sharing controls for products, articles, pages, categories and brands. Product offers respect source-to-order inventory. Native sitemaps exclude private and duplicate URLs. Old slugs redirect directly to current content. Editors can link product manuals, review a bounded SEO report and enable a daily batch check.
+
+WC-032 adds a six-result search dropdown, cart quantity and device preference, scroll restoration, a redesigned account dashboard, editable Browse navigation and product-specific discovery previews.
+
+WC-017 limits product photo derivatives to three Woo sizes, prevents storefront thumbnail generation, adds a read-only file budget report and hardens duplicate image imports under concurrency.
+
+WC-018 adds private item-level return, warranty and complaint requests under Woo order details, a support inspection workflow and a read-only operational finance screen. Commerce plugin 0.10.0.
+
+WC-019 adds optional campaign measurement on the cookie policy, first/last approved campaign labels and a mock event queue with consent withdrawal and expiry. The default storefront keeps measurement off.
+
+WC-020 adds a consented server-only mock Purchase when staff first confirm a COD order. Marketing plugin 0.2.0.
+
+WC-020 marketing plugin 0.3.0 adds opt-in mock shopping events and browser/server event matching. Purchase stays server-only at first staff confirmation. No vendor script or external transport.
+
+WC-021 adds the private RSS product feed and the Product campaign page template. Marketing plugin 0.4.0 shares ID and product-group mapping between the feed and mock events.
+
+WC-022 · Commerce 0.11.0 protects personalized store responses and revalidates catalog prices and availability.
+
+Commerce 0.11.1 · Clarified the two-day call, cancellation, paid-return refund and optional substitute on four bilingual store pages.
+
+Marketing 0.4.1 · Verify the advertised variation is actually selectable at its feed destination. Report nonmatching listings for merchant review.
+
+Commerce 0.12.0 adds an editable 100-product homepage collection, local search-interest selections and progressive product cards. The import and recovery harness now verifies the full product-only catalog in a disposable HPOS store.
+
+WC-016 · Added editable bilingual copy to every local brand archive and buying guides to five categories. No runtime dependency or schema change.
+
+WC-013 · Added an offline checker for sanitized Steadfast samples. Recurring cost added: BDT 0.
+
+WC-024 · Imported product descriptions now use StockifyBD and retain original warranty wording. Product costs, prices and inventory received no edits.
+
+WC-023 · Added a local encrypted backup/restore acceptance test for orders, catalog data, site files and mock courier state. The storefront runtime is unchanged.
+
+WC-024 · Added a repeatable local rollback test for retailer-name edits and documented recovery when a merchant has since edited a description.
+
+WC-023 · The offline recovery suite now verifies encrypted restoration of all imported product photos alongside the existing catalog and order recovery tests.
+
+WC-021 · StockifyBD Marketing 0.4.2 supports the private feed review. Each exported variation uses its own part number when available.
+
+WC-021 · Added local Dashboard → Campaign orders with separate placed and staff-confirmed COD values. The private correction report can filter product names that start with a unique existing brand.
+
+WC-021 · Marketing 0.5.1 excludes shared or unpriced variation choices from single-item view reporting. Unique saleable choices retain their variation ID.
+
+WC-032 · Commerce 0.12.2 adds variation SKU prefixes to suggestions and full results, including Bangla digits. Exact SKU suggestions now apply the parent product’s search visibility.

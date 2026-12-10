@@ -8,7 +8,7 @@ fs.mkdirSync(dest, { recursive: true });
 const chrome = spawn(path.join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'), [
   '--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-pipe',
   '--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-  '--user-data-dir=' + (process.argv.includes('--confirmation') && process.env.SBD_LAB_SITE ? path.join(path.dirname(process.env.SBD_LAB_SITE), 'receipt-preview') : path.join(root, '.local/wc004-preview'))
+  '--user-data-dir=' + ((process.argv.includes('--readme-gallery') || process.argv.includes('--confirmation') || process.argv.includes('--campaign-choice') || process.argv.includes('--meta-proof')) && process.env.SBD_LAB_SITE ? path.join(path.dirname(process.env.SBD_LAB_SITE), 'receipt-preview') : path.join(root, process.argv.includes('--readme-search') ? '.local/wc-readme-public' : process.argv.includes('--home-rotation') ? '.local/wc033-preview' : '.local/wc004-preview'))
 ], {windowsHide:true, stdio:['ignore','ignore','ignore','pipe','pipe']});
 let seq = 0, buffer = '';
 const pending = new Map();
@@ -39,6 +39,84 @@ async function verify() {
     if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception.description);
     return reply.result.value;
   }
+  if (process.argv.includes('--readme-search')) {
+    await send('Network.enable');
+    await send('Network.clearBrowserCookies');
+    const url = new URL('http://127.0.0.1:8895/');
+    url.search = new URLSearchParams({post_type:'product',s:'\u0985\u09cd\u09af\u09be\u09aa\u09b2'});
+    await send('Emulation.setDeviceMetricsOverride',{width:1200,height:860,deviceScaleFactor:1,mobile:false});
+    await send('Page.navigate',{url:url.href});
+    for (let i=0;i<200;i++) {
+      if (await value('document.readyState==="complete" && document.querySelector(".products .woocommerce-loop-product__title") && [...document.querySelectorAll(".products img")].slice(0,2).every(img=>img.complete && img.naturalWidth>0)').catch(()=>false)) {
+        const {data}=await send('Page.captureScreenshot',{format:'webp',quality:82});
+        fs.writeFileSync(path.join(root,'docs/screens/search-results.webp'),Buffer.from(data,'base64'));
+        console.log('Captured current Bangla search results');
+        await value('document.querySelector(".products .ajax_add_to_cart").click()');
+        for (let n=0;n<120;n++) {
+          if (await value('Number(document.querySelector(".cart-quantity")?.textContent)>0')) break;
+          await pause(200);
+        }
+        if (!await value('Number(document.querySelector(".cart-quantity")?.textContent)>0')) throw Error('Demo basket did not update');
+        for (const slug of ['cart','checkout']) {
+          const legacy = await value('(async()=>{const r=await fetch("/?rest_route=/wp/v2/pages&slug='+slug+'&_fields=link");return (await r.json())[0]?.link})()');
+          if (!legacy || new URL(legacy).origin !== url.origin) throw Error('Missing legacy '+slug);
+          await send('Page.navigate',{url:legacy});
+          let ready=false;
+          const selector=slug==='cart'?'.wc-block-cart-items__row .wc-block-components-product-name':'.wc-block-components-order-summary-item .wc-block-components-product-name';
+          for (let n=0;n<120;n++) {
+            if (await value('document.readyState==="complete" && !!document.querySelector('+JSON.stringify(selector)+')?.textContent.trim()').catch(()=>false)) { ready=true; break; }
+            await pause(250);
+          }
+          if (!ready) throw Error('Legacy '+slug+' did not render its block');
+          const shot=await send('Page.captureScreenshot',{format:'webp',quality:82});
+          fs.writeFileSync(path.join(root,'docs/screens/legacy-'+slug+'.webp'),Buffer.from(shot.data,'base64'));
+          console.log('Captured legacy '+slug);
+        }
+        return;
+      }
+      await pause(200);
+    }
+    throw Error('Local search results did not render');
+  }
+  if (process.argv.includes('--readme-gallery')) return require('./readme-gallery.cjs')({send,value,pause});
+  if (process.argv.includes('--catalog-review')) {
+    const {pathToFileURL} = require('node:url');
+    const report = pathToFileURL(path.join(root,'.local','feeds','stockifybd-catalog-review.html')).href;
+    const visible = () => value("document.querySelectorAll('tbody tr:not([hidden])').length");
+    const select = id => value("(()=>{const el=document.getElementById('issue'); el.value="+JSON.stringify(id)+"; el.dispatchEvent(new Event('change'));})()");
+    for (const [device,width,height] of [['desktop',1280,800],['mobile',390,844]]) {
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='mobile'});
+      await send('Page.navigate',{url:report});
+      for (let attempt=0; attempt<100; attempt++) {
+        if (await value("!!document.getElementById('count')?.textContent")) break;
+        await pause(100);
+      }
+      const all = await visible();
+      const match = await value("document.querySelectorAll('[data-issue=missing_brand_or_identifier]').length");
+      if (!match || match >= all) throw Error('The full catalog must contain multiple review reasons.');
+      await value("document.getElementById('issue').focus()");
+      await select('missing_brand_or_identifier');
+      const fits = await value('document.documentElement.scrollWidth <= window.innerWidth');
+      if (await visible()!==match || !fits) throw Error('Catalog filter or layout differs at '+width);
+      const precise = await value("Array.from(document.querySelectorAll('tbody tr:not([hidden])')).every(r=>r.dataset.issue==='missing_brand_or_identifier')");
+      if (!precise) throw Error('Incorrectly filtered rows.');
+      const shot = await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      fs.writeFileSync(path.join(dest,'wc021-corrections-'+device+'.png'),Buffer.from(shot.data,'base64'));
+      await select('brand_hint');
+      const hints = await value("document.querySelectorAll('[data-brand-hint]').length");
+      if (!hints || await visible()!==hints || hints>match) throw Error('Brand hint filter differs from the report.');
+      await select('');
+      if (await visible()!==all) throw Error('Could not restore the full report.');
+      console.log('PASS',device,all,'catalog corrections;',match,'identifier reviews;',hints,'brand hints');
+    }
+    return;
+  }
+  if (process.argv.includes('--meta-proof')) return require('./meta-browser.cjs')({send,value,pause});
+  if (process.argv.includes('--campaign-choice')) return require('./marketing-preview.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--account-proof')) return require('./shopping-account.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--shopping')) return require('./shopping-preview.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--category-guides')) return require('./category-guides.cjs')({send,value,pause,dest});
+  if (process.argv.includes('--home-rotation')) return require('./home-rotation.cjs')({send,value,pause,dest});
   if (process.argv.includes('--pages') || process.argv.includes('--performance')) {
     return require('./store-pages-preview.cjs')({send,value,pause,dest});
   }
@@ -165,5 +243,5 @@ if (process.argv.includes('--checkout')) {
     }
   }
 }
-const timeout=setTimeout(()=>{chrome.kill();process.exit(1);},150000);
+const timeout=setTimeout(()=>{chrome.kill();process.exit(1);},process.argv.includes('--readme-gallery') ? 600000 : 150000);
 verify().catch(e=>{console.error(e.message);process.exitCode=1;}).finally(()=>{clearTimeout(timeout);chrome.kill();});

@@ -34,9 +34,9 @@ Status: initial direction only. Complete during WC-001 through WC-003. Master gu
 | Shipment booking | TBD | Courier adapter + durable intent | TBD |
 | Tracking access/timeline | TBD | Plugin-owned sanitized cache | TBD |
 | Payout reconciliation | Courier plugin, mock finance reviews | Staff statement matched to booked consignment and unique payout batch/line | HPOS-safe, integer BDT paisa, append-only corrections |
-| Marketing event outbox | TBD | Consent + Woo milestone | TBD |
+| Marketing event outbox | StockifyBD Marketing 0.1.0 | Optional browser grant + successful classic COD checkout | Unique order/event occurrence, expiring worker lease, FK erasure and synthetic restore. See [WC-019 handover](handover/WC-019-consent-and-attribution.md). |
 | SEO metadata | TBD | One selected provider | TBD |
-| Media/inode audit | TBD | WP attachment metadata + filesystem counts | TBD |
+| Media/inode audit | StockifyBD Commerce WP-CLI | Core metadata and offline file counts | [WC-017 baseline and commands](handover/20261207-WC-017-media-budget.md) |
 
 Document table names (dynamic prefix), schema version, unique constraints/indexes, migration safety, status mapping and failure/recovery paths here or link code/ADR. No fabricated schema claims. Proposed schema in master guide, not implemented.
 
@@ -84,3 +84,19 @@ The Courier plugin authorizes the virtual `/track-order/` route and selects allo
 WC-012 schema v4 adds an indexed due time, source watermark, terminal window, retry fields and optional mock hub codes. Receipt processing and polling share transactional normalization under the parcel row lock. A distinct Action Scheduler group serializes read-only mock polling for the single account. An authorized stale view can enqueue a coalesced wake.
 
 WC-014 stores immutable finance review revisions per mock consignment and permanently associates each (batch reference, payout line) pair with one shipment. Writers lock the booked shipment inside an InnoDB transaction. A stale form cannot overwrite another staff member's review, and a replay of the identical revision is harmless. New bookings freeze line IDs, product/variation IDs and quantities. Earlier bookings retain a null manifest; finance must check the original dispatch record for the first review. Unknown collections and settlements remain unknown until entered. Collection, quoted/actual fees and signed settlement use integer paisa. Reviews and inspected return counts have no Woo payment, completion, stock, refund or pickup side effects.
+
+## WC-016 search discovery
+
+The commerce plugin supplies one document canonical, robots and Open Graph policy. The WooCommerce renderer owns the structured-data graph. WordPress core owns sitemap pagination and XML rendering. Post and term metadata store merchant overrides. Redirects point to current objects by ID. The seven rotating UTC counters contain no request URLs. A bounded optional daily WP-Cron check shares its implementation with the on-demand WP-CLI audit. See [editor and operator guidance](SEARCH_DISCOVERY.md).
+
+## WC-018 service records
+
+The commerce plugin stores each service case in a non-public WordPress post linked to its Woo order. Case writes and privacy erasure share a per-order lock. One bounded, re-encoded photo is stored with the case. Woo CRUD owns orders and refunds. The finance screen reads the optional mock reconciliation ledger. See [WC-018 handover](handover/WC-018-returns-and-finance.md) for roles, retention and rollback.
+
+WC-020 schema v2 keeps the event ID primary key and order/event uniqueness. Nullable order IDs allow multiple pre-order occurrences. Withdrawal still cascades from the existing consent table. WP-CLI explicitly upgrades v1. The server-only checkout event uses a grant-bound key for a Woo cart attempt. [Migration and rollback](handover/WC-020-meta-mock.md).
+
+WC-021 generates a local RSS file through WP-CLI, outside the WordPress webroot. Product data comes from Woo getters, stable catalog IDs are shared with marketing events, and the feed uses the order desk’s source-after-order rule. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+The homepage shortcode samples Woo parent product IDs without replacement. The shared short-lived cache holds only eligible IDs. Each visit chooses independently, with optional priority SKUs and category matches in the first 12. Woo supplies fresh prices and native purchase actions. Deferred batches recheck visibility and stock. [Implementation and editor settings](handover/WC-033-home-collection.md).
+
+WC-021 · The staff Campaign orders screen reads consented, retained checkout and confirmation snapshots from the existing marketing tables. First/last attribution is fixed at checkout. The commerce role installer grants the dedicated reporting capability. [Screen and recovery notes](handover/WC-021-campaign-order-dashboard.md).

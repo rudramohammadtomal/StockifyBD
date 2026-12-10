@@ -73,3 +73,15 @@ WC-011 tracking reads the WC-009/010 mock ledger on the merchant origin. Refresh
 WC-012 mock reads support bounded full-history batches and status-only changes. Merchant contracts, webhook authentication, rate guarantees and account credentials are still unverified. See the [WC-012 handover](handover/20261204-WC-012-mock-tracking-sync.md) for explicit samples and operator commands.
 
 WC-014 uses explicit local mock tracking samples for refusal, return and partial delivery. Collection statements and payout lines are entered by finance staff. The fixture fees are examples. No live payout API or tariff has been verified. Batch/line references identify one signed allocation to a consignment. Multiple real instalments, shared fees and merchant accounting rules need the verified provider contract before automation.
+
+WC-016 renders search and sharing information locally with WordPress and WooCommerce. Manufacturer links are optional outbound navigation for readers. Audits do not contact a manufacturer, Google, an AI provider or the courier. Google validation and Search Console submission require a separate decision for an approved public site.
+
+WC-019 adds the project-owned StockifyBD Marketing mock. It stores approved first/last campaign labels and one internal OrderPlaced event for a consented native COD checkout. The fixture flag is SBD_MARKETING_MOCK. The exact source/medium/campaign allowlist is SBD_CAMPAIGNS. Meta and GA4 remain deferred. [WC-019 handover](handover/WC-019-consent-and-attribution.md).
+
+WC-020 owner decision: count COD Purchase at the first staff confirmation of availability, including sourcing verification when required. The event is server-side and consent-gated. Placement, dispatch, delivery and settlement do not trigger another Purchase. No live provider access authorized.
+
+WC-020 adds SBD_META_MOCK for a local/staging simulation on top of SBD_MARKETING_MOCK. Browser eventID and server event_id share the same occurrence. The worker builds a CAPI-shaped envelope with synthetic source fields and classifies mock acknowledgments. [Configuration, contract references and limits](handover/WC-020-meta-mock.md).
+
+WC-021 implements local product catalog generation only. Source-after-order items use available for order, selected variations use the same ID as ViewContent, AddToCart and Purchase, and a variable landing page uses the parent group. No Meta data source or GA4 integration was connected. [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+WC-013 now has the dated merchant REST guide and a separate webhook reference with community examples. Account evidence and callback enablement remain pending. [Verified documentation versus runtime evidence](handover/WC-013-merchant-guides.md).

@@ -129,6 +129,11 @@ try:
     history=record(dict(fixed,base='3',reason='Verified corrected mock courier charge quote'))
     assert 'Revision 1' in history and 'Revision 4' in history and 'payout_mismatch' in history and 'collection_mismatch' in history
     print('PASS partial: reviewed one of two units, mismatch and audited correction',flush=True)
+    for outcome,net in [('delivered','1000.50'),('refused','-130.00')]:
+        order_id=cases[outcome]['order']
+        code,summary,_=page(finance,base+'/wp-admin/admin.php?page=sbd-order-finance&order='+str(order_id))
+        assert code==200 and 'Net payout / debit</strong></dt><dd>BDT '+net+'</dd>' in summary
+    print('PASS finance order screens show reviewed delivered payout and refused debit',flush=True)
     print(phase('verify'),flush=True)
 finally:
     for proc in workers:

@@ -3,11 +3,11 @@ namespace StockifyBD\Commerce\Staff;
 
 defined('ABSPATH') || exit;
 
-const CAPS = ['view','details','manual','confirm','pack','notes','book','reconcile'];
+const CAPS = ['view','details','manual','confirm','pack','notes','book','reconcile','claims'];
 function install_roles(): void {
     $roles = [
         'sbd_fulfillment' => ['Fulfillment agent',['view','details','confirm','pack','notes','book']],
-        'sbd_support' => ['Customer support',['view','details','manual','notes']],
+        'sbd_support' => ['Customer support',['view','details','manual','notes','claims']],
         'sbd_inventory' => ['Inventory staff',[]],
         'sbd_content' => ['Marketing and content',[]],
         'sbd_finance' => ['Finance and reconciliation',['view','reconcile']],
@@ -24,10 +24,14 @@ function install_roles(): void {
         $role = get_role($slug);
         if ($role) foreach (CAPS as $cap) $role->add_cap('sbd_orders_' . $cap);
     }
-    update_option('sbd_staff_version',3,false);
+    foreach (['administrator','shop_manager','sbd_content','sbd_reporting'] as $slug) {
+        $role = get_role($slug);
+        if ($role) $role->add_cap('sbd_view_campaign_report');
+    }
+    update_option('sbd_staff_version',5,false);
 }
 add_action('admin_init', static function () {
-    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 3) install_roles();
+    if (current_user_can('manage_options') && (int)get_option('sbd_staff_version') < 5) install_roles();
 });
 add_filter('woocommerce_prevent_admin_access', static function ($prevent) {
     return $prevent && !current_user_can('sbd_orders_view') && !current_user_can('edit_products');
@@ -40,14 +44,17 @@ function permit(string $cap): void {
 function stage(\WC_Order $order): string {
     return $order->get_meta('_sbd_ops_stage') ?: 'received';
 }
+function sourced_product(\WC_Product $product): bool {
+    return !$product->managing_stock() && $product->get_stock_status()==='instock';
+}
 function sourced($item): bool {
     if ($item->meta_exists('_sbd_source_to_order')) return $item->get_meta('_sbd_source_to_order') === 'yes';
     $p = $item->get_product();
-    return $p && !$p->managing_stock() && $p->get_stock_status() === 'instock';
+    return $p && sourced_product($p);
 }
 add_action('woocommerce_checkout_create_order_line_item', static function ($item,$key,$values) {
     $p = $values['data'];
-    $item->add_meta_data('_sbd_source_to_order', !$p->managing_stock() && $p->get_stock_status()==='instock' ? 'yes' : 'no',true);
+    $item->add_meta_data('_sbd_source_to_order', sourced_product($p) ? 'yes' : 'no',true);
 },10,3);
 
 function source_signature(\WC_Order $order): string {
@@ -109,6 +116,7 @@ function transition(int $id, string $action, bool $source_checked, string $note 
     $order->update_meta_data('_sbd_' . $to . '_utc',gmdate('c'));
     $order->update_meta_data('_sbd_assignee',get_current_user_id());
     $order->save();
+    if ($action==='confirm' && !$reconfirm) do_action('stockifybd_first_cod_confirmation',$order);
     $order->add_order_note('Staff marked the order ' . $to . '.',false,true,['_sbd_note_actor'=>get_current_user_id()]);
 }
 

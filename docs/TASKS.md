@@ -16,25 +16,27 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-010 | 2/P0 | Single/bulk booking + ambiguous result recovery | WC-009 | DONE | Codex / feat/WC-010-staff-bookings |
 | WC-011 | 2/P0 | Native tracking page and secure guest/account access | WC-009 | DONE | Codex / feat/WC-011-private-tracking |
 | WC-012 | 2/P0 | Full-history/status-only ingestion, polling and dedup | WC-009, WC-011 | DONE | Codex / feat/WC-012-mock-tracking-sync |
-| WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | TODO | — |
+| WC-013 | 2/P0 | Verified Steadfast adapter and webhook support | WC-010, WC-012, owner contract | BLOCKED | Dated REST guide checked locally; redacted account responses and actual webhook settings pending · TEST-WC013-001 |
 | WC-014 | 2/P0 | Partial/return/COD payout reconciliation and admin diagnostics | WC-010, WC-012 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-002 |
 | WC-015 | 3/P0 | Custom page provisioning, policy/FAQ/support and error templates | WC-003 | DONE | Codex / feat/WC-015-store-pages · TEST-20261204-010 |
-| WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | TODO | — |
-| WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | TODO | — |
-| WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | TODO | — |
-| WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | TODO | — |
-| WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | TODO | — |
-| WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | TODO | — |
-| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | TODO | — |
-| WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | TODO | — |
-| WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | TODO | — |
-| WC-025 | 5/P0 | Staging acceptance, owner approvals and launch plan | WC-014, WC-015, WC-018, WC-023 | TODO | — |
+| WC-016 | 3/P0 | SEO, GEO, schema, sitemap, canonical and redirects | WC-004, WC-015 | READY_FOR_REVIEW | Codex / feat/WC-016-search-discovery · TEST-20261206-005 |
+| WC-017 | 3/P0 | Inode/media budgets, dedup, image sizes, dry-run audit | WC-003 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-018 | 3/P0 | Warranty/returns and operational finance views | WC-008, WC-014 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-019 | 4/P0 | Consent, attribution and event outbox | WC-007 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-020 | 4/P0 | Meta Pixel+CAPI (mock-first, optional live activation) | WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-021 | 4/P1 | Catalog feed, GA4 optional, campaign landing pages | WC-016, WC-019 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-022 | 5/P0 | Security, private cache exclusions and performance | WC-011, WC-016, WC-017, WC-020 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC022-001/002/003 |
+| WC-023 | 5/P0 | Backup/restore, cron, release/rollback rehearsal | WC-013, WC-022 | BLOCKED | Local encrypted catalog and photo restores passed · hosting and merchant evidence pending · TEST-WC023-006/007 |
+| WC-024 | 5/P0 | Authorized migration dry run, if required | WC-017, WC-023 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC024-001 |
+| WC-025 | 5/P0 | Staging acceptance, owner approvals and launch plan | WC-014, WC-015, WC-018, WC-023 | BLOCKED | Local package verified · staging and owner signoff pending · TEST-WC025-001 |
 | WC-026 | 6/P2 | Future online gateway (no current build) | Owner approval | DEFERRED | — |
 | WC-027 | 6/P1 | Wishlist/compare, bundles, back-in-stock, advanced offers | Core launch | DEFERRED | — |
 | WC-028 | 6/P2 | Multi-store/shared inventory, POS or ERP integration | Owner architecture | DEFERRED | — |
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
+| WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
+| WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC033-001/002/003 |
 
 ## Acceptance details
 
@@ -132,3 +134,93 @@ WC-030 claimed by Codex at 2026-12-06T10:10:41+00:00 from e128f76 on the existin
 WC-014 claimed by Codex at 2026-12-06T10:44:10+00:00 on the existing WC-015 branch, base c03671c. Owner selected COD reconciliation, delivered and refused mock orders, the full launch catalog and staff verification of sourced items before dispatch.
 
 WC-031 claimed by Codex at 2026-12-06T11:01:28+00:00 on the existing storefront branch from 9ca013e. Render pasted HTML from product descriptions without changing stored catalog content.
+
+WC-016 claimed by Codex at 2026-12-06T12:47:42.741119+00:00 from main 8be717c on feat/WC-016-search-discovery. Scope covers search metadata, Woo structured data, sitemap exclusions, redirects, diagnostics and merchant guidance.
+
+WC-032 claimed 2026-12-06T13:09:04.067333+00:00 by Codex on feat/WC-032-shopping-experience from WC-016 at 9777912. Deliver six live product suggestions plus all results, session-scoped cart and quantity badge, per-history-entry scroll restoration, responsive account actions, catalog SEO/GEO audit, an editable Browse menu with Shop by default, and readable storefront URLs. Verify performance and show real local screens.
+
+WC-017 claimed by Codex at 2026-12-06T18:33:20.833942+00:00 from 4f600bf on the current storefront branch. Kept the existing branch while integration is pending. Scope covers file inventory, upload budgets, attachment reuse and media display regression.
+
+WC-018 claimed by Codex at 2026-12-06T18:40:28.157928+00:00 from 0152fd4 on the existing storefront branch. Scope: private item-level claims, staff inspection and outcomes, role-separated operational finance views, and offline HPOS verification.
+
+WC-018 verified locally from base 0152fd4. See [WC-018 handover](handover/WC-018-returns-and-finance.md) and TEST-20261207-002. Local integration review pending.
+
+WC-019 claimed 2026-12-06T18:53:42.991949+00:00 on the existing storefront branch from db8bb25. Scope covers local opt-in and revocation, first/last campaign attribution, a durable mock event queue, HPOS tests and handover.
+
+WC-019 local verification recorded in TEST-20261207-003 and the [WC-019 handover](handover/WC-019-consent-and-attribution.md). The mock is off by default. WC-020 remains open.
+
+WC-020 claimed 2026-12-06T19:06:43.282270+00:00 from adb53a8 on the existing storefront branch. Owner approved staff confirmation of sourcing/availability as the single COD Purchase milestone. Local mock only.
+
+WC-020 local mock acceptance passed. See [browser, server and COD evidence](handover/WC-020-meta-mock.md), TEST-WC020-002. Production activation is separate.
+
+WC-021 feed scope claimed 2026-12-07T08:05:24.860686+00:00 from f06ca83 on the existing storefront branch. Local feed generation, variation/event ID parity, source-after-order availability, atomic output and validation. Live integrations disabled.
+
+WC-021 passed the full local catalog audit and the disposable -Feed suite. See [WC-021 handover](handover/WC-021-catalog-feed.md).
+
+WC-025 follow-up claim by Codex on feat/WC-032-shopping-experience from 8515318 at 2026-12-07 12:52 UTC. Install the verified review bundle in the isolated HPOS fixture and test through normal shop and checkout entry points. Host acceptance remains open.
+
+WC-015 follow-up claim by Codex on feat/WC-032-shopping-experience from 8515318 at 2026-12-07 12:54 UTC. Apply the owner’s two-day callback decision to bilingual policy defaults and verify the local preview while preserving native page edits.
+
+WC-023 local follow-up claim by Codex on feat/WC-032-shopping-experience from 8515318 at 2026-12-07 12:56 UTC. Restore and verify the full private catalog image manifest in a separate empty directory. Host and off-site recovery remain pending.
+
+WC-021 follow-up by Codex on feat/WC-032-shopping-experience from 5486072 at 2026-12-07 12:59 UTC. Correct one observed catalog link that opens group 487 for variation 9515. Verify the full feed against the same variation matching rules as the live page renderer, using local data and mock events only.
+
+WC-022 local follow-up by Codex on feat/WC-032-shopping-experience at 2026-12-07 13:04 UTC. Verify private Woo routes and immutable content-addressed public photos through a loopback Nginx proxy. No staging host exists yet.
+
+WC-024 local follow-up by Codex on feat/WC-032-shopping-experience from 89461ae at 2026-12-07 13:07 UTC. Rehearse the prepared product-only Woo CSV import, pause/resume and restore on an isolated MariaDB store with HPOS. The demo is read-only for this exercise.
+
+WC-016 editorial follow-up claimed by Codex on feat/WC-032-shopping-experience from 4992c35 at 2026-12-07 14:34 UTC. Prepare and test a small group of editable bilingual category guides on the local preview.
+
+WC-025 local acceptance follow-up claimed by Codex on feat/WC-032-shopping-experience from 4992c35. Exercise private tracking, stock concurrency and mock courier polling from the saved runtime package in independent disposable fixtures.
+
+WC-016 brand archive follow-up claimed by Codex at 2026-12-07 14:36:46Z from 4992c35 on feat/WC-032-shopping-experience. Add descriptions to every local Woo brand, preserving existing merchant copy and checking desktop/mobile and completeness.
+
+WC-016 editorial acceptance · 218/218 brand archives and five category guides verified on the local preview. READY_FOR_REVIEW on the storefront branch. [Handover](handover/WC-016-collection-descriptions.md).
+
+WC-016 product reference follow-up claimed by Codex on feat/WC-032-shopping-experience. Verify three exact model references from manufacturers and apply them through the existing local product source field.
+
+WC-024 catalog copy follow-up from ca80733. Owner confirmed the imported service warranty and requested replacing the previous retailer name with StockifyBD. Audit all imported listing fields, preserve exact warranty text, retain private preimages and verify the full result.
+
+WC-013 offline contract follow-up claimed on feat/WC-032-shopping-experience. Compare both dated owner-supplied guides, distinguish documented REST shapes from community callback examples, and verify sample handling without contacting Steadfast.
+
+WC-024 retailer rename · READY_FOR_REVIEW. All 6,776 affected listings verified against the saved preimages. TEST-WC024-003.
+
+WC-023 follow-up claimed by Codex on feat/WC-032-shopping-experience from fdd8291 at 2026-12-07 15:06:36Z. Rehearse encrypted backup and authenticated restore of disposable HPOS data. Check wrong-key and damaged inputs before restoring, with all integrations offline.
+
+WC-023/WC-024 rollback follow-up claimed by Codex on feat/WC-032-shopping-experience at 2026-12-07 15:17:33Z from 61faa77. Exercise the actual copy updater on synthetic listings in a disposable database, including a later merchant edit, preservation of the original backup and safe retry.
+
+WC-024 copy rollback verified on 53 synthetic products in the offline lab. TEST-WC024-004 covers a damaged ledger, partial-batch rollback and retry. [Handover](handover/WC-024-retailer-name.md).
+
+WC-023 catalog-scale follow-up by Codex, feat/WC-032-shopping-experience from 61faa77. Run the encrypted recovery of the complete imported product database and the separate catalog photo archive on this computer. The photo drill reads the existing local manifest and owns a fresh working directory.
+
+WC-025 package verification claimed by Codex at 2026-12-07 15:47Z from 10d887c on feat/WC-032-shopping-experience. Rebuild twice and validate the pushed candidate offline.
+
+WC-025 package verification passed locally on 10d887c. See TEST-WC025-007. Private staging acceptance remains blocked.
+
+WC-021 catalog correction follow-up claimed by Codex at 2026-12-09 11:03Z from ff2e630 on feat/WC-032-shopping-experience. Give staff a complete private review of excluded offers using the existing feed rules, and verify manufacturer identifiers for variations.
+
+WC-019/WC-021 dashboard follow-up claimed by Codex at 2026-12-09 11:07Z from cd7d63c on feat/WC-032-shopping-experience. Build the planned aggregate campaign order dashboard for consented data and exercise its permissions, attribution, confirmation and withdrawal in the offline HPOS mock.
+
+WC-021 correction report follow-up from cd7d63c on feat/WC-032-shopping-experience. Surface unambiguous existing brand names at the beginning of excluded product titles as merchant-review hints only.
+
+WC-020/WC-021 variation follow-up claimed by Codex at 2026-12-09 11:18Z from 46a1612 on feat/WC-032-shopping-experience. Check overlapping choices in Woo, feed and mock product views using a disposable local store.
+
+WC-021 native editor follow-up completed locally. The packaged feed, campaign dashboard and variation checks passed in one run, including the brand correction. TEST-WC021-009.
+
+WC-023 recovery follow-up claimed by Codex at 2026-12-09 12:00Z on feat/WC-032-shopping-experience from b2c285c. Exercise campaign-report permissions on both sides of an encrypted backup cutoff using disposable staff roles.
+
+WC-023 · TEST-WC023-008 passed locally, including the campaign access cutoff for nine roles. The full ticket still awaits private staging and off-site recovery evidence.
+
+WC-022 follow-up claimed by Codex on 2026-12-09 at 12:22Z, feat/WC-032-shopping-experience from fe33649. Test the populated campaign dashboard through the local Nginx configuration as reporting staff, support and a signed-out visitor.
+
+WC-022 · Populated campaign dashboard cache checks passed locally in TEST-WC022-003. Repeat the same four visits behind the private staging host before release.
+
+WC-033 follow-up claimed by Codex at 2026-12-09 12:57Z on feat/WC-032-shopping-experience from 100bd2f. Verify deferred homepage cards after catalog edits in a disposable WooCommerce store behind the local Nginx configuration.
+
+WC-033 · TEST-WC033-003 passed locally. The original deferred group reflected changed availability and the sourced item entered the guest cart at its updated price. Repeat through the private host cache before release.
+
+WC-032 follow-up claimed by Codex at 2026-12-09 14:11Z on feat/WC-032-shopping-experience from c0c3aa5. Match partial variation SKUs in live suggestions and full product search, and verify public availability and Bangla numeral handling locally.
+
+WC-025 documentation and integration claimed by Codex from c0c3aa5 on feat/WC-032-shopping-experience at 2026-12-10 08:48Z. Review remote branch ancestry, finish the pending SKU work, capture store pages for the README and integrate the tested changes.
+
+WC-025 · Branch review and site gallery in PR #13. Packaged source be27bd5 passed TEST-WC025-008. Staging acceptance, off-host restore and release authorization remain open.
