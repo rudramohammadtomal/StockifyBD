@@ -45,6 +45,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-039 | 3/P1 | Next ten smartwatch primary photos | WC-038 | DONE | Codex / main via PR #18 |
 | WC-040 | 3/P1 | Ten smartwatch primary photos | WC-039 | DONE | Codex / main via PR #19 |
 | WC-041 | 3/P1 | Complete both smartwatch collections, primary and gallery alt text | WC-040 | DONE | Codex / main via PR #20 |
+| WC-042 | 3/P1 | Power Banks product photo descriptions | WC-041 | IN_PROGRESS | Codex / codex/WC-042-power-bank-photos |
 | WC-043 | 3/P1 | Stockify Manager and SEO plugin | WC-041 | IN_PROGRESS | Codex / codex/WC-043-stockify-manager |
 
 The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
@@ -264,4 +265,5 @@ WC-040 claimed 2026-12-10T13:56:57.886248+00:00 from 573e3bd for ten primary-pho
 
 WC-041 claimed 2026-12-10T14:02:56.344498+00:00 from 3f81fa7. Inspect original images, apply local descriptions and test both viewport sizes.
 
+WC-042 claimed 2026-12-10T14:25:15.315384+00:00 from 06bb1ba for local Power Banks photo review.
 WC-043 claimed 2026-12-10T14:36:29.470184+00:00 from 06bb1ba for the management bundle and SEO audit screen.
