@@ -26,3 +26,11 @@ On a matching local catalog, the importer also accepts `apply power-bank`. Check
 ## Recovery
 
 The local backup is `.local/wc042/before-alt.sqlite`. Compare attachment IDs, current file hashes and current text before reverting individual descriptions. Restore only values written by this batch that still match the reviewed text. Preserve subsequent editor changes. The database, photos and contact sheets stay local. The Git manifest carries the descriptions and hashes for reproducible review. Applying catalog data to a hosted store requires a separate release.
+
+## Remaining category workload
+
+After the import, Router led the directly assigned categories with 458 missing featured descriptions across 463 published products. Earbuds followed with 438 across 440. Then came Speakers (317), Cable (310) and Earphone (293). These counts cover missing featured descriptions and will change as editors update shared attachments. Recount before selecting the next batch.
+
+## Browser acceptance
+
+Chrome passed all 882 pages and 1,485 photo placements at each viewport, for 1,764 page visits and 2,970 placements in total. It verified 1,460 original files. The Acefast M13 gallery was visible without horizontal overflow at both widths. Local previews are saved under `.local/wc042/acefast-m13-390.png` and `.local/wc042/acefast-m13-1440.png`. [Private review](https://github.com/rudramohammadtomal/StockifyBD/pull/21).

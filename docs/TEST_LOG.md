@@ -370,3 +370,7 @@ TEST-WC040-001 passed. The guarded import updated ten and reported zero pending 
 ## 2026-12-10 | WC-041 local gallery verification
 
 WordPress reported 0 pending and 1,429 current. SQLite snapshot comparison found exactly 1,394 edited attachments. Both conflict fixtures stopped as expected. Chrome at 390 and 1440 pixels each passed 503 pages and 1,451 featured/gallery placements. The earlier primary-photo verifier found 36 current. All final checks exited 0, with external browser requests blocked. [Commands, initial filesystem failure, screenshots and evidence](handover/20261210-WC-041-smartwatch-gallery.md).
+
+## 2026-12-10 | WC-042 gallery verification
+
+TEST-WC042-001 passed. The local import reported 1,460 current on replay. The snapshot comparison identified exactly the expected 1,458 changes. Local Chrome passed 882 product pages and 1,485 placements at each of 390 and 1440 pixels and matched 1,460 original image digests. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).
