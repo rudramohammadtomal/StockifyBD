@@ -141,3 +141,5 @@ WC-032 · Commerce 0.12.2 adds variation SKU prefixes to suggestions and full re
 WC-035 · StockifyBD theme 0.7.1 marks Bangla buying guides, underlines archive breadcrumbs and keeps keyboard focus within mobile filters. The local catalog now groups all published products into named categories, corrects misleading brand labels and links both older power-bank archives to the complete collection. [Catalog corrections](handover/20261210-WC-035-catalog-discovery.md).
 
 WC-035 · Six product listings now show a verified brand. The local QCY PB20A, JBL Live Buds 3 and Xiaomi Wireless Mouse Lite 2 listings now show exact-model primary photos.
+
+WC-036 · Added English and Bangla buying advice to the remaining 201 directly populated category archives. [Handover](handover/20261210-WC-036-category-guides.md).
