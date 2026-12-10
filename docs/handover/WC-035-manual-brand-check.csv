@@ -1,31 +1,31 @@
-export_id,product,confirmed_brand,evidence_or_supplier_code
-10013,"Foldable desktop phone stand with built-in power bank",,
-10555,"Travel bundle: Baseus 20,000 mAh power bank, RECCI RSK-W30 speaker and coffee cup",,
-27514,"3-in-1 15 W wireless charging pad, alarm clock and night light",,
-32659,"Rechargeable calculator with writing tablet",,
-34801,"Iron Man Arc Reactor 15 W wireless charger",,
-39507,"140 W auto power-off charging adapter",,
-43802,"XG88 Pro Bluetooth smart glasses",,
-46000,"NJWJ008 rechargeable automatic pencil sharpener",,
-48476,"Iron Man Arc Reactor wireless charger with lifting mechanism",,
-53331,"P8 USB rechargeable clip fan",,
-60942,"Rechargeable handheld milk frother",,
-76697,"X01 auto-eject USB-C charging separator",,
-78269,"Rechargeable motion-sensor indoor lamp",,
-78346,"USB-C rechargeable AA / AAA batteries, four-pack",,
-78352,"Rechargeable calculator with 6.5-inch LCD notepad and pen",,
-78947,"K412 folding bottle opener and knife keyring",,
-84068,"Transparent rechargeable lighter with flashlight",,
-84885,"K6 rechargeable 4 L humidifier",,
-90818,"HK9 Ultra 2 AMOLED smartwatch with ChatGPT",,
-90860,"Hanging neck massager with heat and TENS/EMS",,
-91690,"Compressed face towels / travel coin tissues",,
-91741,"HK9 Ultra AMOLED smartwatch with ChatGPT",,
-93019,"USB rechargeable touchless foam/gel soap dispenser",,
-93028,"Natural wood MagSafe desktop charging stand",,
-93063,"Magnetic ball perpetual wall calendar",,
-93069,"Windproof USB-C double-arc lighter with LED lighting",,
-96120,"Blue silicone smartwatch strap, 20 / 22 mm",,
-96125,"Wine-purple silicone smartwatch strap, 20 / 22 mm",,
-96130,"Pink silicone smartwatch strap, 20 mm",,
-97721,"ID115 Plus smart sports bracelet",,
+export_id,product,confirmed_brand,evidence_or_supplier_code,decision
+10013,"Foldable desktop phone stand with built-in power bank",,,owner_confirmed_unbranded
+10555,"Travel bundle: Baseus 20,000 mAh power bank, RECCI RSK-W30 speaker and coffee cup",,,owner_confirmed_unbranded
+27514,"3-in-1 15 W wireless charging pad, alarm clock and night light",,,owner_confirmed_unbranded
+32659,"Rechargeable calculator with writing tablet",,,owner_confirmed_unbranded
+34801,"Iron Man Arc Reactor 15 W wireless charger",,,owner_confirmed_unbranded
+39507,"140 W auto power-off charging adapter",,,owner_confirmed_unbranded
+43802,"XG88 Pro Bluetooth smart glasses",,,owner_confirmed_unbranded
+46000,"NJWJ008 rechargeable automatic pencil sharpener",,,owner_confirmed_unbranded
+48476,"Iron Man Arc Reactor wireless charger with lifting mechanism",,,owner_confirmed_unbranded
+53331,"P8 USB rechargeable clip fan",,,owner_confirmed_unbranded
+60942,"Rechargeable handheld milk frother",,,owner_confirmed_unbranded
+76697,"X01 auto-eject USB-C charging separator",,,owner_confirmed_unbranded
+78269,"Rechargeable motion-sensor indoor lamp",,,owner_confirmed_unbranded
+78346,"USB-C rechargeable AA / AAA batteries, four-pack",,,owner_confirmed_unbranded
+78352,"Rechargeable calculator with 6.5-inch LCD notepad and pen",,,owner_confirmed_unbranded
+78947,"K412 folding bottle opener and knife keyring",,,owner_confirmed_unbranded
+84068,"Transparent rechargeable lighter with flashlight",,,owner_confirmed_unbranded
+84885,"K6 rechargeable 4 L humidifier",,,owner_confirmed_unbranded
+90818,"HK9 Ultra 2 AMOLED smartwatch with ChatGPT",,,owner_confirmed_unbranded
+90860,"Hanging neck massager with heat and TENS/EMS",,,owner_confirmed_unbranded
+91690,"Compressed face towels / travel coin tissues",,,owner_confirmed_unbranded
+91741,"HK9 Ultra AMOLED smartwatch with ChatGPT",,,owner_confirmed_unbranded
+93019,"USB rechargeable touchless foam/gel soap dispenser",,,owner_confirmed_unbranded
+93028,"Natural wood MagSafe desktop charging stand",,,owner_confirmed_unbranded
+93063,"Magnetic ball perpetual wall calendar",,,owner_confirmed_unbranded
+93069,"Windproof USB-C double-arc lighter with LED lighting",,,owner_confirmed_unbranded
+96120,"Blue silicone smartwatch strap, 20 / 22 mm",,,owner_confirmed_unbranded
+96125,"Wine-purple silicone smartwatch strap, 20 / 22 mm",,,owner_confirmed_unbranded
+96130,"Pink silicone smartwatch strap, 20 mm",,,owner_confirmed_unbranded
+97721,"ID115 Plus smart sports bracelet",,,owner_confirmed_unbranded

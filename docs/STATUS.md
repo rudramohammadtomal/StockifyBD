@@ -1,6 +1,10 @@
 # StockifyBD project status
 
-The WC-035 follow-up verified six of 36 manufacturers and all three missing primary photos locally. All 9,334 published products now have a primary photo. Thirty brand fields await the owner’s manual check. [Evidence and checklist](handover/20261210-WC-035-exact-models.md).
+[10 December project review and owner decisions](handover/20261210-stockifybd-project-review.md) covers the implemented features, eight integrated tickets awaiting acceptance, three release blockers and three deferred tickets. No feature is currently in development. The first release decision is the private staging host and budget.
+
+## Milestone history
+
+The WC-035 follow-up verified six of 36 manufacturers and all three missing primary photos locally. All 9,334 published products now have a primary photo. The owner confirmed the remaining 30 are locally sourced, unbranded products. Their brand fields stay empty. [Evidence and checklist](handover/20261210-WC-035-exact-models.md).
 
 At the initial WC-035 checkpoint on `fix/WC-035-catalog-discovery`, all 9,334 published products have a category. The preferred Power Banks archive covers 882 listings, 29 false Noise assignments were corrected, and the theme identifies Bangla guide paragraphs and underlines archive breadcrumb links. At that checkpoint three products lacked exact-model photos. [Catalog results, recovery and remaining work](handover/20261210-WC-035-catalog-discovery.md).
 

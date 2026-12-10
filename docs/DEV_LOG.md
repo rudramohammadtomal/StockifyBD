@@ -184,3 +184,7 @@ Codex worked from audit checkpoint `ce68f82` in the local StockifyBD preview. Re
 
 ## 10 December 2026 · WC-035 model evidence follow-up
 Published checkpoint 2d1138c to the existing private GitHub project. Inspected the 36 source listings, available images and model records. Saved six confirmed assignments and a manual checklist for the remaining 30. Reused the QCY attachment and prepared two supplier-store images for local review. See [evidence, recovery and manual list](handover/20261210-WC-035-exact-models.md). Local production-safety controls remained in effect.
+
+## 10 December 2026 · Project and branch review
+
+Reviewed the task board, branch ancestry, release evidence and owner decisions before starting another feature. The owner closed all 30 remaining brand questions as intentionally unbranded. Recorded the decisions by export ID, without changing the WooCommerce catalog. The [project review](handover/20261210-stockifybd-project-review.md) identifies implemented features, open acceptance work, hosting and merchant evidence, and deferred options.

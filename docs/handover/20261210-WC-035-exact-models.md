@@ -1,4 +1,4 @@
-# WC-035 · Exact-model review and manual brand list
+# WC-035 · Exact-model review and final brand decisions
 
 10 December 2026. The private branch was pushed and its first checkpoint independently matched `2d1138c`. This follow-up covers the 36 deferred brands and three primary photos. Changes apply to the local catalog.
 
@@ -25,11 +25,11 @@ The OP-13 uses the dedicated `one-plus-grooming` slug. The existing OnePlus elec
 
 Only two new WebP files and attachments are needed. Derivative sizes and extra gallery entries were omitted. The [photo manifest](../../scripts/local-catalog-photo-corrections.json) pins the source and SHA-256; the checkout contains no downloaded media. Source-store links support the local import. Commercial image reuse rights are a separate launch check already recorded in the [search guide](../SEARCH_DISCOVERY.md).
 
-## Owner verification list
+## Owner-confirmed unbranded items
 
-The following 30 brand fields remain blank. The IDs come from the original export. A supplier item code, packaging photo or invoice tying the printed brand to this exact item is enough to revisit the row. The [blank-column CSV](WC-035-manual-brand-check.csv) is available for entering answers.
+On 10 December 2026 the owner confirmed these 30 locally sourced products have no brand. The WooCommerce brand field was already empty for each one, so this decision required no product edit. The [decision register](WC-035-manual-brand-check.csv) records each original export ID and its closed outcome. The notes below reproduce the questions considered before the owner answered.
 
-| Export ID | Product | What needs checking |
+| Export ID | Product | Initial review notes |
 | --- | --- | --- |
 | 10013 | Foldable desktop phone stand with built-in power bank | No maker or model on the stand. |
 | 10555 | Travel bundle: Baseus 20,000 mAh power bank, RECCI RSK-W30 speaker and coffee cup | Several brands. Confirm whether the bundle has its own brand. |

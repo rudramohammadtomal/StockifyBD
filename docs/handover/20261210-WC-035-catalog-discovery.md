@@ -2,7 +2,7 @@
 
 10 December 2026 · Local StockifyBD preview · Branch `fix/WC-035-catalog-discovery`, based on the [WC-034 audit](20261210-WC-034-search-accessibility-audit.md) at `ce68f82`. The source and migration are local. Publishing, staging and production acceptance are separate.
 
-The [exact-model follow-up and manual checklist](20261210-WC-035-exact-models.md) supersedes the open photo and manufacturer counts below.
+The [exact-model follow-up and owner decisions](20261210-WC-035-exact-models.md) supersedes the open photo and manufacturer counts below.
 
 ## Catalog results
 
@@ -75,4 +75,4 @@ The reconciliation test checks 9,404 imported parent records and 294 variations 
 
 The local migration locks the import, checks the export identity and expected term sets, and writes its changes in a transaction. Repeat runs skip current assignments. A later manual edit is preserved and reported as a conflict with a nonzero exit. Review the relevant manifest row before retrying. On a disposable local copy, `correct-local-catalog.php rollback` restores journaled assignments, linked photos, alt text and search metadata still at their applied values. It retains the new term records and any editorial guides, which may now have other users. Restoring the complete pre-change SQLite snapshot to a separate offline copy also reverses the editorial changes. Never replace an active database with a snapshot if subsequent orders or edits need to be kept.
 
-Three products still need an exact-model primary photo supplied with reuse rights: QCY PB20A 20,000 mAh 45 W, JBL Live Buds 3 and Xiaomi Wireless Mouse Lite 2. There are still 201 used categories without introductions and 9,318 primary-image references without stored attachment alt text. Prioritize buyer questions and informative detail images as reliable information becomes available. A hands-on screen-reader review and public-host checks for HTTPS, index coverage and search or AI referrals remain open. See the [test log](../TEST_LOG.md#test-wc035-001--catalog-corrections-and-archive-accessibility) for the local evidence.
+The three primary photos missing at this checkpoint were subsequently verified and added. The [exact-model follow-up](20261210-WC-035-exact-models.md) records the sources and final brand decisions. Commercial image reuse rights remain a launch check. This checkpoint recorded 201 used categories without introductions and 9,318 primary-image references without stored attachment alt text. Prioritize buyer questions and informative detail images as reliable information becomes available. A hands-on screen-reader review and public-host checks for HTTPS, index coverage and search or AI referrals remain open. See the [test log](../TEST_LOG.md#test-wc035-001--catalog-corrections-and-archive-accessibility) for the local evidence.
