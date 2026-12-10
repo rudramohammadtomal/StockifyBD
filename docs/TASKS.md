@@ -44,7 +44,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-038 | 3/P1 | Next smartwatch primary photos | WC-037 | DONE | Codex / main via PR #17 |
 | WC-039 | 3/P1 | Next ten smartwatch primary photos | WC-038 | DONE | Codex / main via PR #18 |
 | WC-040 | 3/P1 | Ten smartwatch primary photos | WC-039 | DONE | Codex / main via PR #19 |
-| WC-041 | 3/P1 | Complete both smartwatch collections, primary and gallery alt text | WC-040 | IN_PROGRESS | Codex / codex/WC-041-smartwatch-gallery |
+| WC-041 | 3/P1 | Complete both smartwatch collections, primary and gallery alt text | WC-040 | READY_FOR_REVIEW | Codex / codex/WC-041-smartwatch-gallery |
 
 The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
 
