@@ -163,3 +163,7 @@ Added visually verified alternative text for Power Banks product photos. The cat
 ## 2026-12-10 | WC-043
 
 Stockify Manager now provides order operations and a Search visibility screen for managers. The new SEO plugin audits product content, photos, stock handling and Bangladesh store configuration. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md).
+
+## 2026-12-10 | WC-044
+
+Added image-specific descriptions for all featured and gallery images on the 458 selected Router products. The local catalog now has no published Router product with a featured photo lacking a description. [WC-044 handover](handover/20261210-WC-044-router-photos.md).
