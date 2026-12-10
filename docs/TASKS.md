@@ -46,7 +46,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-040 | 3/P1 | Ten smartwatch primary photos | WC-039 | DONE | Codex / main via PR #19 |
 | WC-041 | 3/P1 | Complete both smartwatch collections, primary and gallery alt text | WC-040 | DONE | Codex / main via PR #20 |
 | WC-042 | 3/P1 | Power Banks product photo descriptions | WC-041 | READY_FOR_REVIEW | Codex / codex/WC-042-power-bank-photos |
-| WC-043 | 3/P1 | Stockify Manager and SEO plugin | WC-041 | IN_PROGRESS | Codex / codex/WC-043-stockify-manager |
+| WC-043 | 3/P1 | Stockify Manager and SEO plugin | WC-041 | READY_FOR_REVIEW | Codex / codex/WC-043-stockify-manager |
 
 The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
 

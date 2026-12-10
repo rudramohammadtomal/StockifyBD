@@ -159,3 +159,7 @@ Added image-specific descriptions to 1,394 previously blank watch photos and a g
 ## 2026-12-10 | WC-042
 
 Added visually verified alternative text for Power Banks product photos. The category importer preserves existing reviewed text and verifies the original file before writing. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).
+
+## 2026-12-10 | WC-043
+
+Stockify Manager now provides order operations and a Search visibility screen for managers. The new SEO plugin audits product content, photos, stock handling and Bangladesh store configuration. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md).

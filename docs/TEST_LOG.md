@@ -374,3 +374,7 @@ WordPress reported 0 pending and 1,429 current. SQLite snapshot comparison found
 ## 2026-12-10 | WC-042 gallery verification
 
 TEST-WC042-001 passed. The local import reported 1,460 current on replay. The snapshot comparison identified exactly the expected 1,458 changes. Local Chrome passed 882 product pages and 1,485 placements at each of 390 and 1440 pixels and matched 1,460 original image digests. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).
+
+## 2026-12-10 | WC-043 manager and search diagnostics
+
+TEST-WC043-001 passed. Chrome exercised both staff roles, five collections, pagination and exact SKU lookup (parent, variation and missing) at 390 and 1440 pixels for the manager. Support access and invalid tokens returned 403. Identical review bundle hashes on repeat build. BD, BDT and Bangladesh-only sales/shipping confirmed locally. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md).
