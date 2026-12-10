@@ -212,3 +212,7 @@ Reviewed and merged WC-041. Selected Power Banks by missing featured description
 ## 2026-12-10 | WC-043 Stockify Manager
 
 Added a local SEO console using the existing discovery rules, kept the order desk URL and privileges, and included the SEO plugin in the offline bundle. Researched Bangladesh ecommerce and discovery by Google, Gemini, OpenAI, Bing, Yahoo and Apple. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md).
+
+## 2026-12-10 | WC-044 Router gallery descriptions
+
+Integrated WC-042 and WC-043 into main after local review. Starting from 093f615, visually reviewed 1,035 original photos for all 458 Router products missing featured descriptions and applied their text locally. [WC-044 handover](handover/20261210-WC-044-router-photos.md).

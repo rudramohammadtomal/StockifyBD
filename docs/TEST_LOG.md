@@ -378,3 +378,7 @@ TEST-WC042-001 passed. The local import reported 1,460 current on replay. The sn
 ## 2026-12-10 | WC-043 manager and search diagnostics
 
 TEST-WC043-001 passed. Chrome exercised both staff roles, five collections, pagination and exact SKU lookup (parent, variation and missing) at 390 and 1440 pixels for the manager. Support access and invalid tokens returned 403. Identical review bundle hashes on repeat build. BD, BDT and Bangladesh-only sales/shipping confirmed locally. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md).
+
+## 2026-12-10 | WC-044 Router images
+
+TEST-WC044-001 passed. The local import updated 1,035 attachments and reported zero pending on replay. An independent snapshot comparison found exactly the expected changed IDs and values. Local Chrome passed 458 pages and 1,234 gallery placements at each of 390 and 1440 pixels. Matched 1,035 original image digests. [WC-044 handover](handover/20261210-WC-044-router-photos.md).
