@@ -47,7 +47,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-041 | 3/P1 | Complete both smartwatch collections, primary and gallery alt text | WC-040 | DONE | Codex / main via PR #20 |
 | WC-042 | 3/P1 | Power Banks product photo descriptions | WC-041 | DONE | Codex / main via PR #21 |
 | WC-043 | 3/P1 | Stockify Manager and SEO plugin | WC-041 | DONE | Codex / main via PR #22 |
-| WC-044 | 3/P1 | Review Router product photos and verify product pages | WC-043 | READY_FOR_REVIEW | Codex / codex/WC-044-router-photos |
+| WC-044 | 3/P1 | Review Router product photos and verify product pages | WC-043 | DONE | Codex / main via PR #23 |
+| WC-045 | 3/P1 | Verify Earbuds product photo descriptions | WC-044 | IN_PROGRESS | Codex / codex/WC-045-earbuds-photos |
 
 The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
 
@@ -270,3 +271,5 @@ WC-042 claimed 2026-12-10T14:25:15.315384+00:00 from 06bb1ba for local Power Ban
 WC-043 claimed 2026-12-10T14:36:29.470184+00:00 from 06bb1ba for the management bundle and SEO audit screen.
 
 WC-044 claimed 2026-12-10T14:58:14.946530+00:00 from 093f615 for Router photo descriptions and local browser verification.
+
+WC-045 claimed 2026-12-10T15:27:20.476470+00:00 from e7858bc for Earbuds photo review and browser acceptance.
