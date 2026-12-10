@@ -194,3 +194,5 @@ WC-034 and WC-035 merged in [PR #14](https://github.com/rudramohammadtomal/Stock
 WC-036 · Wrote original guides in product-count order, checked ambiguous category names against local product titles and applied them locally. [Handover](handover/20261210-WC-036-category-guides.md).
 
 WC-036 coverage passed again for 225 categories. Merged PR #15 at 2bd2a0e and verified tree equality with e35c582. Started WC-037 on the merged base. Reviewed six original photos and saved descriptions on the local Woo attachments. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).
+
+WC-037 passed its desktop and mobile regression and merged via PR #16. Inspected ten original watch photos and extended the browser test to match served image bytes. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).

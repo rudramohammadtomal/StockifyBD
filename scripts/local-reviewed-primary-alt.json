@@ -28,5 +28,55 @@
     "product": "amazfit-active-2-square-smartwatch",
     "sha256": "965d359705002ce13148ee11dfe6b8962b1e59655a2b9c94a05032c7d3e70143",
     "alt": "Square watch with rounded corners, a white analogue face, two slim side buttons and a black strap."
+  },
+  {
+    "product": "amazfit-active-max-bluetooth-calling-smartwatch",
+    "sha256": "ff8d21dc4359616987f980d7bf03b7831b2b8775170ff4524581fbc95d377909",
+    "alt": "Round black watch with a perforated strap, blue and white time digits and two textured side buttons."
+  },
+  {
+    "product": "amazfit-active-max-bt-calling-smart-watch",
+    "sha256": "a07b524e81cadcb626c5236084e3534f8921ba0b2503cbcdcf970d0c9546f219",
+    "alt": "Round black watch with a perforated strap, blue and white time digits and two textured side buttons."
+  },
+  {
+    "product": "amazfit-active-max-built-bigger-built-for-more",
+    "sha256": "3b082036160dd46c4fd591e4afa5e1e3c86279453094f1235ea9fdd7a5bb8324",
+    "alt": "Close-up of a round black watch showing 10:09 and 23 degrees, with red and blue marks on the side buttons."
+  },
+  {
+    "product": "amazfit-active-smartwatch-1-year-dealer-warranty",
+    "sha256": "dda0eb575d02d38f3ebfcab440700aa4dd34e803d17dbc43d3deee784e3191b8",
+    "alt": "Front view of a black rectangular watch with white hands over red horizontal stripes and a thin yellow seconds hand."
+  },
+  {
+    "product": "amazfit-balance-industry-leading-gps-smartwatch-1-year-official-warranty",
+    "sha256": "7e2de085df6c56d21f6c0608d4e952a2342a7c3012ef5bb65cfab6124c2a1084",
+    "alt": "Round silver-coloured watch with a grey woven loop strap, ridged crown and dark analogue face showing Thursday."
+  },
+  {
+    "product": "amazfit-balance-smartwatch-with-bluetooth-calling-gps",
+    "sha256": "e95e4d007a476ca023b358ebc96c9f818b7cd4101ca3a4b7c5b43908824be6d6",
+    "alt": "Round silver-coloured watch with a grey woven loop strap, ridged crown and dark analogue face showing Thursday."
+  },
+  {
+    "product": "amazfit-bip-3-pro-smartwatch",
+    "sha256": "1231a62ce9901bcd1bd97e97c098bf4d477ad70ab084577fcdb63106492ac7dd",
+    "alt": "Pale pink rectangular watch with a matching buckle strap and side button. White digits sit over a blue and orange graphic."
+  },
+  {
+    "product": "amazfit-bip-5-unity-1-year-dealer-warranty",
+    "sha256": "03b67cae7ce3560eca18589fda855f48cf2191a4d7e3870db0f4c58dfb4d6049",
+    "alt": "Silver-edged rectangular watch with a dark grey strap, oversized grey numerals and a red seconds hand."
+  },
+  {
+    "product": "amazfit-bip-max-gps-smart-watch",
+    "sha256": "8bc5a0a4b0270ad568636d3c6b549f9c6c7f78dac1312aea0d51185a14ad1f9f",
+    "alt": "Rectangular grey watch with a black buckle strap, red upper side button and stacked time digits above a green power indicator."
+  },
+  {
+    "product": "amazfit-bip-max-smart-watch",
+    "sha256": "093740f28305fbe52d538fa2f656e0ebd4be26b4a0bb65f14828c137ac7473fd",
+    "alt": "Rectangular grey watch with a black buckle strap, red upper side button and stacked time digits above a green power indicator."
   }
 ]
