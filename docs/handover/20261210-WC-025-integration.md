@@ -19,3 +19,7 @@ TEST-WC025-008 passed. The packaged candidate handled 11 distinct mock invoices 
 The README indexes 61 screenshots of the distinct store page templates, checkout and tracking states, account endpoints, merchant tools, retained Woo block pages, draft policies and error pages. The two unpublished policies were previewed in a disposable authorized staff session. Customer examples, case records and receipts in the documentation use synthetic data. Existing product, category and brand templates are represented with local catalog examples. TEST-WC025-009 records the final gallery verification.
 
 The packaged gallery and public-demo capture both exited 0. The final gallery contains 61 WebP files totaling 2,168,690 bytes. Verified all local image and document targets in the README and development guide. The legacy cart and checkout show the loaded test item.
+
+## Merge verification
+
+PR #13 merged into main at `0590142919280a8ce6f2c02b34cdae9add62796a`. Its tree exactly matched the reviewed head `635e7fa9fef698587025acd985120e53c1e2ec25`. The local main checkout fast-forwarded from 8be717c. No repository CI checks were configured for the PR. TEST-WC025-008 and TEST-WC025-009 supply the local acceptance evidence. The six closed revert PRs and their branches were preserved.

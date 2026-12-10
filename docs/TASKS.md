@@ -35,8 +35,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-029 | 1/P0 | Owner-requested storefront redesign and self-review | WC-008 | DONE | Codex / feat/WC-029-mobile-shop |
 | WC-030 | 1/P1 | Mobile product information, navigation and guest checkout usability | WC-015 | DONE | Codex / feat/WC-015-store-pages · TEST-20261206-001 |
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
-| WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience |
-| WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | READY_FOR_REVIEW | Codex / feat/WC-032-shopping-experience · TEST-WC033-001/002/003 |
+| WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | DONE | Codex / main via PR #13 · TEST-WC032-004 |
+| WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | DONE | Codex / main via PR #13 · TEST-WC033-001/002/003 |
 
 ## Acceptance details
 
@@ -224,3 +224,5 @@ WC-032 follow-up claimed by Codex at 2026-12-09 14:11Z on feat/WC-032-shopping-e
 WC-025 documentation and integration claimed by Codex from c0c3aa5 on feat/WC-032-shopping-experience at 2026-12-10 08:48Z. Review remote branch ancestry, finish the pending SKU work, capture store pages for the README and integrate the tested changes.
 
 WC-025 · Branch review and site gallery in PR #13. Packaged source be27bd5 passed TEST-WC025-008. Staging acceptance, off-host restore and release authorization remain open.
+
+WC-025 · Integrated and checked on main at 0590142. WC-032 and WC-033 met their local acceptance criteria. Six previously declined rollback branches remain unmerged. WC-013, hosted recovery in WC-023, and private staging/release acceptance in WC-025 still need external evidence.
