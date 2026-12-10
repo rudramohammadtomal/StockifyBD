@@ -12,7 +12,7 @@ $mode = $args[0] ?? 'check';
 if (!in_array($mode, ['check', 'apply'], true)) WP_CLI::error('Choose check or apply.');
 
 $collection = $args[1] ?? 'watch';
-if (!in_array($collection, ['watch', 'power-bank'], true)) WP_CLI::error('Unknown photo collection.');
+if (!in_array($collection, ['watch', 'power-bank', 'router'], true)) WP_CLI::error('Unknown photo collection.');
 $manifest = json_decode(file_get_contents(__DIR__.'/local-reviewed-'.$collection.'-photos.json'), true, 512, JSON_THROW_ON_ERROR);
 $pending = [];
 $verified = [];

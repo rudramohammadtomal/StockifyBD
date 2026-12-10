@@ -3,7 +3,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { chromium } = require('playwright-core');
 const collection = process.env.STOCKIFY_PHOTO_COLLECTION || 'watch';
-assert.ok(['watch', 'power-bank'].includes(collection));
+assert.ok(['watch', 'power-bank', 'router'].includes(collection));
 const { products, photos } = require('../scripts/local-reviewed-' + collection + '-photos.json');
 const origin = 'http://127.0.0.1:8895';
 
