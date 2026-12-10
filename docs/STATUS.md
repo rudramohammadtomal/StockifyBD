@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-036 is ready for review on its private branch. All 225 directly populated categories now have bilingual guides locally. [Coverage and recovery](handover/20261210-WC-036-category-guides.md). The project review below describes the preceding main checkpoint.
+
 [10 December project review and owner decisions](handover/20261210-stockifybd-project-review.md) covers the implemented features, eight integrated tickets awaiting acceptance, three release blockers and three deferred tickets. No feature is currently in development. The first release decision is the private staging host and budget.
 
 The WC-034 and WC-035 work merged in [PR #14](https://github.com/rudramohammadtomal/StockifyBD/pull/14) at `f86cf6a`. Of 35 tickets, 21 are done, eight have integrated work awaiting acceptance, three are blocked and three are deferred.

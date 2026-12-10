@@ -22,7 +22,7 @@ There are 35 roadmap tickets. WC-001–012, WC-014–015 and WC-029–033 cover 
 | Blocked (3) | WC-013, WC-023, WC-025 | Merchant-specific Steadfast verification, recovery on the selected host, and private staging/launch acceptance. The local booking, restore and package rehearsals are available now. |
 | Deliberately deferred (3) | WC-026–028 | Online payment gateways, advanced shopping features such as wishlist/compare and bundles, and multi-store/POS/ERP. GA4 and live advertising connections are also off. |
 
-Search work that can proceed locally after this review includes the 201 active categories without introductions, meaningful detail-image descriptions and verified model-specific buying answers for priority products. The 30 unbranded items and the three previously missing primary photos are closed. Public index coverage, rankings and AI referrals can only be evaluated when the storefront is available to crawlers.
+The [WC-036 follow-up](20261210-WC-036-category-guides.md) completed the 201 outstanding category introductions locally. Remaining editorial work includes meaningful detail-image descriptions and verified model-specific buying answers for priority products. The 30 unbranded items and the three previously missing primary photos are closed. Public index coverage, rankings and AI referrals can only be evaluated when the storefront is available to crawlers.
 
 ## What needs the owner
 

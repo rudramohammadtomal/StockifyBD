@@ -39,6 +39,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | DONE | Codex / main via PR #13 · TEST-WC033-001/002/003 |
 | WC-034 | 3/P1 | Storefront SEO, GEO, AEO and accessibility audit | WC-016, WC-032 | DONE | Codex / main via PR #14 · TEST-WC034-001 · [Report](handover/20261210-WC-034-search-accessibility-audit.md) |
 | WC-035 | 3/P0 | Correct catalog discovery data and archive accessibility | WC-034 | DONE | Codex / main via PR #14 · TEST-WC035-001/002/003 · [Handover](handover/20261210-WC-035-catalog-discovery.md) |
+| WC-036 | 3/P1 | Bilingual guides for remaining active categories | WC-035 | READY_FOR_REVIEW | Codex / codex/WC-036-category-guides · TEST-WC036-001 |
 
 The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
 
@@ -244,3 +245,5 @@ WC-035 follow-up · READY_FOR_REVIEW. Six manufacturers verified, three exact-mo
 2026-12-10T12:36Z · Codex claimed the WC-035 closeout and project review on fix/WC-035-catalog-discovery at b67efeb. Scope covers the owner's 30 unbranded decisions, project status, local integration checks and the authorized private main merge.
 
 WC-034 and WC-035 closed on main at f86cf6a via [PR #14](https://github.com/rudramohammadtomal/StockifyBD/pull/14). The merged tree matched the reviewed head 24624d4. The other eight READY_FOR_REVIEW tickets retain their existing acceptance status.
+
+WC-036 claimed by Codex at 2026-12-10T12:49:06.585700+00:00 from 800cb13 for local guides, archive tests and handover.
