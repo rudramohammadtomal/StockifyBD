@@ -1,0 +1,298 @@
+{
+  "product_brand": {
+    "1more": [
+      "1MORE",
+      ""
+    ],
+    "ajazz": [
+      "AJAZZ",
+      ""
+    ],
+    "amazon": [
+      "Amazon",
+      ""
+    ],
+    "aochuan": [
+      "AOCHUAN",
+      ""
+    ],
+    "atuman": [
+      "ATuMan",
+      ""
+    ],
+    "bange": [
+      "BANGE",
+      ""
+    ],
+    "byz": [
+      "BYZ",
+      ""
+    ],
+    "cca": [
+      "CCA",
+      ""
+    ],
+    "cheertok": [
+      "CheerTok",
+      ""
+    ],
+    "doco": [
+      "DOCO",
+      ""
+    ],
+    "dreame": [
+      "Dreame",
+      ""
+    ],
+    "earfun": [
+      "EarFun",
+      ""
+    ],
+    "eksa": [
+      "EKSA",
+      ""
+    ],
+    "eufy": [
+      "Eufy",
+      ""
+    ],
+    "ezvalo": [
+      "EZVALO",
+      ""
+    ],
+    "feelwow": [
+      "FEELWOW",
+      ""
+    ],
+    "fitbit": [
+      "Fitbit",
+      ""
+    ],
+    "hagibis": [
+      "Hagibis",
+      ""
+    ],
+    "hipee": [
+      "Hipee",
+      ""
+    ],
+    "hollyland": [
+      "Hollyland",
+      ""
+    ],
+    "hoto": [
+      "HOTO",
+      ""
+    ],
+    "iclever": [
+      "iClever",
+      ""
+    ],
+    "ikarao": [
+      "Ikarao",
+      ""
+    ],
+    "jiayou": [
+      "Jiayou",
+      ""
+    ],
+    "jmary": [
+      "Jmary",
+      ""
+    ],
+    "kaka": [
+      "KAKA",
+      ""
+    ],
+    "kuwajia": [
+      "KUWAJIA",
+      ""
+    ],
+    "lagenio": [
+      "LAGENIO",
+      ""
+    ],
+    "lenyes": [
+      "Lenyes",
+      ""
+    ],
+    "lion-power": [
+      "Lion Power",
+      ""
+    ],
+    "meari": [
+      "Meari",
+      ""
+    ],
+    "mibro": [
+      "Mibro",
+      ""
+    ],
+    "midlocater": [
+      "Midlocater",
+      ""
+    ],
+    "moondrop": [
+      "MOONDROP",
+      ""
+    ],
+    "nextool": [
+      "NexTool",
+      ""
+    ],
+    "oppo": [
+      "OPPO",
+      ""
+    ],
+    "plokama": [
+      "PLOKAMA",
+      ""
+    ],
+    "porodo": [
+      "Porodo",
+      ""
+    ],
+    "qualitell": [
+      "Qualitell",
+      ""
+    ],
+    "ringke": [
+      "Ringke",
+      ""
+    ],
+    "rock": [
+      "ROCK",
+      ""
+    ],
+    "sennheiser": [
+      "Sennheiser",
+      ""
+    ],
+    "sgor": [
+      "SGOR",
+      ""
+    ],
+    "silencare": [
+      "Silencare",
+      ""
+    ],
+    "smartoools": [
+      "Smartoools",
+      ""
+    ],
+    "smiling-shark": [
+      "Smiling Shark",
+      ""
+    ],
+    "telesin": [
+      "TELESIN",
+      ""
+    ],
+    "threekey": [
+      "THREEKEY",
+      ""
+    ],
+    "twistura": [
+      "TWISTURA",
+      ""
+    ],
+    "w-king": [
+      "W-KING",
+      ""
+    ],
+    "yeelight": [
+      "Yeelight",
+      ""
+    ],
+    "yesido": [
+      "Yesido",
+      ""
+    ],
+    "zhenmi": [
+      "ZHENMI",
+      ""
+    ],
+    "zmi": [
+      "ZMI",
+      ""
+    ],
+    "mt": [
+      "MT",
+      ""
+    ],
+    "idock": [
+      "iDock",
+      ""
+    ],
+    "one-plus-grooming": [
+      "One Plus",
+      ""
+    ],
+    "keyi-tech": [
+      "KEYi Tech",
+      ""
+    ],
+    "kumi": [
+      "KUMI",
+      ""
+    ]
+  },
+  "product_cat": {
+    "audio-accessories": [
+      "Audio Accessories",
+      "audio"
+    ],
+    "batteries": [
+      "Disposable Batteries",
+      "electronics"
+    ],
+    "drinkware": [
+      "Bottles, Cups and Drinkware",
+      "kitchen-accessories"
+    ],
+    "fitness-accessories": [
+      "Fitness Gear and Activity Trackers",
+      "health"
+    ],
+    "home-security": [
+      "Locks and Home Security",
+      "cameras-security"
+    ],
+    "laptop-stands": [
+      "Laptop Stands",
+      "computer-accessories"
+    ],
+    "office-supplies": [
+      "Office and Writing Supplies",
+      "accessories"
+    ],
+    "outdoor-equipment": [
+      "Outdoor and Emergency Gear",
+      "bags-lifestyle"
+    ],
+    "pet-supplies": [
+      "Pet Care",
+      "home-appliances"
+    ],
+    "phone-stands": [
+      "Phone and Tablet Stands",
+      "phone-accessories"
+    ],
+    "smart-glasses": [
+      "Glasses and Smart Eyewear",
+      "bags-lifestyle"
+    ],
+    "tablet-devices": [
+      "Tablets and E-readers",
+      "computer"
+    ],
+    "travel-accessories": [
+      "Travel Accessories",
+      "bags-lifestyle"
+    ],
+    "watch-accessories": [
+      "Watch Straps and Protectors",
+      "smartwatches-wearables"
+    ]
+  }
+}

@@ -1,5 +1,15 @@
 # StockifyBD project status
 
+[10 December project review and owner decisions](handover/20261210-stockifybd-project-review.md) covers the implemented features, eight integrated tickets awaiting acceptance, three release blockers and three deferred tickets. No feature is currently in development. The first release decision is the private staging host and budget.
+
+## Milestone history
+
+The WC-035 follow-up verified six of 36 manufacturers and all three missing primary photos locally. All 9,334 published products now have a primary photo. The owner confirmed the remaining 30 are locally sourced, unbranded products. Their brand fields stay empty. [Evidence and checklist](handover/20261210-WC-035-exact-models.md).
+
+At the initial WC-035 checkpoint on `fix/WC-035-catalog-discovery`, all 9,334 published products have a category. The preferred Power Banks archive covers 882 listings, 29 false Noise assignments were corrected, and the theme identifies Bangla guide paragraphs and underlines archive breadcrumb links. At that checkpoint three products lacked exact-model photos. [Catalog results, recovery and remaining work](handover/20261210-WC-035-catalog-discovery.md).
+
+The 10 December WC-034 audit reviewed the parked public domain, 9,334 local product records and 10 storefront URLs. The private report records a confirmed manufacturer mismatch, category coverage, missing product imagery and accessibility findings. [Search and accessibility audit](handover/20261210-WC-034-search-accessibility-audit.md).
+
 [PR #13](https://github.com/rudramohammadtomal/StockifyBD/pull/13) merged into main at 0590142 on 10 December 2026. The merged tree matched the reviewed branch. Main includes variation SKU search in Commerce 0.12.2 and the [61-image README gallery](../README.md#page-gallery). Start new development from main. Private staging, off-site recovery and merchant-specific Steadfast acceptance remain open. [Test results and handover](handover/20261210-WC-025-integration.md).
 
 The private feature branch includes the [WC-022 cache handover](handover/WC-022-cache-and-performance.md) through 100bd2f. The next local check, TEST-WC033-003, passed against that package. An open homepage fetched current product availability and the guest cart used the updated BDT 715 price for the sourced product. Hosted cache verification awaits private staging. [Homepage results](handover/WC-033-home-collection.md#catalog-edits-while-a-shopper-has-the-homepage-open).

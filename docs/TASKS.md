@@ -37,6 +37,10 @@ Status values: TODO, IN_PROGRESS, BLOCKED, READY_FOR_REVIEW, DONE, DEFERRED. Pri
 | WC-031 | 1/P1 | Render pasted product formatting on storefront | WC-004 | DONE | Codex / feat/WC-015-store-pages |
 | WC-032 | 3/P0 | Shopping experience, named routes and catalog discovery audit | WC-016 | DONE | Codex / main via PR #13 · TEST-WC032-004 |
 | WC-033 | 3/P0 | Rotating homepage catalog with Bangladesh search-interest selections | WC-004, WC-005, WC-032 | DONE | Codex / main via PR #13 · TEST-WC033-001/002/003 |
+| WC-034 | 3/P1 | Storefront SEO, GEO, AEO and accessibility audit | WC-016, WC-032 | READY_FOR_REVIEW | Codex / docs/WC-034-discovery-audit · TEST-WC034-001 · [Report](handover/20261210-WC-034-search-accessibility-audit.md) |
+| WC-035 | 3/P0 | Correct catalog discovery data and archive accessibility | WC-034 | READY_FOR_REVIEW | Codex / fix/WC-035-catalog-discovery · TEST-WC035-001 · [Handover](handover/20261210-WC-035-catalog-discovery.md) |
+
+The [10 December project review](handover/20261210-stockifybd-project-review.md) distinguishes integrated features from open acceptance work and explains which decisions need the owner.
 
 ## Acceptance details
 
@@ -226,3 +230,15 @@ WC-025 documentation and integration claimed by Codex from c0c3aa5 on feat/WC-03
 WC-025 · Branch review and site gallery in PR #13. Packaged source be27bd5 passed TEST-WC025-008. Staging acceptance, off-host restore and release authorization remain open.
 
 WC-025 · Integrated and checked on main at 0590142. WC-032 and WC-033 met their local acceptance criteria. Six previously declined rollback branches remain unmerged. WC-013, hosted recovery in WC-023, and private staging/release acceptance in WC-025 still need external evidence.
+
+WC-034 claimed by Codex at 2026-12-10T10:55:28+00:00 on docs/WC-034-discovery-audit from main 374dc19. Audit the public domain, local catalog and storefront templates. Scope is assessment and a private report.
+
+WC-035 claimed by Codex at 2026-12-10T11:06:57+00:00 from ce68f82. Local catalog corrections, power-bank archive review, bilingual descriptions, breadcrumbs and verification.
+
+WC-035 · READY_FOR_REVIEW locally. TEST-WC035-001 covers catalog reconciliation, replay and rollback, feed rows, power-bank archives, bilingual pages and keyboard access. [Handover](handover/20261210-WC-035-catalog-discovery.md).
+
+WC-035 follow-up claimed by Codex on 2026-12-10 12:15Z from 2d1138c on fix/WC-035-catalog-discovery. Verify exact identities for the 36 deferred manufacturers and three photos. The first checkpoint is on the private remote.
+
+WC-035 follow-up · READY_FOR_REVIEW. Six manufacturers verified, three exact-model photos applied and 30 owner-review rows recorded. TEST-WC035-002. [Handover](handover/20261210-WC-035-exact-models.md).
+
+2026-12-10T12:36Z · Codex claimed the WC-035 closeout and project review on fix/WC-035-catalog-discovery at b67efeb. Scope covers the owner's 30 unbranded decisions, project status, local integration checks and the authorized private main merge.

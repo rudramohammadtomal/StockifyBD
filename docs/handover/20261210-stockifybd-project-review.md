@@ -1,0 +1,41 @@
+# StockifyBD project review · 10 December 2026
+
+## What a shopper or staff member can do
+
+| Area | Implemented and exercised locally | Evidence |
+| --- | --- | --- |
+| Shopping | Browse the orange-and-white mobile and desktop shop, rotate up to 100 homepage products, edit the Browse menu, filter products and search by SKU, model or brand in Bangla or English. Search shows up to six suggestions and a link to all results. Product pages render supported pasted formatting. The cart badge, session cart, return-to-scroll and account shortcuts are in place. The homepage prioritizes selected Bangladesh marketplace signals without making a request on each visit. | [Storefront and account](WC-032-shopping.md) · [Homepage](WC-033-home-collection.md) |
+| Orders and inventory | Guest COD accepts addresses across all 64 districts, at ৳70 in Dhaka district and ৳130 elsewhere. Staff can enter phone orders, confirm supply and pack. Uncounted products can be sourced after ordering. Explicit quantities use Woo stock protection. Duplicate submissions, last-unit contention and cancellation/restocking have local tests. | [COD and stock](20261204-WC-007-cod-stock.md) · [Task board](../TASKS.md) |
+| Courier and cash | Staff can rehearse single and bulk bookings and reconcile uncertain responses. Guests and account holders can privately track a shipment. Polling handles both history and status-only reports. Delivered, partial, refused and returned parcels have separate collection, fees and payout records. | [Courier contract](WC-013-merchant-guides.md) · [Recovery and integration tests](WC-025-release-readiness.md) |
+| Customer service | Support has a private returns and warranty case timeline, inspection and replacement workflow. Finance can inspect recorded order, refund and courier amounts. Editable store information, delivery and policy pages, FAQ and custom errors are present. | [Cases and finance](WC-018-returns-and-finance.md) · [Policy decisions](WC-015-availability-callback.md) |
+| Search and accessibility | Public-facing templates implement product data, canonical URLs, sitemaps, redirects, bilingual archive copy, Bangla language tags and visible breadcrumb links. All 9,334 published parents have a category and a primary image. All 270 active brands have introductions. The three overlapping power-bank collections point shoppers to a preferred 882-product collection. Of the 36 brands reviewed last, six were verified and the owner confirmed the other 30 are locally sourced and unbranded. Their Woo brand field stays empty. | [SEO, GEO and AEO audit](20261210-WC-034-search-accessibility-audit.md) · [WC-035 catalog changes](20261210-WC-035-catalog-discovery.md) · [Final brand and photo decisions](20261210-WC-035-exact-models.md) |
+| Marketing | Consent and attribution controls, mock Meta Pixel/server events with matching event IDs, a local product feed with variation IDs shared with events, editable campaign pages and staff reporting are implemented. The first staff confirmation is the chosen Purchase milestone. Sourced products can qualify for the feed. A listing without the required product identifiers can remain in the shop even if the feed omits it. | [Catalog feed](WC-021-catalog-feed.md) · [Campaign reporting](WC-021-campaign-order-dashboard.md) |
+| Operations | Media reuse, inode budgeting, private-page cache exclusions, packaged releases, local encrypted recovery and a catalog migration rehearsal have test evidence. WordPress, free WooCommerce and the original theme and plugins have no mandatory software subscription. | [Cache tests](WC-022-cache-and-performance.md) · [Recovery](WC-023-offline-recovery.md) · [Migration](WC-024-local-catalog-migration.md) |
+
+## Where development stands
+
+There are 35 roadmap tickets. WC-001–012, WC-014–015 and WC-029–033 cover the previously accepted foundation and storefront. This integration brings the WC-034 audit and WC-035 fixes together with their evidence. No feature ticket is currently being implemented.
+
+| Status | Tickets | What remains |
+| --- | --- | --- |
+| Integrated work still labelled ready for review (8) | WC-016–022 and WC-024 | SEO, media, cases/finance, consent, mock Meta, feed/campaigns, cache/security and migration have code or tooling and local evidence on main. The board retains their acceptance status. Open work includes reviewing priority product copy and image descriptions, a hands-on screen-reader pass, host-specific limits and cache checks, and confirming any legacy redirect mapping. |
+| Blocked (3) | WC-013, WC-023, WC-025 | Merchant-specific Steadfast verification, recovery on the selected host, and private staging/launch acceptance. The local booking, restore and package rehearsals are available now. |
+| Deliberately deferred (3) | WC-026–028 | Online payment gateways, advanced shopping features such as wishlist/compare and bundles, and multi-store/POS/ERP. GA4 and live advertising connections are also off. |
+
+Search work that can proceed locally after this review includes the 201 active categories without introductions, meaningful detail-image descriptions and verified model-specific buying answers for priority products. The 30 unbranded items and the three previously missing primary photos are closed. Public index coverage, rankings and AI referrals can only be evaluated when the storefront is available to crawlers.
+
+## What needs the owner
+
+| When | Decision or input | What it unlocks |
+| --- | --- | --- |
+| First | Choose a private staging host or give the existing hosting plan and acceptable renewal budget. Choose who can hold an encrypted off-host backup, how much order history can be lost in a failure, and how quickly service must return. | The operator can verify cost, disk/inodes, cron, TLS, mail, cache isolation and a timed restore on that host for WC-023 and WC-025. |
+| For real Steadfast verification | Supply a redacted receipt from an existing booking that ties an invoice to its consignment, and dated status/history for that shipment. If callbacks are wanted, supply the account's actual webhook configuration rules with secrets removed. The two guides are already on file. | WC-013 can compare real account fields with the mock. Credentials and new live bookings are unnecessary for that comparison. |
+| Before publication | Confirm the final bilingual policies, public business/contact details, data retention and catalog image reuse rights. Provide old product URLs if redirects are needed and confirm the preferred public hostname. Approve the staged release and rollback owner after seeing the results. | Approved policy copy, accurate legacy redirects and an explicit launch decision. |
+| For the product feed | Confirm whether the UGREEN 25244 gray mouse pad with wrist rest (Woo product 487) has a distinct sellable option for variation 9515. If so, identify the option. | The product page works today. The feed skips the ambiguous variation until its link can open a specific choice. |
+| Only if wanted | Define profit before displaying a profit figure. Decide separately whether to publish a feed or enable live advertising or analytics. | Optional reporting and external services. Core COD can run independently. |
+
+Already settled: launch with the full single-store COD catalog, staff confirmation before dispatch, existing delivery charges and listing-specific warranties. Eligible unopened change-of-mind returns have a seven-day window with buyer-paid return postage. StockifyBD covers verified wrong, damaged or defective return postage and inspects before replacement. The owner approved a two-day callback for unavailable orders or unavailable replacements. Staff agree the method and date with the customer for an approved paid refund. The unbranded products need no further owner review.
+
+## Integration and test evidence
+
+The pre-merge test record covers the exact packaged runtime, the imported WooCommerce catalog and the mock order flow. The private repository tracks source, tests, catalog correction manifests and documentation. The local Woo database, downloaded product media and credentials are outside Git. No staging or production deployment is part of this review. [Current test log](../TEST_LOG.md) · [Release checklist](WC-025-release-readiness.md)

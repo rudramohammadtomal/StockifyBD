@@ -25,6 +25,20 @@
         close.focus();
     });
     close.addEventListener('click', () => sheet.close());
+    sheet.addEventListener('keydown', event => {
+        if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey) return;
+        const controls = [...sheet.querySelectorAll('button, input, select, a[href]')]
+            .filter(item => !item.disabled && item.tabIndex >= 0 && item.getClientRects().length);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
     sheet.addEventListener('click', event => {
         if (event.target === sheet) sheet.close();
     });

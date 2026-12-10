@@ -7,7 +7,7 @@ StockifyBD is a single-store WooCommerce shop for electronics and accessories in
 <tr><td><a href="docs/screens/home.webp"><img src="docs/screens/home.webp" alt="StockifyBD homepage with its rotating electronics collection"></a></td><td><a href="docs/screens/home-mobile.webp"><img src="docs/screens/home-mobile.webp" alt="StockifyBD homepage on a phone"></a></td></tr>
 </table>
 
-[Page gallery](#page-gallery) · [Run locally](#run-locally) · [Test the store](#test-the-store) · [Project handover](#project-handover)
+[Page gallery](#page-gallery) · [Run locally](#run-locally) · [Test the store](#test-the-store) · [Project handover](#project-handover) · [Feature review and owner decisions](docs/handover/20261210-stockifybd-project-review.md)
 
 ## Shopping and fulfillment
 

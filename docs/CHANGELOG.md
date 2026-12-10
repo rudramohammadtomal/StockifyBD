@@ -137,3 +137,7 @@ WC-021 · Added local Dashboard → Campaign orders with separate placed and sta
 WC-021 · Marketing 0.5.1 excludes shared or unpriced variation choices from single-item view reporting. Unique saleable choices retain their variation ID.
 
 WC-032 · Commerce 0.12.2 adds variation SKU prefixes to suggestions and full results, including Bangla digits. Exact SKU suggestions now apply the parent product’s search visibility.
+
+WC-035 · StockifyBD theme 0.7.1 marks Bangla buying guides, underlines archive breadcrumbs and keeps keyboard focus within mobile filters. The local catalog now groups all published products into named categories, corrects misleading brand labels and links both older power-bank archives to the complete collection. [Catalog corrections](handover/20261210-WC-035-catalog-discovery.md).
+
+WC-035 · Six product listings now show a verified brand. The local QCY PB20A, JBL Live Buds 3 and Xiaomi Wireless Mouse Lite 2 listings now show exact-model primary photos.

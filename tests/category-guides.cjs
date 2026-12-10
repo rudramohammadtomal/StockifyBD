@@ -13,7 +13,7 @@ module.exports = async function ({send, value, pause, dest}) {
     ];
     const brandRoutes = [
         ['xiaomi','Xiaomi’s collection','ভ্যাকুয়াম'],
-        ['magnetic','This collection groups','পণ্যের সংগ্রহ'],
+        ['1more','For ComfoBuds Mini','কানের টিপ'],
         ['enchen-2','This ENCHEN collection','চিরুনি'],
         ['nikon','The Nikon storage','কার্ড রিডার'],
         ['a4tech','A4TECH desk accessories','3000N কম্বোর'],
@@ -38,6 +38,8 @@ module.exports = async function ({send, value, pause, dest}) {
             const guides = await value('Array.from(document.querySelectorAll(".term-description"), el=>el.innerText)');
             assert.equal(guides.length,1,url);
             assert.ok(guides[0].startsWith(lead) && guides[0].includes(bangla),url);
+            assert.ok(await value('document.querySelector(".term-description [lang=bn]")?.textContent.includes('+JSON.stringify(bangla)+')'),url);
+            assert.ok(await value('Array.from(document.querySelectorAll(".woocommerce-breadcrumb a"), a=>getComputedStyle(a).textDecorationLine).includes("underline")'),url);
             assert.ok(await value('document.querySelector("meta[name=description]").content.startsWith('+JSON.stringify(lead)+')'),url);
             assert.equal(await value('document.querySelector("link[rel=canonical]").href'),url);
             assert.ok(await value('document.querySelectorAll("h1").length===1 && !!document.querySelector(".products li.product a[href]") && document.documentElement.scrollWidth<=innerWidth'),url);
@@ -53,6 +55,13 @@ module.exports = async function ({send, value, pause, dest}) {
         assert.equal(await value('document.querySelectorAll(".term-description").length'),0);
         assert.equal(await value('document.querySelector("link[rel=canonical]").href'),next);
         assert.ok(await value('!!document.querySelector(".products li.product a[href]")'));
+        const preferred = origin+'/product-category/mobile-charging/power-banks/';
+        for (const alias of ['accessories/power-bank','powerbank']) {
+            await visit(origin+'/product-category/'+alias+'/');
+            assert.equal(await value('document.querySelector("link[rel=canonical]").href'),preferred);
+            assert.equal(await value('[...document.querySelectorAll("main a")].find(a=>a.textContent.trim()==="Browse the full Power Banks collection")?.href'),preferred);
+            assert.ok(await value('!!document.querySelector(".term-description [lang=bn]")'));
+        }
         console.log('PASS',device,'five category and five brand guides, product links, metadata, pagination and viewport width');
     }
 };

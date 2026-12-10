@@ -3,7 +3,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const dest = path.join(root, 'screenshots');
+const dest = process.env.SBD_SCREENSHOT_DIR || path.join(root, 'screenshots');
 fs.mkdirSync(dest, { recursive: true });
 const chrome = spawn(path.join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'), [
   '--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-pipe',

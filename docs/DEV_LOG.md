@@ -175,3 +175,16 @@ WC-033 · Verified the sourced product through the native Woo AJAX Add to cart a
 2026-12-10 · WC-025 · Reviewed all private GitHub branches, verified the six closed rollback PRs and opened integration PR #13. Ran the packaged search, staff bookings and COD contention suite. Reorganized the README and preserved the earlier technical setup in docs/LOCAL_DEVELOPMENT.md.
 
 WC-025 · GitHub merged PR #13 at 0590142. Verified the tree against the reviewed head, fast-forwarded the local main checkout and closed WC-032/WC-033 on the task board.
+
+
+WC-034 · 10 December 2026. Codex used the ECC SEO and accessibility checklists, a catalog-wide read-only query, rendered product markup, keyboard interactions and axe checks to assess launch readiness on main 374dc19. The public domain still served the hosting parking page over HTTP. The 1MORE ComfoBuds Mini product is assigned to Noise in both the local catalog and rendered markup. [Findings, scope and suggested order of work](handover/20261210-WC-034-search-accessibility-audit.md). Audit documentation only on the local branch.
+
+## 10 December 2026 · WC-035 catalog discovery
+Codex worked from audit checkpoint `ce68f82` in the local StockifyBD preview. Reviewed source IDs, current assignments and product details, saved a SQLite backup, and applied the [reviewed catalog changes](../scripts/local-catalog-corrections.csv). Added four verified same-model photos using existing media, clarified the three power-bank archives, and updated the theme and archive checks. The handover records the run, remaining evidence gaps and rollback scope. [WC-035 handover](handover/20261210-WC-035-catalog-discovery.md).
+
+## 10 December 2026 · WC-035 model evidence follow-up
+Published checkpoint 2d1138c to the existing private GitHub project. Inspected the 36 source listings, available images and model records. Saved six confirmed assignments and a manual checklist for the remaining 30. Reused the QCY attachment and prepared two supplier-store images for local review. See [evidence, recovery and manual list](handover/20261210-WC-035-exact-models.md). Local production-safety controls remained in effect.
+
+## 10 December 2026 · Project and branch review
+
+Reviewed the task board, branch ancestry, release evidence and owner decisions before starting another feature. The owner closed all 30 remaining brand questions as intentionally unbranded. Recorded the decisions by export ID, without changing the WooCommerce catalog. The [project review](handover/20261210-stockifybd-project-review.md) identifies implemented features, open acceptance work, hosting and merchant evidence, and deferred options.

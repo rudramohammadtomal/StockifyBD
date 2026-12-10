@@ -1,4 +1,5 @@
 """Read-only reconciliation of the local StockifyBD import against its staged export."""
+import argparse
 import collections
 import csv
 import decimal
@@ -25,6 +26,9 @@ def term_names(text, hierarchical=True):
             text.replace('\\,','\0').split(',') if v.strip()}
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-imported', action='store_true', help='compare strictly with the original export')
+    options = parser.parse_args()
     candidates = list((ROOT/'.local/db').rglob('.ht.sqlite'))
     if len(candidates)!=1:
         raise RuntimeError('Expected the single local demo SQLite database')
@@ -42,8 +46,25 @@ def main():
     for id,key,value in db.execute(f"select post_id,meta_key,meta_value from {prefix}postmeta where meta_key in ({','.join('?' for k in keys)})",keys):
         meta[id][key]=value
     tax=collections.defaultdict(set)
-    for id,kind,name in db.execute(f"select r.object_id,tt.taxonomy,t.name from {prefix}term_relationships r join {prefix}term_taxonomy tt on tt.term_taxonomy_id=r.term_taxonomy_id join {prefix}terms t on t.term_id=tt.term_id where tt.taxonomy in ('product_cat','product_brand','product_type','product_tag')"):
+    slugs=collections.defaultdict(set)
+    for id,kind,name,slug in db.execute(f"select r.object_id,tt.taxonomy,t.name,t.slug from {prefix}term_relationships r join {prefix}term_taxonomy tt on tt.term_taxonomy_id=r.term_taxonomy_id join {prefix}terms t on t.term_id=tt.term_id where tt.taxonomy in ('product_cat','product_brand','product_type','product_tag')"):
         tax[id,kind].add(html.unescape(name).casefold())
+        slugs[id,kind].add(slug)
+    reviewed = {}
+    photo_donors = {}
+    verified_files = {}
+    if not options.as_imported and db.execute(f"select 1 from {prefix}options where option_name='sbd_wc035_catalog_changes'").fetchone():
+        with (ROOT/'scripts/local-catalog-corrections.csv').open(encoding='utf8',newline='') as fp:
+            for item in csv.DictReader(fp):
+                reviewed[item['source_id'],item['taxonomy']] = set(filter(None,item['after'].split('|')))
+        for source,slug in json.loads((ROOT/'scripts/local-confirmed-brands.json').read_text(encoding='utf8')).items():
+            reviewed[source,'product_brand'] = {slug}
+        for item in json.loads((ROOT/'scripts/local-catalog-photo-corrections.json').read_text(encoding='utf8')):
+            if 'url' in item:
+                digest = item['sha256']
+                verified_files[item['target']] = 'catalog/'+digest[:2]+'/'+digest+'.webp'
+            elif item['target'] != item['donor']:
+                photo_donors[item['target']] = item['donor']
     attributes=collections.defaultdict(dict)
     for id,key,value in db.execute(f"select m.post_id,m.meta_key,m.meta_value from {prefix}postmeta m join {prefix}posts p on p.ID=m.post_id where p.post_type='product_variation' and m.meta_key like 'attribute_%'"):
         attributes[id][key]=value
@@ -96,10 +117,18 @@ def main():
         if row['Type']!='variable' and not tracked:
             check(data.get('_stock_status')==('instock' if row['In stock?']=='1' else 'outofstock'),'stock status',src)
         for col,taxonomy in [('Categories','product_cat'),('Brands','product_brand'),('Tags','product_tag')]:
-            if row[col]:
+            if (src,taxonomy) in reviewed:
+                check(reviewed[src,taxonomy]==slugs[id,taxonomy],col,src)
+            elif row[col]:
                 check(term_names(row[col],hierarchical=col!='Tags')==tax[id,taxonomy],col,src)
         urls=source_media[src]
         expected=list(dict.fromkeys('catalog/'+images[u] for u in urls if u in images))
+        if src in photo_donors:
+            donor_primary = next('catalog/'+images[u] for u in source_media[photo_donors[src]] if u in images)
+            expected = [donor_primary, *expected]
+        if src in verified_files:
+            expected = [verified_files[src], *expected]
+            check((UPLOADS/expected[0]).is_file(),'approved photo exists',src)
         attached=[int(n) for n in [data.get('_thumbnail_id'),*(data.get('_product_image_gallery') or '').split(',')] if n and n!='0']
         check([paths.get(n) for n in attached]==expected,'media order',src)
         if expected: counts['records with local photos']+=1
