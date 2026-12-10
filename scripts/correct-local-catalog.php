@@ -42,6 +42,7 @@ if (!$input || fgetcsv($input, 0, ',', '"', '') !== ['source_id','product_slug',
 }
 $journal_key = 'sbd_wc035_catalog_changes';
 $journal = get_option($journal_key, []);
+$confirmed = json_decode(file_get_contents(__DIR__.'/local-confirmed-brands.json'), true, 512, JSON_THROW_ON_ERROR);
 $summary = ['changed'=>0, 'already'=>0, 'conflict'=>0, 'created_terms'=>0, 'metadata_changes'=>0];
 $writes = $mode !== 'check';
 $reverse = $mode === 'rollback';
@@ -76,6 +77,10 @@ try {
         if ($reverse && empty($journal[$key])) continue;
         $p = $products[$source] ?? null;
         if (!$p || $p->post_name !== $slug) throw new RuntimeException('Product identity mismatch for export ID '.$source);
+        // A first-generation journal identifies products whose unverified brand we cleared.
+        $is_confirmation = $tax === 'product_brand' && isset($confirmed[$source]);
+        $was_cleared = $is_confirmation && ($journal[$key] ?? null) === true;
+        if ($is_confirmation && (!$reverse || !$was_cleared)) $after = $confirmed[$source];
         $old = wc035_slugs($reverse ? $after : $before);
         $next = wc035_slugs($reverse ? $before : $after);
         $current = wc035_result(wp_get_object_terms((int)$p->ID, $tax, ['fields'=>'slugs']));
@@ -85,7 +90,8 @@ try {
             if ($reverse) unset($journal[$key]);
             continue;
         }
-        if ($current !== $old || (!$reverse && isset($journal[$key]))) {
+        $advance_review = !$reverse && $was_cleared && $current === [];
+        if (!$advance_review && ($current !== $old || (!$reverse && isset($journal[$key])))) {
             $summary['conflict']++;
             WP_CLI::warning('Preserved edited assignment: '.$key);
             continue;
@@ -97,7 +103,7 @@ try {
         $saved = wc035_result(wp_get_object_terms((int)$p->ID, $tax, ['fields'=>'slugs']));
         sort($saved, SORT_STRING);
         if ($saved !== $next) throw new RuntimeException('Assignment verification failed for '.$key);
-        if ($reverse) unset($journal[$key]); else $journal[$key] = true;
+        if ($reverse) unset($journal[$key]); else $journal[$key] = $is_confirmation ? 'model-confirmed' : true;
     }
     fclose($input);
     if ($writes) wp_defer_term_counting(false);
@@ -110,21 +116,50 @@ try {
     $photos = json_decode(file_get_contents(__DIR__.'/local-catalog-photo-corrections.json'), true, 512, JSON_THROW_ON_ERROR);
     $summary['primary_photos'] = 0;
     foreach ($photos as $photo) {
-        if (!isset($products[$photo['target']], $products[$photo['donor']])) throw new RuntimeException('Photo review source ID missing.');
-        $target = wc_get_product($products[$photo['target']]->ID);
-        $donor = wc_get_product($products[$photo['donor']]->ID);
-        if (!$target || !$donor) throw new RuntimeException('Photo review product missing.');
-        $attachment = (int)$donor->get_image_id('edit');
-        $path = get_attached_file($attachment);
-        if (!$attachment || !$path || !is_file($path) || hash_file('sha256', $path) !== $photo['sha256']) {
+        $source = $photo['target'];
+        $key = $source.'-photo';
+        if (!isset($products[$source])) throw new RuntimeException('Missing photo target '.$source);
+        $target = wc_get_product($products[$source]->ID);
+        $current = (int)$target->get_image_id('edit');
+        $self = ($photo['donor'] ?? '') === $source;
+        if (isset($photo['donor'])) {
+            if (!isset($products[$photo['donor']])) throw new RuntimeException('Missing photo donor.');
+            $attachment = (int)wc_get_product($products[$photo['donor']]->ID)->get_image_id('edit');
+            $path = $attachment ? get_attached_file($attachment) : false;
+        } else {
+            // Prepared offline from the reviewed source URL. This migration never fetches remote files.
+            $digest = $photo['sha256'];
+            if (!preg_match('/^[a-f0-9]{64}$/D', $digest)) throw new RuntimeException('Invalid reviewed image hash.');
+            $relative = 'catalog/'.substr($digest,0,2).'/'.$digest.'.webp';
+            $uploads = wp_get_upload_dir();
+            $path = $uploads['basedir'].'/'.$relative;
+            $attachment = (int)attachment_url_to_postid($uploads['baseurl'].'/'.$relative);
+            if ($reverse && !$attachment && empty($journal[$key])) continue;
+        }
+        if (!$path || !is_file($path) || hash_file('sha256', $path) !== $photo['sha256']) {
             $summary['conflict']++;
-            WP_CLI::warning('Preserved changed source photo for '.$photo['target']);
+            WP_CLI::warning('Missing or changed reviewed image for '.$source);
             continue;
         }
+        if (!$attachment) {
+            if ($reverse || $current || isset($journal[$key])) {
+                $summary['conflict']++;
+                continue;
+            }
+            if (!$writes) {
+                $summary['primary_photos']++;
+                $summary['metadata_changes']++;
+                continue;
+            }
+            $attachment = wc035_result(wp_insert_attachment(['post_title'=>$target->get_name(),
+                'post_mime_type'=>'image/webp','post_status'=>'inherit','guid'=>$uploads['baseurl'].'/'.$relative],$path,0,true));
+            [$width,$height] = wp_getimagesize($path);
+            wp_update_attachment_metadata($attachment,['file'=>$relative,'width'=>$width,'height'=>$height,
+                'filesize'=>filesize($path),'sizes'=>[]]);
+            if (get_post_meta($attachment,'_wp_attached_file',true) !== $relative) throw new RuntimeException('Attachment registration failed.');
+        }
         $settings[] = ['post',$attachment,'_wp_attachment_image_alt',$photo['alt']];
-        $key = $photo['target'].'-photo';
-        if ($target->get_id() === $donor->get_id() || ($reverse && empty($journal[$key]))) continue;
-        $current = (int)$target->get_image_id('edit');
+        if ($self || ($reverse && empty($journal[$key]))) continue;
         $next = $reverse ? 0 : $attachment;
         if ($current === $next) {
             if ($reverse) unset($journal[$key]);

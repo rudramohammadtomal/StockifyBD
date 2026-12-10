@@ -234,3 +234,7 @@ WC-034 claimed by Codex at 2026-12-10T10:55:28+00:00 on docs/WC-034-discovery-au
 WC-035 claimed by Codex at 2026-12-10T11:06:57+00:00 from ce68f82. Local catalog corrections, power-bank archive review, bilingual descriptions, breadcrumbs and verification.
 
 WC-035 · READY_FOR_REVIEW locally. TEST-WC035-001 covers catalog reconciliation, replay and rollback, feed rows, power-bank archives, bilingual pages and keyboard access. [Handover](handover/20261210-WC-035-catalog-discovery.md).
+
+WC-035 follow-up claimed by Codex on 2026-12-10 12:15Z from 2d1138c on fix/WC-035-catalog-discovery. Verify exact identities for the 36 deferred manufacturers and three photos. The first checkpoint is on the private remote.
+
+WC-035 follow-up · READY_FOR_REVIEW. Six manufacturers verified, three exact-model photos applied and 30 owner-review rows recorded. TEST-WC035-002. [Handover](handover/20261210-WC-035-exact-models.md).

@@ -52,12 +52,18 @@ def main():
         slugs[id,kind].add(slug)
     reviewed = {}
     photo_donors = {}
+    verified_files = {}
     if not options.as_imported and db.execute(f"select 1 from {prefix}options where option_name='sbd_wc035_catalog_changes'").fetchone():
         with (ROOT/'scripts/local-catalog-corrections.csv').open(encoding='utf8',newline='') as fp:
             for item in csv.DictReader(fp):
                 reviewed[item['source_id'],item['taxonomy']] = set(filter(None,item['after'].split('|')))
+        for source,slug in json.loads((ROOT/'scripts/local-confirmed-brands.json').read_text(encoding='utf8')).items():
+            reviewed[source,'product_brand'] = {slug}
         for item in json.loads((ROOT/'scripts/local-catalog-photo-corrections.json').read_text(encoding='utf8')):
-            if item['target'] != item['donor']:
+            if 'url' in item:
+                digest = item['sha256']
+                verified_files[item['target']] = 'catalog/'+digest[:2]+'/'+digest+'.webp'
+            elif item['target'] != item['donor']:
                 photo_donors[item['target']] = item['donor']
     attributes=collections.defaultdict(dict)
     for id,key,value in db.execute(f"select m.post_id,m.meta_key,m.meta_value from {prefix}postmeta m join {prefix}posts p on p.ID=m.post_id where p.post_type='product_variation' and m.meta_key like 'attribute_%'"):
@@ -120,6 +126,9 @@ def main():
         if src in photo_donors:
             donor_primary = next('catalog/'+images[u] for u in source_media[photo_donors[src]] if u in images)
             expected = [donor_primary, *expected]
+        if src in verified_files:
+            expected = [verified_files[src], *expected]
+            check((UPLOADS/expected[0]).is_file(),'approved photo exists',src)
         attached=[int(n) for n in [data.get('_thumbnail_id'),*(data.get('_product_image_gallery') or '').split(',')] if n and n!='0']
         check([paths.get(n) for n in attached]==expected,'media order',src)
         if expected: counts['records with local photos']+=1

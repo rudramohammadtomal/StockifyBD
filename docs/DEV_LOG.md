@@ -181,3 +181,6 @@ WC-034 · 10 December 2026. Codex used the ECC SEO and accessibility checklists,
 
 ## 10 December 2026 · WC-035 catalog discovery
 Codex worked from audit checkpoint `ce68f82` in the local StockifyBD preview. Reviewed source IDs, current assignments and product details, saved a SQLite backup, and applied the [reviewed catalog changes](../scripts/local-catalog-corrections.csv). Added four verified same-model photos using existing media, clarified the three power-bank archives, and updated the theme and archive checks. The handover records the run, remaining evidence gaps and rollback scope. [WC-035 handover](handover/20261210-WC-035-catalog-discovery.md).
+
+## 10 December 2026 · WC-035 model evidence follow-up
+Published checkpoint 2d1138c to the existing private GitHub project. Inspected the 36 source listings, available images and model records. Saved six confirmed assignments and a manual checklist for the remaining 30. Reused the QCY attachment and prepared two supplier-store images for local review. See [evidence, recovery and manual list](handover/20261210-WC-035-exact-models.md). Local production-safety controls remained in effect.

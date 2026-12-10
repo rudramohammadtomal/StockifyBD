@@ -2,6 +2,8 @@
 
 10 December 2026 · Local StockifyBD preview · Branch `fix/WC-035-catalog-discovery`, based on the [WC-034 audit](20261210-WC-034-search-accessibility-audit.md) at `ce68f82`. The source and migration are local. Publishing, staging and production acceptance are separate.
 
+The [exact-model follow-up and manual checklist](20261210-WC-035-exact-models.md) supersedes the open photo and manufacturer counts below.
+
 ## Catalog results
 
 | Published catalog check | Before | After |

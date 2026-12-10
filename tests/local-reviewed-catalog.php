@@ -39,3 +39,31 @@ foreach (['power-bank','powerbank'] as $slug) {
     if ($uncovered) WP_CLI::error('Missing a published product from '.$slug);
 }
 WP_CLI::success('Reviewed manufacturers and sourced availability in feed, empty default category and complete preferred power-bank archive with one sitemap candidate.');
+// Each previously unconfirmed product keeps its blank brand unless this review names it.
+$review_dir = dirname(__DIR__).'/scripts';
+$confirmed = json_decode(file_get_contents($review_dir.'/local-confirmed-brands.json'),true,512,JSON_THROW_ON_ERROR);
+$records = fopen($review_dir.'/local-catalog-corrections.csv','rb');
+$header = fgetcsv($records,0,',','"', '');
+$checked = 0;
+while (($values=fgetcsv($records,0,',','"', '')) !== false) {
+    $row = array_combine($header,$values);
+    if ($row['taxonomy'] !== 'product_brand' || $row['after'] !== '') continue;
+    $page = get_page_by_path($row['product_slug'],OBJECT,'product');
+    if (!$page || get_post_meta($page->ID,'_stockifybd_catalog_id',true) !== $row['source_id']) WP_CLI::error('Unexpected review product.');
+    $expected = isset($confirmed[$row['source_id']]) ? [$confirmed[$row['source_id']]] : [];
+    if (wp_get_object_terms($page->ID,'product_brand',['fields'=>'slugs']) !== $expected) WP_CLI::error('Brand evidence mismatch for '.$row['source_id']);
+    ++$checked;
+}
+fclose($records);
+if ($checked !== 36 || count($confirmed) !== 6) WP_CLI::error('Unexpected brand review coverage.');
+$photos = json_decode(file_get_contents($review_dir.'/local-catalog-photo-corrections.json'),true,512,JSON_THROW_ON_ERROR);
+foreach ($photos as $photo) {
+    $ids = get_posts(['post_type'=>'product','post_status'=>'publish','numberposts'=>2,'fields'=>'ids',
+        'meta_key'=>'_stockifybd_catalog_id','meta_value'=>$photo['target']]);
+    if (count($ids) !== 1) WP_CLI::error('Unexpected photo product.');
+    $image = wc_get_product($ids[0])->get_image_id();
+    $file = $image ? get_attached_file($image) : '';
+    if (!$file || !is_file($file) || hash_file('sha256',$file) !== $photo['sha256'] ||
+        get_post_meta($image,'_wp_attachment_image_alt',true) !== $photo['alt']) WP_CLI::error('Photo mismatch for '.$photo['target']);
+}
+WP_CLI::success('Checked 36 deferred brand assignments and all reviewed primary photos and alt descriptions.');

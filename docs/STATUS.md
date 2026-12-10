@@ -1,6 +1,8 @@
 # StockifyBD project status
 
-WC-035 is ready for local review on `fix/WC-035-catalog-discovery`. All 9,334 published products have a category. The preferred Power Banks archive covers 882 listings, 29 false Noise assignments were corrected, and the theme identifies Bangla guide paragraphs and underlines archive breadcrumb links. Three products still need exact-model photos. [Catalog results, recovery and remaining work](handover/20261210-WC-035-catalog-discovery.md).
+The WC-035 follow-up verified six of 36 manufacturers and all three missing primary photos locally. All 9,334 published products now have a primary photo. Thirty brand fields await the owner’s manual check. [Evidence and checklist](handover/20261210-WC-035-exact-models.md).
+
+At the initial WC-035 checkpoint on `fix/WC-035-catalog-discovery`, all 9,334 published products have a category. The preferred Power Banks archive covers 882 listings, 29 false Noise assignments were corrected, and the theme identifies Bangla guide paragraphs and underlines archive breadcrumb links. At that checkpoint three products lacked exact-model photos. [Catalog results, recovery and remaining work](handover/20261210-WC-035-catalog-discovery.md).
 
 The 10 December WC-034 audit reviewed the parked public domain, 9,334 local product records and 10 storefront URLs. The private report records a confirmed manufacturer mismatch, category coverage, missing product imagery and accessibility findings. [Search and accessibility audit](handover/20261210-WC-034-search-accessibility-audit.md).
 
