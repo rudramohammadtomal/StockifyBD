@@ -145,3 +145,5 @@ WC-035 · Six product listings now show a verified brand. The local QCY PB20A, J
 WC-036 · Added English and Bangla buying advice to the remaining 201 directly populated category archives. [Handover](handover/20261210-WC-036-category-guides.md).
 
 WC-037 added descriptive alternative text to six featured earbud and smartwatch primary photos in the local catalog. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).
+
+WC-038 adds primary-image descriptions to ten Amazfit watch listings. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
