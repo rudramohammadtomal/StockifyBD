@@ -364,3 +364,5 @@ TEST-WC037-001. The local importer reported six ready, six updated and zero pend
 TEST-WC038-001 passed. Ten new primary-image descriptions saved, zero pending on replay. A snapshot comparison verified the exact ten changed alt fields. All 16 reviewed pages passed at both 390 and 1440 pixels, including image decode, accessible name and original file hash. Shop thumbnail checks also passed. [WC-038 handover](handover/20261210-WC-038-smartwatch-photos.md).
 
 TEST-WC039-001 passed. Ten alt fields changed, all 26 reviewed entries current on replay. Chrome verified image loading, original bytes and accessible names at 390 and 1440 pixels. Both shop thumbnail checks passed. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md).
+
+TEST-WC040-001 passed. The guarded import updated ten and reported zero pending on replay. Backup comparison confirmed exactly ten changed attachments. All 36 pages passed gallery-image and accessible-name checks at 390 and 1440 pixels, and the shop thumbnail checks passed at both widths. [WC-040 handover](handover/20261210-WC-040-smartwatch-photos.md).

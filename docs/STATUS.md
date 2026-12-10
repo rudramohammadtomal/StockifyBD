@@ -1,6 +1,6 @@
 # StockifyBD project status
 
-WC-038 merged into main at 4f142cc through PR #17. WC-039 is ready for review with ten additional verified smartwatch photos. [WC-039 handover](handover/20261210-WC-039-smartwatch-photos.md). WC-038 evidence follows. [Handover and next batch](handover/20261210-WC-038-smartwatch-photos.md).
+WC-039 merged into main at 573e3bd via [PR #18](https://github.com/rudramohammadtomal/StockifyBD/pull/18). WC-040 is ready for review with ten verified smartwatch photo descriptions. [Handover and next batch](handover/20261210-WC-040-smartwatch-photos.md).
 
 WC-037 added six visually verified primary-photo descriptions locally. [Test evidence and next batch](handover/20261210-WC-037-product-image-descriptions.md).
 
