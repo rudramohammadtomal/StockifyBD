@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+WC-043 is ready for review in [PR #22](https://github.com/rudramohammadtomal/StockifyBD/pull/22), based on WC-042. Stockify Manager brings together the order desk and Bangladesh search diagnostics. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md) and [Bangladesh market and search research](BANGLADESH_SEARCH_DISCOVERY.md).
+
 WC-041 merged into main at `06bb1ba` via [PR #20](https://github.com/rudramohammadtomal/StockifyBD/pull/20). WC-042 is ready for review in [PR #21](https://github.com/rudramohammadtomal/StockifyBD/pull/21). All 882 Power Banks pages passed mobile and desktop photo checks. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).
 
 WC-040 merged into main at `3f81fa7` through [PR #19](https://github.com/rudramohammadtomal/StockifyBD/pull/19). WC-041 is ready for review on `codex/WC-041-smartwatch-gallery`. All 1,429 reviewed photos on 503 locally published watch listings have image-verified descriptions and passed desktop and mobile checks. [Coverage, tests and recovery](handover/20261210-WC-041-smartwatch-gallery.md).

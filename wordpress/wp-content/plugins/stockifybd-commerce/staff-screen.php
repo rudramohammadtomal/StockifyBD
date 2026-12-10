@@ -4,7 +4,8 @@ namespace StockifyBD\Commerce\Staff;
 defined('ABSPATH') || exit;
 
 add_action('admin_menu', static function () {
-    add_menu_page('Order desk','Order desk','sbd_orders_view','sbd-orders',__NAMESPACE__ . '\\screen','dashicons-clipboard',55);
+    add_menu_page('Stockify Manager','Stockify Manager','sbd_orders_view','sbd-orders',__NAMESPACE__ . '\\screen','dashicons-clipboard',55);
+    add_submenu_page('sbd-orders','Order desk','Order desk','sbd_orders_view','sbd-orders');
 });
 // Reject restricted subpages before WordPress sends the admin header.
 add_action('load-toplevel_page_sbd-orders', static function () {

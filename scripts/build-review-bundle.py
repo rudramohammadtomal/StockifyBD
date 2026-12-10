@@ -19,8 +19,12 @@ def build():
         raise SystemExit('Usage: python scripts/build-review-bundle.py [commit]')
     revision=git('rev-parse','--verify','--end-of-options',(sys.argv[1] if len(sys.argv)==2 else 'HEAD')+'^{commit}').decode().strip()
     tree=revision+':wordpress'
+    components = list(paths)
+    seo = 'wp-content/plugins/stockifybd-seo'
+    if git('ls-tree',tree,'--',seo).strip():
+        components.append(seo)
     records={}
-    for item in git('ls-tree','-r','-z',tree,'--',*paths).split(b'\0'):
+    for item in git('ls-tree','-r','-z',tree,'--',*components).split(b'\0'):
         if not item: continue
         header,name=item.decode().split('\t',1)
         mode,kind,oid=header.split()
@@ -28,7 +32,7 @@ def build():
                 or any(p.startswith('.') for p in Path(name).parts)):
             raise ValueError('Review unexpected release file: '+name)
         records[name]=oid
-    required=['wp-content/themes/stockifybd/style.css',*[p+'/'+p.split('/')[-1]+'.php' for p in paths[1:]]]
+    required=['wp-content/themes/stockifybd/style.css',*[p+'/'+p.split('/')[-1]+'.php' for p in components[1:]]]
     if not all(p in records for p in required): raise ValueError('A project component is missing.')
     destination=root/'.local/releases'
     destination.mkdir(parents=True,exist_ok=True)
@@ -37,7 +41,7 @@ def build():
         candidate=Path(scratch)/'review.zip'
         # A Git tree alone lacks a stable zip timestamp. Use the commit epoch explicitly.
         timestamp=git('show','-s','--format=%ct',revision).decode().strip()
-        subprocess.run(['git','-c','core.autocrlf=false','-c','core.eol=lf','archive','--format=zip','--mtime=@'+timestamp,'--output='+str(candidate),tree,'--',*paths],cwd=root,check=True)
+        subprocess.run(['git','-c','core.autocrlf=false','-c','core.eol=lf','archive','--format=zip','--mtime=@'+timestamp,'--output='+str(candidate),tree,'--',*components],cwd=root,check=True)
         with ZipFile(candidate) as archive:
             entries=[i for i in archive.infolist() if not i.is_dir()]
             if len(entries)!=len(records) or {i.filename for i in entries}!=set(records): raise ValueError('Archive inventory mismatch.')

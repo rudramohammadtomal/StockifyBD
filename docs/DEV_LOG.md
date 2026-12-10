@@ -208,3 +208,7 @@ Reviewed and merged WC-040 via PR #19 at 3f81fa7. Implemented WC-041 at 23d6530.
 ## 2026-12-10 | WC-042 power bank photos
 
 Reviewed and merged WC-041. Selected Power Banks by missing featured descriptions and visually matched all 1,460 original photos. The guarded import added 1,458 alternative descriptions and retained two. [WC-042 handover](handover/20261210-WC-042-power-bank-photos.md).
+
+## 2026-12-10 | WC-043 Stockify Manager
+
+Added a local SEO console using the existing discovery rules, kept the order desk URL and privileges, and included the SEO plugin in the offline bundle. Researched Bangladesh ecommerce and discovery by Google, Gemini, OpenAI, Bing, Yahoo and Apple. [WC-043 handover](handover/20261210-WC-043-stockify-manager.md).

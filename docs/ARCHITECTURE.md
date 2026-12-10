@@ -100,3 +100,7 @@ WC-021 generates a local RSS file through WP-CLI, outside the WordPress webroot.
 The homepage shortcode samples Woo parent product IDs without replacement. The shared short-lived cache holds only eligible IDs. Each visit chooses independently, with optional priority SKUs and category matches in the first 12. Woo supplies fresh prices and native purchase actions. Deferred batches recheck visibility and stock. [Implementation and editor settings](handover/WC-033-home-collection.md).
 
 WC-021 · The staff Campaign orders screen reads consented, retained checkout and confirmation snapshots from the existing marketing tables. First/last attribution is fixed at checkout. The commerce role installer grants the dedicated reporting capability. [Screen and recovery notes](handover/WC-021-campaign-order-dashboard.md).
+
+## Stockify Manager and search diagnostics
+
+The commerce plugin provides the Stockify Manager menu, order desk and shared search rules. The stockifybd-seo plugin adds a permission-checked Search visibility submenu backed by those rules. It registers admin diagnostics and uses WooCommerce for pricing, inventory and product identity. WooCommerce remains the storefront product schema provider. The offline review bundle includes both plugin directories. See the [management handover](handover/20261210-WC-043-stockify-manager.md).
