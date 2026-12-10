@@ -218,3 +218,9 @@ WC-022 · Populated campaign dashboard cache checks passed locally in TEST-WC022
 WC-033 follow-up claimed by Codex at 2026-12-09 12:57Z on feat/WC-032-shopping-experience from 100bd2f. Verify deferred homepage cards after catalog edits in a disposable WooCommerce store behind the local Nginx configuration.
 
 WC-033 · TEST-WC033-003 passed locally. The original deferred group reflected changed availability and the sourced item entered the guest cart at its updated price. Repeat through the private host cache before release.
+
+WC-032 follow-up claimed by Codex at 2026-12-09 14:11Z on feat/WC-032-shopping-experience from c0c3aa5. Match partial variation SKUs in live suggestions and full product search, and verify public availability and Bangla numeral handling locally.
+
+WC-025 documentation and integration claimed by Codex from c0c3aa5 on feat/WC-032-shopping-experience at 2026-12-10 08:48Z. Review remote branch ancestry, finish the pending SKU work, capture store pages for the README and integrate the tested changes.
+
+WC-025 · Branch review and site gallery in PR #13. Packaged source be27bd5 passed TEST-WC025-008. Staging acceptance, off-host restore and release authorization remain open.

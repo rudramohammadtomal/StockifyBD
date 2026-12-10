@@ -1,4 +1,4 @@
-param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$CampaignReport,[switch]$VariationLinks,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
+param([switch]$CheckoutRace,[switch]$Staff,[switch]$Courier,[switch]$Bookings,[switch]$Tracking,[switch]$Polling,[switch]$Pages,[switch]$Finance,[switch]$Seo,[switch]$Shopping,[switch]$ReadmeGallery,[switch]$Media,[switch]$Claims,[switch]$Marketing,[switch]$CampaignReport,[switch]$VariationLinks,[switch]$Feed,[switch]$CachePolicy,[switch]$Recovery,[switch]$EncryptedRecovery,[ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$BundleCommit,[string]$NginxCacheTest,[switch]$CatalogMigration,[switch]$HomeCollection,[switch]$CollectionDescriptions,[switch]$RetailerRollback)
 $ErrorActionPreference = 'Stop'
 if ($RetailerRollback -and $CatalogMigration) { throw 'Run the full import and the synthetic copy rollback in separate fixtures.' }
 if ($EncryptedRecovery) { $Recovery=$true }
@@ -87,7 +87,7 @@ try {
     Run-Wp option update woocommerce_custom_orders_table_enabled yes
     Run-Wp eval-file "$root/scripts/configure-local-cod.php"
     Run-Wp eval-file "$root/tests/hpos-commerce.php"
-    if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance -or $Marketing -or $Recovery) {
+    if ($Courier -or $Bookings -or $Tracking -or $Polling -or $Finance -or $Marketing -or $Recovery -or $ReadmeGallery) {
         if (!$bundlePath) {
             Copy-Item wordpress/wp-content/plugins/stockifybd-courier "$site/wp-content/plugins/" -Recurse
         }
@@ -192,7 +192,7 @@ try {
     if ($Media) { Run-Wp eval-file "$root/tests/media-fixture.php" }
     if ($Shopping) {
         node tests/storefront-preview.cjs --account-proof
-        if ($LASTEXITCODE) { throw 'Account and Browse checks failed' }
+        if ($LASTEXITCODE) { throw 'Shopping, search or account checks failed' }
     }
     if ($Seo) {
         python tests/seo-discovery.py
@@ -207,6 +207,11 @@ try {
         $env:SBD_TEST_PASSWORD = [Guid]::NewGuid().ToString('N')
         python tests/tracking-http.py
         if ($LASTEXITCODE) { throw 'WC-011 tracking checks failed' }
+    }
+    if ($ReadmeGallery) {
+        Run-Wp stockifybd courier install
+        node tests/storefront-preview.cjs --readme-gallery
+        if ($LASTEXITCODE) { throw 'README gallery capture failed' }
     }
     if ($CheckoutRace) {
         Run-Wp eval-file "$root/scripts/setup-local-delivery.php"

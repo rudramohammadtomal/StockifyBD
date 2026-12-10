@@ -171,3 +171,5 @@ WC-022 · TEST-WC022-003 passed after correcting the test variable. Verified the
 WC-033 · Verified the sourced product through the native Woo AJAX Add to cart action and the guest Store API cart at BDT 715. TEST-WC033-003 passed against the pushed release. The follow-up changes only test fixtures, the local test runner and project records.
 
 2026-12-10 · WC-032 · Finished the variation SKU correction on the shopping branch, reproduced the old prefix miss, corrected hidden-parent filtering and tested both HTTP search paths and browser widths. No schema migration or external service required.
+
+2026-12-10 · WC-025 · Reviewed all private GitHub branches, verified the six closed rollback PRs and opened integration PR #13. Ran the packaged search, staff bookings and COD contention suite. Reorganized the README and preserved the earlier technical setup in docs/LOCAL_DEVELOPMENT.md.

@@ -1,71 +1,152 @@
-# StockifyBD local development
+# StockifyBD
 
-Read AGENTS.md, the master specification, docs/STATUS.md and docs/TASKS.md first. The active documents live at this repository root. WooCommerce_Codex_Project_Kit/ is the original delivery copy. Git tracks this project independently at C:\StockifyBD; the private origin is listed below.
+StockifyBD is a single-store WooCommerce shop for electronics and accessories in Bangladesh. Shoppers can search in Bangla or English and order with cash on delivery. Staff confirm supplier availability before packing products sourced after an order.
 
-The existing storefront runs at http://127.0.0.1:8895/ with the project-owned classic theme under wordpress/wp-content/themes/stockifybd. On this machine run `& '.\Start StockifyBD.cmd'` from PowerShell if the port is free. Ctrl+C stops a foreground instance. The runtime, demo DB, media and administrator login are local-only. Do not run the legacy .local install/configure scripts over the demo store.
+<table>
+<tr><th width="72%">Desktop storefront</th><th width="28%">Mobile storefront</th></tr>
+<tr><td><a href="docs/screens/home.webp"><img src="docs/screens/home.webp" alt="StockifyBD homepage with its rotating electronics collection"></a></td><td><a href="docs/screens/home-mobile.webp"><img src="docs/screens/home-mobile.webp" alt="StockifyBD homepage on a phone"></a></td></tr>
+</table>
 
-## Discovery commands
+[Page gallery](#page-gallery) · [Run locally](#run-locally) · [Test the store](#test-the-store) · [Project handover](#project-handover)
 
-From C:\StockifyBD run `git status -sb`, `git remote -v`, `.local/php/php.exe -v`, `.local/php/php.exe -m`, and `.local/php/php.exe .local/wp-cli.phar --info`. See docs/ARCHITECTURE.md for the observed runtime, footprint and verification limits. Do not use these setup commands on a host containing customer data.
+## Shopping and fulfillment
 
-## Offline development lab (WC-002)
+| Area | How it works |
+| --- | --- |
+| Discovery | The homepage rotates up to 100 eligible products. Search accepts SKUs, models, brands and Bangla digits. Typing the start of a variation SKU can return its parent product. |
+| Inventory | Leave quantity tracking off for items staff source on demand. Enable it for counted products or individual variations. |
+| Checkout | Guest COD checkout supports 64 districts. The configured delivery rates are ৳70 for Dhaka district and ৳130 elsewhere. Staff can edit both rates in WooCommerce. |
+| Fulfillment | The order desk supports manual sales, availability confirmation and packing. Staff can rehearse booking, tracking, reconciliation and returns with the local mock courier. |
+| Merchant tools | The custom plugins provide SEO controls, a catalog feed, consent-based campaign reporting and media reuse. The theme and plugins require no paid subscription. |
 
-Use PowerShell 7, Windows x64 and tar.exe. From the repository root run `./scripts/setup-lab.ps1`. Supply the five pinned official artifacts in the ignored .local/ cache first. Their exact local byte hashes are in scripts/offline-packages.json. The archive inputs are WordPress 7.1.5 (wordpress.org), WooCommerce 11.3.1 and SQLite Database Integration 3.1.3 (downloads.wordpress.org), Windows PHP 8.3.37 NTS VS16 x64 (windows.php.net), and WP-CLI 2.12.0 phar (WP-CLI builds). Use the archive filenames from the manifest. Hashes identify the tested inputs; they do not independently authenticate upstream provenance. No downloads occur during setup.
+## Page gallery
 
-Setup extracts pinned binaries into .local/wc-lab, creates random local keys and a disposable fixture administrator, provisions a dedicated private SQLite database outside its webroot, activates the existing theme and WooCommerce and runs nine smoke assertions. Running it again preserves the fixture DB and reapplies baseline settings. The optional second fixture is `./scripts/setup-lab.ps1 -LabName wc-lab-clean`. Neither command serves a lab or connects to the demo database. For smoke only, run `.local/wc-lab/php/php.exe .local/wp-cli.phar --path=.local/wc-lab/wordpress eval-file tests/local-smoke.php`.
+Select a section, then select a screenshot to view it at full size. Catalog images show the local demo. Order, account and staff screens use synthetic records. Product, category and brand listings each share a template. The active cart and checkout use classic WooCommerce forms. The original block pages and draft policy templates are labeled separately.
 
-Lint in PowerShell with `Get-ChildItem scripts,tests,wordpress/wp-content/themes/stockifybd,wordpress/wp-content/mu-plugins -Recurse -Filter *.php | ForEach-Object { & .local/php/php.exe -l $_.FullName; if ($LASTEXITCODE) { throw 'Lint failed' } }`. The local guard intercepts WordPress HTTP and mail; direct sockets or browser scripts are outside those hooks. Keep future provider adapters on WordPress HTTP and explicit mock transports. Release packaging must exclude the local MU guard, lab config, archives, DB, logs and development credentials.
+<details>
+<summary><strong>Catalog and search</strong></summary>
 
-## WC-003 commerce baseline
+| Page | Page |
+| --- | --- |
+| **Rotating homepage collection**<br>[![Rotating homepage collection](docs/screens/home-collection.webp)](docs/screens/home-collection.webp) | **Shop**<br>[![Shop](docs/screens/shop.webp)](docs/screens/shop.webp) |
+| **Shop on mobile**<br>[![Shop on mobile](docs/screens/shop-mobile.webp)](docs/screens/shop-mobile.webp) | **Mobile filters**<br>[![Mobile filters](docs/screens/filters.webp)](docs/screens/filters.webp) |
+| **Category archive**<br>[![Category archive](docs/screens/category.webp)](docs/screens/category.webp) | **Brand guide**<br>[![Brand guide](docs/screens/brand.webp)](docs/screens/brand.webp) |
+| **Product details**<br>[![Product details](docs/screens/product.webp)](docs/screens/product.webp) | **Product details on mobile**<br>[![Product details on mobile](docs/screens/product-mobile.webp)](docs/screens/product-mobile.webp) |
+| **Search suggestions**<br>[![Search suggestions](docs/screens/suggestions.webp)](docs/screens/suggestions.webp) | **Suggestions on mobile**<br>[![Suggestions on mobile](docs/screens/suggestions-mobile.webp)](docs/screens/suggestions-mobile.webp) |
+| **Bangla search results**<br>[![Bangla search results](docs/screens/search-results.webp)](docs/screens/search-results.webp) | **Empty search**<br>[![Empty search](docs/screens/empty-search.webp)](docs/screens/empty-search.webp) |
+| **Campaign landing page**<br>[![Campaign landing page](docs/screens/campaign.webp)](docs/screens/campaign.webp) | **Local sample article**<br>[![Local sample article](docs/screens/hello-world.webp)](docs/screens/hello-world.webp) |
 
-Private origin: https://github.com/rudramohammadtomal/StockifyBD. The existing ticket branches through WC-011 and WC-029 were integrated into main. Begin future tickets from main. See docs/STATUS.md for the current handover. Runtime packages, DBs, credentials and uploads stay local.
+</details>
 
-Windows PowerShell 7: run ./scripts/setup-lab.ps1 first. Obtain the official portable ZIP from https://archive.mariadb.org/mariadb-11.4.9/winx64-packages/mariadb-11.4.9-winx64.zip into .local/mariadb-11.4.9-winx64.zip. Check (Get-FileHash .local/mariadb-11.4.9-winx64.zip).Hash against 802F9F40A9DCA774A3BA62F39C21093942954F178D6D7D458DC51453929BCDDA before running tar.exe -xf .local/mariadb-11.4.9-winx64.zip -C .local. Run ./scripts/test-hpos.ps1 from the root. It provisions a disposable loopback-only MariaDB, synthetic order and dedicated WP installation, then stops its process and removes its own fixture. No Windows service. Use this pinned binary for reproducing the fixture only; production version selection is separate.
+<details>
+<summary><strong>Cart, checkout and tracking</strong></summary>
 
-The local demo uses stockifybd-commerce and the classic shortcodes. Local provisioning command after plugin activation: .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/configure-local-cod.php. This may create pages and enable COD/guest checkout; it is intended only for a guarded local development site. The demo's original page IDs are retained under stockifybd_before_classic_cart and stockifybd_before_classic_checkout. To revert in Woo settings, reselect the original pages and restore the prior COD/guest settings. No order schema migration is performed by the plugin.
+| Page | Page |
+| --- | --- |
+| **Cart**<br>[![Cart](docs/screens/cart.webp)](docs/screens/cart.webp) | **COD checkout**<br>[![COD checkout](docs/screens/checkout.webp)](docs/screens/checkout.webp) |
+| **Order confirmation**<br>[![Order confirmation](docs/screens/confirmation.webp)](docs/screens/confirmation.webp) | **Tracking entry**<br>[![Tracking entry](docs/screens/tracking-entry.webp)](docs/screens/tracking-entry.webp) |
+| **Bangla tracking entry**<br>[![Bangla tracking entry](docs/screens/tracking-bangla.webp)](docs/screens/tracking-bangla.webp) | **Private shipment history**<br>[![Private shipment history](docs/screens/tracking.webp)](docs/screens/tracking.webp) |
+| **Tracking on mobile**<br>[![Tracking on mobile](docs/screens/tracking-mobile.webp)](docs/screens/tracking-mobile.webp) |   |
 
-## WC-004 storefront editing and local previews
+</details>
 
-Open Pages → Everyday tech essentials. Edit the page title, excerpt, featured image and content blocks. The Woo products shortcode updates prices from the catalog. Manage navigation under Appearance → Menus. To reproduce on the existing demo, run .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/setup-local-storefront.php. The scoped seed targets the three synthetic SKUs and the exact local demo origin. Then run node tests/storefront-preview.cjs with the loopback site running, Node and Windows Chrome installed. Outputs are screenshots/wc004-{home,shop,category,brand,product}-{desktop,mobile}.png.
+<details>
+<summary><strong>Customer account</strong></summary>
 
-## WC-005 catalog search
+| Page | Page |
+| --- | --- |
+| **Sign in**<br>[![Sign in](docs/screens/account-login.webp)](docs/screens/account-login.webp) | **Password recovery**<br>[![Password recovery](docs/screens/password-recovery.webp)](docs/screens/password-recovery.webp) |
+| **Account dashboard**<br>[![Account dashboard](docs/screens/dashboard.webp)](docs/screens/dashboard.webp) | **Order history**<br>[![Order history](docs/screens/account-orders.webp)](docs/screens/account-orders.webp) |
+| **Order details and service requests**<br>[![Order details and service requests](docs/screens/account-view-order.webp)](docs/screens/account-view-order.webp) | **Downloads**<br>[![Downloads](docs/screens/account-downloads.webp)](docs/screens/account-downloads.webp) |
+| **Saved addresses**<br>[![Saved addresses](docs/screens/account-edit-address.webp)](docs/screens/account-edit-address.webp) | **Account details**<br>[![Account details](docs/screens/account-edit-account.webp)](docs/screens/account-edit-account.webp) |
+| **Edit billing address**<br>[![Edit billing address](docs/screens/address-billing.webp)](docs/screens/address-billing.webp) | **Edit shipping address**<br>[![Edit shipping address](docs/screens/address-shipping.webp)](docs/screens/address-shipping.webp) |
 
-Edit a product's model identifier and search aliases under Product data → General. Assign brands and categories in WooCommerce. Separate Bangla spellings and transliterations with spaces. The store accepts Bangla digits in both queries and BDT price filters. Category, brand, stock and price constraints can be combined and bookmarked.
+</details>
 
-From C:\StockifyBD, run .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/seed-demo-search.php against the existing synthetic demo; then ./tests/catalog-search.ps1 and node tests/storefront-preview.cjs --search. Test pagination with .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file tests/catalog-pagination.php. For exact ranking/variation coverage, copy wordpress/wp-content/plugins/stockifybd-commerce into .local/wc-lab/wordpress/wp-content/plugins/, activate it there, and run .local/wc-lab/php/php.exe .local/wp-cli.phar --path=.local/wc-lab/wordpress eval-file tests/catalog-ranking.php. That test requires the marked disposable DB and removes only the products it creates.
+<details>
+<summary><strong>Help and store policies</strong></summary>
 
-## WC-006 Bangladesh checkout
+| Page | Page |
+| --- | --- |
+| **About StockifyBD**<br>[![About StockifyBD](docs/screens/about-us.webp)](docs/screens/about-us.webp) | **Contact**<br>[![Contact](docs/screens/contact.webp)](docs/screens/contact.webp) |
+| **Shopping FAQ**<br>[![Shopping FAQ](docs/screens/shopping-faq.webp)](docs/screens/shopping-faq.webp) | **Delivery and payment**<br>[![Delivery and payment](docs/screens/delivery-and-payment.webp)](docs/screens/delivery-and-payment.webp) |
+| **Terms and conditions**<br>[![Terms and conditions](docs/screens/terms-and-conditions.webp)](docs/screens/terms-and-conditions.webp) | **Returns and refunds**<br>[![Returns and refunds](docs/screens/returns-and-refunds.webp)](docs/screens/returns-and-refunds.webp) |
+| **Cookie preferences and policy**<br>[![Cookie preferences and policy](docs/screens/cookie-policy.webp)](docs/screens/cookie-policy.webp) | **Local sample page**<br>[![Local sample page](docs/screens/sample-page.webp)](docs/screens/sample-page.webp) |
 
-Edit the customer delivery charge in WooCommerce → Settings → Shipping → Shipping zones → Dhaka district / Outside Dhaka district → Delivery → Edit. The local seed configures only the 64 known Bangladesh district codes. No estimate for unknown destinations or external API. To provision the existing local demo: .local/php/php.exe .local/wp-cli.phar --path=wordpress eval-file scripts/setup-local-delivery.php.
+</details>
 
-QA prerequisites: run scripts/setup-lab.ps1, copy the current wordpress/wp-content/plugins/stockifybd-commerce directory into .local/wc-lab/wordpress/wp-content/plugins/ and activate it there. With .local/wc-lab/php/php.exe .local/wp-cli.phar --path=.local/wc-lab/wordpress run eval-file scripts/configure-local-cod.php, eval-file scripts/setup-local-delivery.php, then eval-file tests/district-rates.php. Run ./tests/checkout-delivery.ps1 for full synthetic classic AJAX checkout submissions in that lab (port 8896 must be free). With demo running on 8895 run node tests/storefront-preview.cjs --checkout for local images. The HTTP test retains synthetic lab orders for inspection.
+<details>
+<summary><strong>Staff and merchant tools</strong></summary>
 
-## WC-007 inventory and COD order tests
+| Page | Page |
+| --- | --- |
+| **Order desk**<br>[![Order desk](docs/screens/sbd-orders.webp)](docs/screens/sbd-orders.webp) | **New manual COD order**<br>[![New manual COD order](docs/screens/manual-order.webp)](docs/screens/manual-order.webp) |
+| **Packed order**<br>[![Packed order](docs/screens/packed-order.webp)](docs/screens/packed-order.webp) | **Mock courier bookings**<br>[![Mock courier bookings](docs/screens/sbd-courier.webp)](docs/screens/sbd-courier.webp) |
+| **Mock COD reconciliation**<br>[![Mock COD reconciliation](docs/screens/sbd-cod-review.webp)](docs/screens/sbd-cod-review.webp) | **Order finance**<br>[![Order finance](docs/screens/sbd-order-finance.webp)](docs/screens/sbd-order-finance.webp) |
+| **Returns and warranty desk**<br>[![Returns and warranty desk](docs/screens/sbd-cases.webp)](docs/screens/sbd-cases.webp) | **Individual service case**<br>[![Individual service case](docs/screens/service-case.webp)](docs/screens/service-case.webp) |
+| **Product editor**<br>[![Product editor](docs/screens/product-editor.webp)](docs/screens/product-editor.webp) | **Campaign orders**<br>[![Campaign orders](docs/screens/campaign-orders.webp)](docs/screens/campaign-orders.webp) |
+| **Catalog corrections report**<br>[![Catalog corrections report](docs/screens/corrections.webp)](docs/screens/corrections.webp) |   |
 
-For ordinary source-to-order products, open **Product data → Inventory**, leave **Track stock quantity** off and keep the stock status **In stock**. The shop displays **Available to order**. There is no quantity to enter or restore. If an item cannot currently be sourced, choose **Out of stock**. For limited stock, turn tracking on for the product or variation, enter the actual count and set **Allow backorders?** to **Do not allow**.
+</details>
 
-From the repository root run `./scripts/test-hpos.ps1 -CheckoutRace` with the WC-003 offline cache, Python 3, Node, Windows Chrome and free loopback ports 8896/8897. The harness starts two independent web workers against one fresh MariaDB HPOS database and removes its fixture after the run. It captures the synthetic, purchase-key-free receipt image at `screenshots/wc007-confirmation.png`. Repeat the WC-006 regression using its separate SQLite lab with the current plugin copied into it. See [inventory and COD decision](docs/decisions/ADR-0003-inventory-and-cod.md).
+<details>
+<summary><strong>Error pages</strong></summary>
 
-## WC-008 staff orders
+| Page | Page |
+| --- | --- |
+| **Missing page · 404**<br>[![Missing page · 404](docs/screens/error-404.webp)](docs/screens/error-404.webp) | **Access denied · 403**<br>[![Access denied · 403](docs/screens/error-403.webp)](docs/screens/error-403.webp) |
+| **Too many requests · 429**<br>[![Too many requests · 429](docs/screens/error-429.webp)](docs/screens/error-429.webp) | **Server error · 500**<br>[![Server error · 500](docs/screens/error-500.webp)](docs/screens/error-500.webp) |
+| **Maintenance · 503**<br>[![Maintenance · 503](docs/screens/error-503.webp)](docs/screens/error-503.webp) |   |
 
-Sign in to WordPress admin and select **Order desk**. Administrators and shop managers can use every desk action. Assign individual staff accounts through **Users → Edit → Role**. Customer support can enter phone/Facebook COD orders, read the delivery address and add private notes. Fulfillment agents can see the delivery details, verify sourcing, confirm, pack and add notes. Read-only reporting and finance staff get the order summary. Inventory and content staff use their scoped native product/editor permissions. The plugin does not create user accounts. Existing Woo/WordPress roles retain their native permissions.
+</details>
 
-For a manual order, enter the SKU or local product/variation ID, quantity, recipient and Bangladesh delivery address. The desk calculates the item prices and configured district shipping and saves an On hold COD order. Fulfillment opens that order, verifies supplier availability for uncounted items, confirms, then marks it packed. Each step records who acted and when. Cash is due upon delivery. Packing has no payment or courier side effect.
+<details>
+<summary><strong>Retained WooCommerce pages and draft templates</strong></summary>
 
-From C:\StockifyBD run ./scripts/test-hpos.ps1 -Staff using the WC-003 local prerequisites. The fixture creates temporary staff accounts, exercises the actual admin screens and outputs screenshots/wc008-{manual,confirmed,packed}.png. For catalog restoration/import and media checks see [the WC-008 handover](docs/handover/20261204-WC-008-staff-catalog.md). With the local demo running, node tests/storefront-preview.cjs --brand captures desktop/mobile brand checks after import. The new staff screen is available after plugin activation or an administrator's first visit on an upgraded installation.
+The demo retains the original block-based cart and checkout pages. The two policy screenshots are previews of unpublished starter content. Customers use the store policies shown above.
 
-## Responsive shop preview
+| Page | Page |
+| --- | --- |
+| **Earlier cart**<br>[![Original WooCommerce block cart](docs/screens/legacy-cart.webp)](docs/screens/legacy-cart.webp) | **Earlier checkout**<br>[![Original WooCommerce block checkout](docs/screens/legacy-checkout.webp)](docs/screens/legacy-checkout.webp) |
+| **Draft privacy template**<br>[![WordPress privacy draft](docs/screens/draft-privacy.webp)](docs/screens/draft-privacy.webp) | **Draft returns template**<br>[![WooCommerce returns draft](docs/screens/draft-returns.webp)](docs/screens/draft-returns.webp) |
 
-Open [the local shop](http://127.0.0.1:8895/?page_id=5) with the demo running on this machine. On mobile, use **Filters** beside the sort menu. The imported-catalog browser check is `node tests/storefront-preview.cjs --catalog`. See [WC-029 screenshots and review](docs/handover/20261204-WC-029-mobile-storefront.md) for supported views and test steps.
+</details>
 
-## WC-009 offline courier
+## Run locally
 
-From the StockifyBD root run `./scripts/test-hpos.ps1 -Courier` with the existing offline HPOS prerequisites. The harness creates its own loopback MariaDB database and synthetic Woo orders, exercises both tracking profiles, and cleans up its temporary store. The persistent SQLite storefront is separate. For the two operator commands, migration version and resume instructions, see [the WC-009 handover](docs/handover/20261204-WC-009-mock-courier.md).
+On the prepared Windows workstation, run the launcher from the StockifyBD repository and open [the local storefront](http://127.0.0.1:8895/).
 
-## WC-010 staff mock bookings
+```powershell
+& '.\Start StockifyBD.cmd'
+```
 
-In a prepared MariaDB mock fixture, open Order desk to preview and confirm one or more packed synthetic COD orders. Run `./scripts/test-hpos.ps1 -Bookings -Staff` from the repository root for the staff booking and recovery checks. See the [WC-010 operator handover](docs/handover/20261204-WC-010-staff-bookings.md).
+Press Ctrl+C in the launcher to stop the preview. A fresh clone contains the custom code, documentation and tests. The local database, media library and vendor packages are provisioned separately. For a new test environment, follow the [local development guide](docs/LOCAL_DEVELOPMENT.md) and its [pinned package manifest](scripts/offline-packages.json).
 
-## Local catalog and campaign reports
+## Test the store
 
-To review excluded offers, generate the [private WooCommerce corrections report](docs/handover/WC-021-catalog-feed.md). Open the saved HTML file on this computer, then use a product link to edit that item in the running StockifyBD preview. The optional [Campaign orders dashboard](docs/handover/WC-021-campaign-order-dashboard.md) shows placed and staff-confirmed order values in the consent-enabled HPOS mock.
+From the prepared repository root, the following commands create isolated WooCommerce stores on loopback. The fixtures use HPOS and native COD with external HTTP and email blocked.
+
+```powershell
+# Guest checkout and stock reservation
+.\scripts\test-hpos.ps1 -CheckoutRace
+
+# English and Bangla search, account navigation and Browse
+.\scripts\test-hpos.ps1 -Shopping
+
+# Store policy pages, customer account screens and staff gallery
+.\scripts\test-hpos.ps1 -ReadmeGallery
+```
+
+With the prepared demo running on port 8895, `node tests/storefront-preview.cjs --readme-search` refreshes the branded search and earlier Woo block page screenshots. The gallery also includes screenshots from the [homepage](docs/handover/WC-033-home-collection.md), [shopping](docs/handover/WC-032-shopping.md) and [campaign dashboard](docs/handover/WC-021-campaign-order-dashboard.md) test runs.
+
+The [test log](docs/TEST_LOG.md) records the commands, outcomes and limits of each run. Release checks still require private staging, an off-host recovery rehearsal and merchant acceptance. Live courier bookings are off and online payments are deferred.
+
+## Project handover
+
+| Start here | Contents |
+| --- | --- |
+| [Current status](docs/STATUS.md) and [task board](docs/TASKS.md) | Verified work, owners, blockers and next actions |
+| [Build guide](ECOMMERCE_CODEX_BUILD_GUIDE.md) and [collaboration rules](AGENTS.md) | Store requirements, development workflow and production safeguards |
+| [Architecture](docs/ARCHITECTURE.md) and [integration contracts](docs/INTEGRATIONS.md) | Theme, commerce, courier and marketing responsibilities |
+| [Development log](docs/DEV_LOG.md), [changelog](docs/CHANGELOG.md) and [handovers](docs/handover/) | Implementation history, operator notes and ticket evidence |
+| [Local development guide](docs/LOCAL_DEVELOPMENT.md) and [cost register](docs/COST_REGISTER.md) | Setup, verification commands and running costs |

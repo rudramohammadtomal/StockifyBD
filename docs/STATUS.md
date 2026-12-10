@@ -1,5 +1,7 @@
 # StockifyBD project status
 
+The reviewed integration is tracked in [PR #13](https://github.com/rudramohammadtomal/StockifyBD/pull/13). The candidate includes the SEO and shopping branches, Commerce 0.12.2, and the [README page gallery](../README.md#page-gallery). Local package, stock, checkout, mock booking and search evidence is in the [10 December handover](handover/20261210-WC-025-integration.md). Private staging, off-site recovery and merchant-specific Steadfast acceptance are open.
+
 The private feature branch includes the [WC-022 cache handover](handover/WC-022-cache-and-performance.md) through 100bd2f. The next local check, TEST-WC033-003, passed against that package. An open homepage fetched current product availability and the guest cart used the updated BDT 715 price for the sourced product. Hosted cache verification awaits private staging. [Homepage results](handover/WC-033-home-collection.md#catalog-edits-while-a-shopper-has-the-homepage-open).
 
 The private feature branch contains the WC-023 recovery work through fe33649. Its [recovery handover](handover/WC-023-offline-recovery.md) matched GitHub after the push. The subsequent WC-022 local test verified that reporting staff could read campaign totals, support was denied and signed-out visitors went to login through the proposed Nginx configuration. The same cache checks still need a private staging host. [Local results](handover/WC-022-cache-and-performance.md#campaign-report-behind-nginx).
