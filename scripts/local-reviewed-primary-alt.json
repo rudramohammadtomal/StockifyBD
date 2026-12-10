@@ -1,0 +1,32 @@
+[
+  {
+    "product": "awei-t29-pro-gaming-earbuds",
+    "sha256": "7c741d96fef7b11d258a3ecafd979ee5b53d32537653cb5887f1b1795bd3ef59",
+    "alt": "Two black stem earbuds above an open Awei case with a bright blue lightning pattern across the front."
+  },
+  {
+    "product": "acefast-g1-curved-amoled-smartwatch",
+    "sha256": "1485175cd047d3c8fecd1683bfd2ebcbb34e800c9a78fd1f251bd0fb7b50f721",
+    "alt": "Black rectangular watch with a curved screen, green ACEFAST lettering, a ridged crown and a buckle strap."
+  },
+  {
+    "product": "acefast-g2-sports-and-health-smart-watch",
+    "sha256": "d125f3770457bee45513bac8b857247c651713accd95bc97c886177b28be7a2d",
+    "alt": "Front view of a round black watch with white Roman numerals, red hour markers and three small dials."
+  },
+  {
+    "product": "amazfit-active-3-premium-run-your-potential",
+    "sha256": "ac3a5cd24e29f3b18674bca7ce024d7ef22e128b4a1b504e8dd180c05a11e71c",
+    "alt": "Round silver-coloured watch with a perforated black strap, green running icon and orange and blue marks on the side buttons."
+  },
+  {
+    "product": "amazfit-active-2-round-with-5atm-amoled-display-gps",
+    "sha256": "64ccc248d98773145fd9bfba334295b502a079fdf2e4f192562d0e872d238c99",
+    "alt": "Round silver-coloured watch with a black perforated strap and a digital face showing 10:09 above a steps bar."
+  },
+  {
+    "product": "amazfit-active-2-square-smartwatch",
+    "sha256": "965d359705002ce13148ee11dfe6b8962b1e59655a2b9c94a05032c7d3e70143",
+    "alt": "Square watch with rounded corners, a white analogue face, two slim side buttons and a black strap."
+  }
+]

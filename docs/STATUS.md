@@ -1,6 +1,8 @@
 # StockifyBD project status
 
-WC-036 is ready for review on its private branch. All 225 directly populated categories now have bilingual guides locally. [Coverage and recovery](handover/20261210-WC-036-category-guides.md). The project review below describes the preceding main checkpoint.
+WC-037 added six visually verified primary-photo descriptions locally. [Test evidence and next batch](handover/20261210-WC-037-product-image-descriptions.md).
+
+WC-036 merged into main in [PR #15](https://github.com/rudramohammadtomal/StockifyBD/pull/15) at 2bd2a0e. All 225 directly populated categories now have bilingual guides locally. [Coverage and recovery](handover/20261210-WC-036-category-guides.md). The project review below describes the preceding main checkpoint.
 
 [10 December project review and owner decisions](handover/20261210-stockifybd-project-review.md) covers the implemented features, eight integrated tickets awaiting acceptance, three release blockers and three deferred tickets. No feature is currently in development. The first release decision is the private staging host and budget.
 

@@ -192,3 +192,5 @@ Reviewed the task board, branch ancestry, release evidence and owner decisions b
 WC-034 and WC-035 merged in [PR #14](https://github.com/rudramohammadtomal/StockifyBD/pull/14) at `f86cf6a`. Verified the merge tree and fast-forwarded the local main checkout. All six older local tracking branches also fast-forwarded to their existing private GitHub tips. TEST-WC035-003 records the final checks.
 
 WC-036 · Wrote original guides in product-count order, checked ambiguous category names against local product titles and applied them locally. [Handover](handover/20261210-WC-036-category-guides.md).
+
+WC-036 coverage passed again for 225 categories. Merged PR #15 at 2bd2a0e and verified tree equality with e35c582. Started WC-037 on the merged base. Reviewed six original photos and saved descriptions on the local Woo attachments. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).

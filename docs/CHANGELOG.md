@@ -143,3 +143,5 @@ WC-035 · StockifyBD theme 0.7.1 marks Bangla buying guides, underlines archive 
 WC-035 · Six product listings now show a verified brand. The local QCY PB20A, JBL Live Buds 3 and Xiaomi Wireless Mouse Lite 2 listings now show exact-model primary photos.
 
 WC-036 · Added English and Bangla buying advice to the remaining 201 directly populated category archives. [Handover](handover/20261210-WC-036-category-guides.md).
+
+WC-037 added descriptive alternative text to six featured earbud and smartwatch primary photos in the local catalog. [WC-037 handover](handover/20261210-WC-037-product-image-descriptions.md).
